@@ -1,0 +1,902 @@
+{
+  "config": {
+    "configFile": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/playwright.config.ts",
+    "rootDir": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests",
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHash": "9f2c4e1b7a3d",
+        "commitHref": "https://github.com/cblanton77/ci-triage-agent/commit/9f2c4e1b7a3d",
+        "buildHref": "https://github.com/cblanton77/ci-triage-agent/actions/runs/12873049921"
+      },
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/report.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 2,
+    "webServer": {
+      "command": "pnpm --filter demo-app start",
+      "url": "http://localhost:3000",
+      "reuseExistingServer": false,
+      "timeout": 120000
+    }
+  },
+  "suites": [
+    {
+      "title": "auth/password-reset.spec.ts",
+      "file": "auth/password-reset.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Password reset",
+          "file": "auth/password-reset.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "sends a reset link by email",
+              "ok": false,
+              "tags": [
+                "@auth"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 1312,
+                      "error": {
+                        "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:8025\nCall log:\n\u001b[2m  - → GET http://localhost:8025/api/v1/search?query=to%3Areset-user%40example.test\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.65.2 (x64; ubuntu 24.04) node/22.22\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
+                        "stack": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:8025\nCall log:\n\u001b[2m  - → GET http://localhost:8025/api/v1/search?query=to%3Areset-user%40example.test\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.65.2 (x64; ubuntu 24.04) node/22.22\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n    at latestEmailTo (/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/helpers/mailbox.ts:6:29)\n    at /home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/auth/password-reset.spec.ts:21:25",
+                        "location": {
+                          "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/helpers/mailbox.ts",
+                          "column": 29,
+                          "line": 6
+                        },
+                        "snippet": "  \u001b[90m5 |\u001b[39mexport async function latestEmailTo(request: APIRequestContext, to: string) {\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m6 |\u001b[39m  const res = await request.get(\n  \u001b[90m  |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m7 |\u001b[39m    `${MAILPIT_URL}/api/v1/search?query=${encodeURIComponent(`to:${to}`)}`,\n  \u001b[90m8 |\u001b[39m  );\n  \u001b[90m9 |\u001b[39m  expect(res.ok()).toBeTruthy();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/helpers/mailbox.ts",
+                            "column": 29,
+                            "line": 6
+                          },
+                          "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:8025\nCall log:\n\u001b[2m  - → GET http://localhost:8025/api/v1/search?query=to%3Areset-user%40example.test\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.65.2 (x64; ubuntu 24.04) node/22.22\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n\n  \u001b[90m5 |\u001b[39mexport async function latestEmailTo(request: APIRequestContext, to: string) {\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m6 |\u001b[39m  const res = await request.get(\n  \u001b[90m  |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m7 |\u001b[39m    `${MAILPIT_URL}/api/v1/search?query=${encodeURIComponent(`to:${to}`)}`,\n  \u001b[90m8 |\u001b[39m  );\n  \u001b[90m9 |\u001b[39m  expect(res.ok()).toBeTruthy();\n"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "[webServer] [mail] failed to send password reset email: dial tcp 127.0.0.1:1025: connect: connection refused\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-09T14:02:13.322Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/auth-password-reset-Passwo-c3f1a-ws-a-reset-link-by-email-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/auth-password-reset-Passwo-c3f1a-ws-a-reset-link-by-email-chromium/trace.zip"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/auth-password-reset-Passwo-c3f1a-ws-a-reset-link-by-email-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/helpers/mailbox.ts",
+                        "column": 29,
+                        "line": 6
+                      }
+                    },
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 1187,
+                      "error": {
+                        "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:8025\nCall log:\n\u001b[2m  - → GET http://localhost:8025/api/v1/search?query=to%3Areset-user%40example.test\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.65.2 (x64; ubuntu 24.04) node/22.22\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
+                        "stack": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:8025\nCall log:\n\u001b[2m  - → GET http://localhost:8025/api/v1/search?query=to%3Areset-user%40example.test\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.65.2 (x64; ubuntu 24.04) node/22.22\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n    at latestEmailTo (/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/helpers/mailbox.ts:6:29)\n    at /home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/auth/password-reset.spec.ts:21:25",
+                        "location": {
+                          "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/helpers/mailbox.ts",
+                          "column": 29,
+                          "line": 6
+                        },
+                        "snippet": "  \u001b[90m5 |\u001b[39mexport async function latestEmailTo(request: APIRequestContext, to: string) {\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m6 |\u001b[39m  const res = await request.get(\n  \u001b[90m  |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m7 |\u001b[39m    `${MAILPIT_URL}/api/v1/search?query=${encodeURIComponent(`to:${to}`)}`,\n  \u001b[90m8 |\u001b[39m  );\n  \u001b[90m9 |\u001b[39m  expect(res.ok()).toBeTruthy();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/helpers/mailbox.ts",
+                            "column": 29,
+                            "line": 6
+                          },
+                          "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:8025\nCall log:\n\u001b[2m  - → GET http://localhost:8025/api/v1/search?query=to%3Areset-user%40example.test\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.65.2 (x64; ubuntu 24.04) node/22.22\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n\n  \u001b[90m5 |\u001b[39mexport async function latestEmailTo(request: APIRequestContext, to: string) {\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m6 |\u001b[39m  const res = await request.get(\n  \u001b[90m  |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m7 |\u001b[39m    `${MAILPIT_URL}/api/v1/search?query=${encodeURIComponent(`to:${to}`)}`,\n  \u001b[90m8 |\u001b[39m  );\n  \u001b[90m9 |\u001b[39m  expect(res.ok()).toBeTruthy();\n"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "[webServer] [mail] failed to send password reset email: dial tcp 127.0.0.1:1025: connect: connection refused\n"
+                        }
+                      ],
+                      "retry": 1,
+                      "startTime": "2026-12-09T14:02:25.692Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/auth-password-reset-Passwo-c3f1a-ws-a-reset-link-by-email-chromium-retry1/test-failed-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/auth-password-reset-Passwo-c3f1a-ws-a-reset-link-by-email-chromium-retry1/trace.zip"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/auth-password-reset-Passwo-c3f1a-ws-a-reset-link-by-email-chromium-retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/helpers/mailbox.ts",
+                        "column": 29,
+                        "line": 6
+                      }
+                    },
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 1204,
+                      "error": {
+                        "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:8025\nCall log:\n\u001b[2m  - → GET http://localhost:8025/api/v1/search?query=to%3Areset-user%40example.test\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.65.2 (x64; ubuntu 24.04) node/22.22\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
+                        "stack": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:8025\nCall log:\n\u001b[2m  - → GET http://localhost:8025/api/v1/search?query=to%3Areset-user%40example.test\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.65.2 (x64; ubuntu 24.04) node/22.22\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n    at latestEmailTo (/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/helpers/mailbox.ts:6:29)\n    at /home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/auth/password-reset.spec.ts:21:25",
+                        "location": {
+                          "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/helpers/mailbox.ts",
+                          "column": 29,
+                          "line": 6
+                        },
+                        "snippet": "  \u001b[90m5 |\u001b[39mexport async function latestEmailTo(request: APIRequestContext, to: string) {\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m6 |\u001b[39m  const res = await request.get(\n  \u001b[90m  |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m7 |\u001b[39m    `${MAILPIT_URL}/api/v1/search?query=${encodeURIComponent(`to:${to}`)}`,\n  \u001b[90m8 |\u001b[39m  );\n  \u001b[90m9 |\u001b[39m  expect(res.ok()).toBeTruthy();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/helpers/mailbox.ts",
+                            "column": 29,
+                            "line": 6
+                          },
+                          "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:8025\nCall log:\n\u001b[2m  - → GET http://localhost:8025/api/v1/search?query=to%3Areset-user%40example.test\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.65.2 (x64; ubuntu 24.04) node/22.22\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n\n  \u001b[90m5 |\u001b[39mexport async function latestEmailTo(request: APIRequestContext, to: string) {\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m6 |\u001b[39m  const res = await request.get(\n  \u001b[90m  |\u001b[39m                            \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m7 |\u001b[39m    `${MAILPIT_URL}/api/v1/search?query=${encodeURIComponent(`to:${to}`)}`,\n  \u001b[90m8 |\u001b[39m  );\n  \u001b[90m9 |\u001b[39m  expect(res.ok()).toBeTruthy();\n"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "[webServer] [mail] failed to send password reset email: dial tcp 127.0.0.1:1025: connect: connection refused\n"
+                        }
+                      ],
+                      "retry": 2,
+                      "startTime": "2026-12-09T14:02:34.432Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/auth-password-reset-Passwo-c3f1a-ws-a-reset-link-by-email-chromium-retry2/test-failed-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/auth-password-reset-Passwo-c3f1a-ws-a-reset-link-by-email-chromium-retry2/trace.zip"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/auth-password-reset-Passwo-c3f1a-ws-a-reset-link-by-email-chromium-retry2/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/helpers/mailbox.ts",
+                        "column": 29,
+                        "line": 6
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "5b9e0c2a71f4d3e8a6c1-0d7f2e9b4a8c3f15e6d2",
+              "file": "auth/password-reset.spec.ts",
+              "line": 15,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "cart.spec.ts",
+      "file": "cart.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Cart",
+          "file": "cart.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "adds an item and shows it in the cart",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2148,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T14:02:13.184Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a1c7e93f02b84d6e5f1a-7e2b9c4d1a6f8e3b0c5d",
+              "file": "cart.spec.ts",
+              "line": 9,
+              "column": 7
+            },
+            {
+              "title": "applies a percentage promo code to the order total",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5612,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('cart-total')\nExpected: \u001b[32m\"$45.00\"\u001b[39m\nReceived: \u001b[31m\"$40.50\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('cart-total')\u001b[22m\n\u001b[2m    9 × locator resolved to <span class=\"cart-summary__total\" data-testid=\"cart-total\">$40.50</span>\u001b[22m\n\u001b[2m      - unexpected value \"$40.50\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('cart-total')\nExpected: \u001b[32m\"$45.00\"\u001b[39m\nReceived: \u001b[31m\"$40.50\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('cart-total')\u001b[22m\n\u001b[2m    9 × locator resolved to <span class=\"cart-summary__total\" data-testid=\"cart-total\">$40.50</span>\u001b[22m\n\u001b[2m      - unexpected value \"$40.50\"\u001b[22m\n\n    at /home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/cart.spec.ts:32:51",
+                        "location": {
+                          "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/cart.spec.ts",
+                          "column": 51,
+                          "line": 32
+                        },
+                        "snippet": "  \u001b[90m27 |\u001b[39m    await page.getByLabel('Promo code').fill('SAVE10');\n  \u001b[90m28 |\u001b[39m    await page.getByRole('button', { name: 'Apply' }).click();\n  \u001b[90m29 |\u001b[39m    await expect(page.getByTestId('promo-applied')).toHaveText('SAVE10: 10% off');\n  \u001b[90m30 |\u001b[39m\n  \u001b[90m31 |\u001b[39m    // Subtotal $50.00 (2 × Field Notebook @ $25.00), 10% off\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m32 |\u001b[39m    await expect(page.getByTestId('cart-total')).toHaveText('$45.00');\n  \u001b[90m   |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m33 |\u001b[39m  });\n  \u001b[90m34 |\u001b[39m});"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/cart.spec.ts",
+                            "column": 51,
+                            "line": 32
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('cart-total')\nExpected: \u001b[32m\"$45.00\"\u001b[39m\nReceived: \u001b[31m\"$40.50\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('cart-total')\u001b[22m\n\u001b[2m    9 × locator resolved to <span class=\"cart-summary__total\" data-testid=\"cart-total\">$40.50</span>\u001b[22m\n\u001b[2m      - unexpected value \"$40.50\"\u001b[22m\n\n\n  \u001b[90m27 |\u001b[39m    await page.getByLabel('Promo code').fill('SAVE10');\n  \u001b[90m28 |\u001b[39m    await page.getByRole('button', { name: 'Apply' }).click();\n  \u001b[90m29 |\u001b[39m    await expect(page.getByTestId('promo-applied')).toHaveText('SAVE10: 10% off');\n  \u001b[90m30 |\u001b[39m\n  \u001b[90m31 |\u001b[39m    // Subtotal $50.00 (2 × Field Notebook @ $25.00), 10% off\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m32 |\u001b[39m    await expect(page.getByTestId('cart-total')).toHaveText('$45.00');\n  \u001b[90m   |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m33 |\u001b[39m  });\n  \u001b[90m34 |\u001b[39m});\n"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T14:02:15.383Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/cart-Cart-applies-a-percentage-promo-code-to-the-order-total-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/cart-Cart-applies-a-percentage-promo-code-to-the-order-total-chromium/trace.zip"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/cart-Cart-applies-a-percentage-promo-code-to-the-order-total-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/cart.spec.ts",
+                        "column": 51,
+                        "line": 32
+                      }
+                    },
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5498,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('cart-total')\nExpected: \u001b[32m\"$45.00\"\u001b[39m\nReceived: \u001b[31m\"$40.50\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('cart-total')\u001b[22m\n\u001b[2m    9 × locator resolved to <span class=\"cart-summary__total\" data-testid=\"cart-total\">$40.50</span>\u001b[22m\n\u001b[2m      - unexpected value \"$40.50\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('cart-total')\nExpected: \u001b[32m\"$45.00\"\u001b[39m\nReceived: \u001b[31m\"$40.50\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('cart-total')\u001b[22m\n\u001b[2m    9 × locator resolved to <span class=\"cart-summary__total\" data-testid=\"cart-total\">$40.50</span>\u001b[22m\n\u001b[2m      - unexpected value \"$40.50\"\u001b[22m\n\n    at /home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/cart.spec.ts:32:51",
+                        "location": {
+                          "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/cart.spec.ts",
+                          "column": 51,
+                          "line": 32
+                        },
+                        "snippet": "  \u001b[90m27 |\u001b[39m    await page.getByLabel('Promo code').fill('SAVE10');\n  \u001b[90m28 |\u001b[39m    await page.getByRole('button', { name: 'Apply' }).click();\n  \u001b[90m29 |\u001b[39m    await expect(page.getByTestId('promo-applied')).toHaveText('SAVE10: 10% off');\n  \u001b[90m30 |\u001b[39m\n  \u001b[90m31 |\u001b[39m    // Subtotal $50.00 (2 × Field Notebook @ $25.00), 10% off\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m32 |\u001b[39m    await expect(page.getByTestId('cart-total')).toHaveText('$45.00');\n  \u001b[90m   |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m33 |\u001b[39m  });\n  \u001b[90m34 |\u001b[39m});"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/cart.spec.ts",
+                            "column": 51,
+                            "line": 32
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('cart-total')\nExpected: \u001b[32m\"$45.00\"\u001b[39m\nReceived: \u001b[31m\"$40.50\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('cart-total')\u001b[22m\n\u001b[2m    9 × locator resolved to <span class=\"cart-summary__total\" data-testid=\"cart-total\">$40.50</span>\u001b[22m\n\u001b[2m      - unexpected value \"$40.50\"\u001b[22m\n\n\n  \u001b[90m27 |\u001b[39m    await page.getByLabel('Promo code').fill('SAVE10');\n  \u001b[90m28 |\u001b[39m    await page.getByRole('button', { name: 'Apply' }).click();\n  \u001b[90m29 |\u001b[39m    await expect(page.getByTestId('promo-applied')).toHaveText('SAVE10: 10% off');\n  \u001b[90m30 |\u001b[39m\n  \u001b[90m31 |\u001b[39m    // Subtotal $50.00 (2 × Field Notebook @ $25.00), 10% off\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m32 |\u001b[39m    await expect(page.getByTestId('cart-total')).toHaveText('$45.00');\n  \u001b[90m   |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m33 |\u001b[39m  });\n  \u001b[90m34 |\u001b[39m});\n"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-09T14:02:21.226Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/cart-Cart-applies-a-percentage-promo-code-to-the-order-total-chromium-retry1/test-failed-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/cart-Cart-applies-a-percentage-promo-code-to-the-order-total-chromium-retry1/trace.zip"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/cart-Cart-applies-a-percentage-promo-code-to-the-order-total-chromium-retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/cart.spec.ts",
+                        "column": 51,
+                        "line": 32
+                      }
+                    },
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5533,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('cart-total')\nExpected: \u001b[32m\"$45.00\"\u001b[39m\nReceived: \u001b[31m\"$40.50\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('cart-total')\u001b[22m\n\u001b[2m    9 × locator resolved to <span class=\"cart-summary__total\" data-testid=\"cart-total\">$40.50</span>\u001b[22m\n\u001b[2m      - unexpected value \"$40.50\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('cart-total')\nExpected: \u001b[32m\"$45.00\"\u001b[39m\nReceived: \u001b[31m\"$40.50\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('cart-total')\u001b[22m\n\u001b[2m    9 × locator resolved to <span class=\"cart-summary__total\" data-testid=\"cart-total\">$40.50</span>\u001b[22m\n\u001b[2m      - unexpected value \"$40.50\"\u001b[22m\n\n    at /home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/cart.spec.ts:32:51",
+                        "location": {
+                          "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/cart.spec.ts",
+                          "column": 51,
+                          "line": 32
+                        },
+                        "snippet": "  \u001b[90m27 |\u001b[39m    await page.getByLabel('Promo code').fill('SAVE10');\n  \u001b[90m28 |\u001b[39m    await page.getByRole('button', { name: 'Apply' }).click();\n  \u001b[90m29 |\u001b[39m    await expect(page.getByTestId('promo-applied')).toHaveText('SAVE10: 10% off');\n  \u001b[90m30 |\u001b[39m\n  \u001b[90m31 |\u001b[39m    // Subtotal $50.00 (2 × Field Notebook @ $25.00), 10% off\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m32 |\u001b[39m    await expect(page.getByTestId('cart-total')).toHaveText('$45.00');\n  \u001b[90m   |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m33 |\u001b[39m  });\n  \u001b[90m34 |\u001b[39m});"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/cart.spec.ts",
+                            "column": 51,
+                            "line": 32
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('cart-total')\nExpected: \u001b[32m\"$45.00\"\u001b[39m\nReceived: \u001b[31m\"$40.50\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('cart-total')\u001b[22m\n\u001b[2m    9 × locator resolved to <span class=\"cart-summary__total\" data-testid=\"cart-total\">$40.50</span>\u001b[22m\n\u001b[2m      - unexpected value \"$40.50\"\u001b[22m\n\n\n  \u001b[90m27 |\u001b[39m    await page.getByLabel('Promo code').fill('SAVE10');\n  \u001b[90m28 |\u001b[39m    await page.getByRole('button', { name: 'Apply' }).click();\n  \u001b[90m29 |\u001b[39m    await expect(page.getByTestId('promo-applied')).toHaveText('SAVE10: 10% off');\n  \u001b[90m30 |\u001b[39m\n  \u001b[90m31 |\u001b[39m    // Subtotal $50.00 (2 × Field Notebook @ $25.00), 10% off\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m32 |\u001b[39m    await expect(page.getByTestId('cart-total')).toHaveText('$45.00');\n  \u001b[90m   |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m33 |\u001b[39m  });\n  \u001b[90m34 |\u001b[39m});\n"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 2,
+                      "startTime": "2026-12-09T14:02:27.094Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/cart-Cart-applies-a-percentage-promo-code-to-the-order-total-chromium-retry2/test-failed-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/cart-Cart-applies-a-percentage-promo-code-to-the-order-total-chromium-retry2/trace.zip"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/cart-Cart-applies-a-percentage-promo-code-to-the-order-total-chromium-retry2/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/cart.spec.ts",
+                        "column": 51,
+                        "line": 32
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "a1c7e93f02b84d6e5f1a-3d8f1b6e9c2a4f7d0e5b",
+              "file": "cart.spec.ts",
+              "line": 20,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "profile.spec.ts",
+      "file": "profile.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Profile settings",
+          "file": "profile.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "updates the display name",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 1034,
+                      "error": {
+                        "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Save' }) resolved to 2 elements:\n    1) <button type=\"submit\" class=\"btn btn-primary\">Save</button> aka getByRole('button', { name: 'Save', exact: true })\n    2) <button type=\"button\" class=\"btn btn-secondary\">Save as draft</button> aka getByRole('button', { name: 'Save as draft' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save' })\u001b[22m\n",
+                        "stack": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Save' }) resolved to 2 elements:\n    1) <button type=\"submit\" class=\"btn btn-primary\">Save</button> aka getByRole('button', { name: 'Save', exact: true })\n    2) <button type=\"button\" class=\"btn btn-secondary\">Save as draft</button> aka getByRole('button', { name: 'Save as draft' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save' })\u001b[22m\n\n    at /home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/profile.spec.ts:17:55",
+                        "location": {
+                          "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/profile.spec.ts",
+                          "column": 55,
+                          "line": 17
+                        },
+                        "snippet": "  \u001b[90m14 |\u001b[39m  test('updates the display name', async ({ page }) => {\n  \u001b[90m15 |\u001b[39m    await page.goto('/settings/profile');\n  \u001b[90m16 |\u001b[39m    await page.getByLabel('Display name').fill('Ada L.');\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m17 |\u001b[39m    await page.getByRole('button', { name: 'Save' }).click();\n  \u001b[90m   |\u001b[39m                                                      \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m18 |\u001b[39m\n  \u001b[90m19 |\u001b[39m    await expect(page.getByRole('status')).toHaveText('Profile updated');\n  \u001b[90m20 |\u001b[39m  });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/profile.spec.ts",
+                            "column": 55,
+                            "line": 17
+                          },
+                          "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Save' }) resolved to 2 elements:\n    1) <button type=\"submit\" class=\"btn btn-primary\">Save</button> aka getByRole('button', { name: 'Save', exact: true })\n    2) <button type=\"button\" class=\"btn btn-secondary\">Save as draft</button> aka getByRole('button', { name: 'Save as draft' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save' })\u001b[22m\n\n\n  \u001b[90m14 |\u001b[39m  test('updates the display name', async ({ page }) => {\n  \u001b[90m15 |\u001b[39m    await page.goto('/settings/profile');\n  \u001b[90m16 |\u001b[39m    await page.getByLabel('Display name').fill('Ada L.');\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m17 |\u001b[39m    await page.getByRole('button', { name: 'Save' }).click();\n  \u001b[90m   |\u001b[39m                                                      \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m18 |\u001b[39m\n  \u001b[90m19 |\u001b[39m    await expect(page.getByRole('status')).toHaveText('Profile updated');\n  \u001b[90m20 |\u001b[39m  });\n"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T14:02:14.742Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/profile-Profile-settings-updates-the-display-name-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/profile-Profile-settings-updates-the-display-name-chromium/trace.zip"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/profile-Profile-settings-updates-the-display-name-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/profile.spec.ts",
+                        "column": 55,
+                        "line": 17
+                      }
+                    },
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 986,
+                      "error": {
+                        "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Save' }) resolved to 2 elements:\n    1) <button type=\"submit\" class=\"btn btn-primary\">Save</button> aka getByRole('button', { name: 'Save', exact: true })\n    2) <button type=\"button\" class=\"btn btn-secondary\">Save as draft</button> aka getByRole('button', { name: 'Save as draft' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save' })\u001b[22m\n",
+                        "stack": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Save' }) resolved to 2 elements:\n    1) <button type=\"submit\" class=\"btn btn-primary\">Save</button> aka getByRole('button', { name: 'Save', exact: true })\n    2) <button type=\"button\" class=\"btn btn-secondary\">Save as draft</button> aka getByRole('button', { name: 'Save as draft' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save' })\u001b[22m\n\n    at /home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/profile.spec.ts:17:55",
+                        "location": {
+                          "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/profile.spec.ts",
+                          "column": 55,
+                          "line": 17
+                        },
+                        "snippet": "  \u001b[90m14 |\u001b[39m  test('updates the display name', async ({ page }) => {\n  \u001b[90m15 |\u001b[39m    await page.goto('/settings/profile');\n  \u001b[90m16 |\u001b[39m    await page.getByLabel('Display name').fill('Ada L.');\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m17 |\u001b[39m    await page.getByRole('button', { name: 'Save' }).click();\n  \u001b[90m   |\u001b[39m                                                      \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m18 |\u001b[39m\n  \u001b[90m19 |\u001b[39m    await expect(page.getByRole('status')).toHaveText('Profile updated');\n  \u001b[90m20 |\u001b[39m  });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/profile.spec.ts",
+                            "column": 55,
+                            "line": 17
+                          },
+                          "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Save' }) resolved to 2 elements:\n    1) <button type=\"submit\" class=\"btn btn-primary\">Save</button> aka getByRole('button', { name: 'Save', exact: true })\n    2) <button type=\"button\" class=\"btn btn-secondary\">Save as draft</button> aka getByRole('button', { name: 'Save as draft' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save' })\u001b[22m\n\n\n  \u001b[90m14 |\u001b[39m  test('updates the display name', async ({ page }) => {\n  \u001b[90m15 |\u001b[39m    await page.goto('/settings/profile');\n  \u001b[90m16 |\u001b[39m    await page.getByLabel('Display name').fill('Ada L.');\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m17 |\u001b[39m    await page.getByRole('button', { name: 'Save' }).click();\n  \u001b[90m   |\u001b[39m                                                      \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m18 |\u001b[39m\n  \u001b[90m19 |\u001b[39m    await expect(page.getByRole('status')).toHaveText('Profile updated');\n  \u001b[90m20 |\u001b[39m  });\n"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-09T14:02:26.962Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/profile-Profile-settings-updates-the-display-name-chromium-retry1/test-failed-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/profile-Profile-settings-updates-the-display-name-chromium-retry1/trace.zip"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/profile-Profile-settings-updates-the-display-name-chromium-retry1/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/profile.spec.ts",
+                        "column": 55,
+                        "line": 17
+                      }
+                    },
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 1011,
+                      "error": {
+                        "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Save' }) resolved to 2 elements:\n    1) <button type=\"submit\" class=\"btn btn-primary\">Save</button> aka getByRole('button', { name: 'Save', exact: true })\n    2) <button type=\"button\" class=\"btn btn-secondary\">Save as draft</button> aka getByRole('button', { name: 'Save as draft' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save' })\u001b[22m\n",
+                        "stack": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Save' }) resolved to 2 elements:\n    1) <button type=\"submit\" class=\"btn btn-primary\">Save</button> aka getByRole('button', { name: 'Save', exact: true })\n    2) <button type=\"button\" class=\"btn btn-secondary\">Save as draft</button> aka getByRole('button', { name: 'Save as draft' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save' })\u001b[22m\n\n    at /home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/profile.spec.ts:17:55",
+                        "location": {
+                          "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/profile.spec.ts",
+                          "column": 55,
+                          "line": 17
+                        },
+                        "snippet": "  \u001b[90m14 |\u001b[39m  test('updates the display name', async ({ page }) => {\n  \u001b[90m15 |\u001b[39m    await page.goto('/settings/profile');\n  \u001b[90m16 |\u001b[39m    await page.getByLabel('Display name').fill('Ada L.');\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m17 |\u001b[39m    await page.getByRole('button', { name: 'Save' }).click();\n  \u001b[90m   |\u001b[39m                                                      \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m18 |\u001b[39m\n  \u001b[90m19 |\u001b[39m    await expect(page.getByRole('status')).toHaveText('Profile updated');\n  \u001b[90m20 |\u001b[39m  });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/profile.spec.ts",
+                            "column": 55,
+                            "line": 17
+                          },
+                          "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Save' }) resolved to 2 elements:\n    1) <button type=\"submit\" class=\"btn btn-primary\">Save</button> aka getByRole('button', { name: 'Save', exact: true })\n    2) <button type=\"button\" class=\"btn btn-secondary\">Save as draft</button> aka getByRole('button', { name: 'Save as draft' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Save' })\u001b[22m\n\n\n  \u001b[90m14 |\u001b[39m  test('updates the display name', async ({ page }) => {\n  \u001b[90m15 |\u001b[39m    await page.goto('/settings/profile');\n  \u001b[90m16 |\u001b[39m    await page.getByLabel('Display name').fill('Ada L.');\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m17 |\u001b[39m    await page.getByRole('button', { name: 'Save' }).click();\n  \u001b[90m   |\u001b[39m                                                      \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m18 |\u001b[39m\n  \u001b[90m19 |\u001b[39m    await expect(page.getByRole('status')).toHaveText('Profile updated');\n  \u001b[90m20 |\u001b[39m  });\n"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 2,
+                      "startTime": "2026-12-09T14:02:35.712Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/profile-Profile-settings-updates-the-display-name-chromium-retry2/test-failed-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/profile-Profile-settings-updates-the-display-name-chromium-retry2/trace.zip"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/profile-Profile-settings-updates-the-display-name-chromium-retry2/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/profile.spec.ts",
+                        "column": 55,
+                        "line": 17
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e4f8a2c6b0d93e7f1a5c-9b3e7d1f5a2c8e4b6d0f",
+              "file": "profile.spec.ts",
+              "line": 14,
+              "column": 7
+            },
+            {
+              "title": "uploads an avatar image",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1876,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T14:02:28.072Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e4f8a2c6b0d93e7f1a5c-1f6c3a8e2d9b5f0c7e4a",
+              "file": "profile.spec.ts",
+              "line": 22,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "search.spec.ts",
+      "file": "search.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Product search",
+          "file": "search.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "filters products by keyword",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5871,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('listitem').filter({ has: getByRole('heading', { level: 3 }) })\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { level: 3 }) })\u001b[22m\n\u001b[2m    10 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('listitem').filter({ has: getByRole('heading', { level: 3 }) })\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { level: 3 }) })\u001b[22m\n\u001b[2m    10 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n\n    at /home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/search.spec.ts:13:27",
+                        "location": {
+                          "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/search.spec.ts",
+                          "column": 27,
+                          "line": 13
+                        },
+                        "snippet": "  \u001b[90m 8 |\u001b[39m  test('filters products by keyword', async ({ page }) => {\n  \u001b[90m 9 |\u001b[39m    await page.goto('/products');\n  \u001b[90m10 |\u001b[39m    await page.getByRole('searchbox', { name: 'Search products' }).fill('notebook');\n  \u001b[90m11 |\u001b[39m\n  \u001b[90m12 |\u001b[39m    const results = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 3 }) });\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m13 |\u001b[39m    await expect(results).toHaveCount(3);\n  \u001b[90m   |\u001b[39m                          \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m14 |\u001b[39m  });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/search.spec.ts",
+                            "column": 27,
+                            "line": 13
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('listitem').filter({ has: getByRole('heading', { level: 3 }) })\nExpected: \u001b[32m3\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('listitem').filter({ has: getByRole('heading', { level: 3 }) })\u001b[22m\n\u001b[2m    10 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n\n\n  \u001b[90m 8 |\u001b[39m  test('filters products by keyword', async ({ page }) => {\n  \u001b[90m 9 |\u001b[39m    await page.goto('/products');\n  \u001b[90m10 |\u001b[39m    await page.getByRole('searchbox', { name: 'Search products' }).fill('notebook');\n  \u001b[90m11 |\u001b[39m\n  \u001b[90m12 |\u001b[39m    const results = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 3 }) });\n\u001b[31m\u001b[1m>\u001b[39m\u001b[22m \u001b[90m13 |\u001b[39m    await expect(results).toHaveCount(3);\n  \u001b[90m   |\u001b[39m                          \u001b[31m\u001b[1m^\u001b[39m\u001b[22m\n  \u001b[90m14 |\u001b[39m  });\n"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[search] index warm-up still running (412 of 1200 documents)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T14:02:13.194Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/search-Product-search-filters-products-by-keyword-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/search-Product-search-filters-products-by-keyword-chromium/trace.zip"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/test-results/search-Product-search-filters-products-by-keyword-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/runner/work/ci-triage-agent/ci-triage-agent/apps/demo-app/tests/search.spec.ts",
+                        "column": 27,
+                        "line": 13
+                      }
+                    },
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1644,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-09T14:02:21.284Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "flaky"
+                }
+              ],
+              "id": "7c2d9f4b1e8a6c3d0f5b-4a9e2c7f1b6d8e3a5c0f",
+              "file": "search.spec.ts",
+              "line": 8,
+              "column": 7
+            },
+            {
+              "title": "shows an empty state when nothing matches",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1203,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-09T14:02:23.012Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7c2d9f4b1e8a6c3d0f5b-8e1b5d3a9c7f2e6b4d0a",
+              "file": "search.spec.ts",
+              "line": 16,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T14:02:11.482Z",
+    "duration": 27118.442,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 1
+  }
+}
