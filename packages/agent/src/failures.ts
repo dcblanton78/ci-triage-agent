@@ -25,3 +25,54 @@ export function collectAllSpecTitles(report: Report): string[] {
   }
   return titles;
 }
+
+/** One failing (or flaky) test, with what the agent needs to triage it. */
+export interface Failure {
+  titlePath: string[];
+  file: string;
+  line: number;
+  projectName: string;
+  status: "unexpected" | "flaky";
+  attempts: unknown[]; // TODO step 3
+}
+
+/** Collects failures from this suite and every suite nested inside it. */
+function collectFailuresFromSuite(suite: Suite, parentPath: string[]): Failure[] {
+  // Blank 1: where this suite sits = where its parent sat, plus its own title.
+  const path = [...parentPath, suite.title];
+  const failures: Failure[] = [];
+
+  for (const spec of suite.specs) {
+    for (const test of spec.tests) {
+      // Blank 2: skip tests that passed or were skipped.
+      if (test.status !== "unexpected" && test.status !== "flaky") {
+        continue;
+      }
+      failures.push({
+        // Blank 3: the suite's path plus this spec's own title.
+        titlePath: [...path, spec.title],
+        file: spec.file,
+        line: spec.line,
+        projectName: test.projectName,
+        status: test.status,
+        attempts: [],
+      });
+    }
+  }
+
+  for (const child of suite.suites ?? []) {
+    // Blank 4: the child's parent is this suite, so it gets `path`, not `parentPath`.
+    failures.push(...collectFailuresFromSuite(child, path));
+  }
+
+  return failures;
+}
+
+/** Returns every failing or flaky test in the whole report. */
+export function collectFailures(report: Report): Failure[] {
+  const failures: Failure[] = [];
+  for (const suite of report.suites) {
+    failures.push(...collectFailuresFromSuite(suite, []));
+  }
+  return failures;
+}
