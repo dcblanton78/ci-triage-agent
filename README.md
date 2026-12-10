@@ -15,12 +15,12 @@ Most test failures in CI get the same manual triage: open the run, read the logs
 
 ## How it works
 
-| Part | Path | What it does |
-| --- | --- | --- |
-| Demo app | `apps/demo-app` | Small web app with deliberately flaky Playwright tests (eval ground truth) |
-| MCP server | `packages/mcp-github-actions` | Read-only tools: list workflow runs, get failed jobs, fetch logs and report artifacts |
-| Agent | `packages/agent` | TypeScript agent on the Claude Agent SDK that classifies each failure and drafts an issue |
-| Evals | `evals` | Labeled failures, scorers per category, CI gate |
+| Part       | Path                          | What it does                                                                              |
+| ---------- | ----------------------------- | ----------------------------------------------------------------------------------------- |
+| Demo app   | `apps/demo-app`               | Small web app with deliberately flaky Playwright tests (eval ground truth)                |
+| MCP server | `packages/mcp-github-actions` | Read-only tools: list workflow runs, get failed jobs, fetch logs and report artifacts     |
+| Agent      | `packages/agent`              | TypeScript agent on the Claude Agent SDK that classifies each failure and drafts an issue |
+| Evals      | `evals`                       | Labeled failures, scorers per category, CI gate                                           |
 
 Real failure data comes from public CI runs of open-source projects, starting with [freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) and [Cal.com](https://github.com/calcom/cal.com).
 

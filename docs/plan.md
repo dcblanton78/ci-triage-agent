@@ -16,11 +16,11 @@ Wrap GitHub Actions first. Large open-source projects with Playwright suites, Pl
 
 Keep the server to three read-only tools: list workflow runs, get a run's failed jobs, and fetch the logs or Playwright report artifact. GitHub already publishes an official MCP server. Writing a narrow one yourself is how you learn, and comparing the two makes good material for a post.
 
-| Source | What it gives the agent | Role |
-| --- | --- | --- |
-| Public repos on GitHub Actions | Real failures, flaky history, logs | Realism and Post 1 numbers |
-| Your demo app | Known, deliberately planted failures | Eval ground truth |
-| ReportPortal, run in Docker (optional) | Failure history, dashboards | Second MCP server in January |
+| Source                                 | What it gives the agent              | Role                         |
+| -------------------------------------- | ------------------------------------ | ---------------------------- |
+| Public repos on GitHub Actions         | Real failures, flaky history, logs   | Realism and Post 1 numbers   |
+| Your demo app                          | Known, deliberately planted failures | Eval ground truth            |
+| ReportPortal, run in Docker (optional) | Failure history, dashboards          | Second MCP server in January |
 
 **Target repos:** [freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) is the primary source. It has one dedicated Playwright workflow with a browser × Node matrix and uploaded reports. [Cal.com](https://github.com/calcom/cal.com) is the second, with messier failures across its web app, app-store and embed suites. [Rocket.Chat](https://github.com/RocketChat/Rocket.Chat) is a backup, because its CI retries give pass-on-retry flaky labels for free.
 
@@ -59,11 +59,11 @@ December gives you a working system. January makes it measurable and governed, w
 
 Post when each milestone ships, and show something real every time: a number, a trace, a failing gate. Everything shown comes from the public repo.
 
-| Post | Target date | Working title | Proof to show |
-| --- | --- | --- | --- |
-| 1 | Dec 23 | I built my first agent in code and pointed it at real CI failures | Repo link, the first triage accuracy number |
-| 2 | Jan 9 | Tracing an agent's wrong answer to the exact prompt and tool call | Trace screenshot |
-| 3 | Jan 23 | Regression testing for prompts: what QA already knows about AI | CI run blocked by an accuracy drop, model comparison |
-| 4 | Jan 30 | Which tools should an agent be allowed to touch? | Gateway audit log, architecture diagram |
+| Post | Target date | Working title                                                     | Proof to show                                        |
+| ---- | ----------- | ----------------------------------------------------------------- | ---------------------------------------------------- |
+| 1    | Dec 23      | I built my first agent in code and pointed it at real CI failures | Repo link, the first triage accuracy number          |
+| 2    | Jan 9       | Tracing an agent's wrong answer to the exact prompt and tool call | Trace screenshot                                     |
+| 3    | Jan 23      | Regression testing for prompts: what QA already knows about AI    | CI run blocked by an accuracy drop, model comparison |
+| 4    | Jan 30      | Which tools should an agent be allowed to touch?                  | Gateway audit log, architecture diagram              |
 
 Post 3 is the most important one, because evals are where a QA background gives you an advantage most AI engineers don't have. End each post with a question, as Elena did, so people comment.
