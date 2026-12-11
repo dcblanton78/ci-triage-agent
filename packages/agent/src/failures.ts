@@ -1,4 +1,6 @@
-import type { Report, Suite } from "./report.js";
+import { stripVTControlCharacters } from "node:util";
+
+import type { Report, Suite, TestResult } from "./report.js";
 
 /** Returns the title of every spec in this suite and all suites nested inside it. */
 export function collectSpecTitles(suite: Suite): string[] {
@@ -26,6 +28,13 @@ export function collectAllSpecTitles(report: Report): string[] {
   return titles;
 }
 
+/** One run of a test: the first try, or a retry. */
+export interface Attempt {
+  retry: number;
+  status: TestResult["status"];
+  error: string | null;
+}
+
 /** One failing (or flaky) test, with what the agent needs to triage it. */
 export interface Failure {
   titlePath: string[];
@@ -33,7 +42,16 @@ export interface Failure {
   line: number;
   projectName: string;
   status: "unexpected" | "flaky";
-  attempts: unknown[]; // TODO step 3
+  attempts: Attempt[];
+}
+
+/** Converts one raw Playwright result into a clean attempt for the agent. */
+function toAttempt(result: TestResult): Attempt {
+  return {
+    retry: result.retry,
+    status: result.status,
+    error: result.error === undefined ? null : stripVTControlCharacters(result.error.message),
+  };
 }
 
 /** Collects failures from this suite and every suite nested inside it. */
@@ -55,7 +73,7 @@ function collectFailuresFromSuite(suite: Suite, parentPath: string[]): Failure[]
         line: spec.line,
         projectName: test.projectName,
         status: test.status,
-        attempts: [],
+        attempts: test.results.map(toAttempt),
       });
     }
   }
