@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { readFileSync } from "node:fs";
 
 // One attempt's error. Only the message for now.
 const ErrorSchema = z.object({
@@ -53,3 +54,18 @@ export type Suite = z.infer<typeof SuiteSchema>;
 export type Spec = z.infer<typeof SpecSchema>;
 export type PlaywrightTest = z.infer<typeof TestSchema>;
 export type TestResult = z.infer<typeof ResultSchema>;
+
+/** Reads a Playwright JSON report from disk and validates its shape. Throws if it isn't one. */
+export function loadReport(url: URL): Report {
+  const text = readFileSync(url, "utf8");
+  const json: unknown = JSON.parse(text);
+  const result = ReportSchema.safeParse(json);
+
+  if (!result.success) {
+    throw new Error(
+      `Not a valid Playwright JSON report: ${url.pathname}\n${z.prettifyError(result.error)}`,
+    );
+  }
+
+  return result.data;
+}
