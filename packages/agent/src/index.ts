@@ -1,6 +1,8 @@
 import { query } from "@anthropic-ai/claude-agent-sdk";
 import { loadEnv } from "./env.js";
 import { createTriageServer } from "./tools.js";
+import { TriageSchema } from "./triage.js";
+import { z } from "zod";
 
 loadEnv();
 
@@ -22,12 +24,19 @@ const run = query({
     allowedTools: ["mcp__triage__get_failures"],
     settingSources: [],
     maxTurns: 5,
-    maxBudgetUsd: 0.5,
+    maxBudgetUsd: 1.0,
+    outputFormat: {
+      type: "json_schema",
+      schema: z.toJSONSchema(TriageSchema, { target: "draft-7" }),
+    },
   },
 });
 
 for await (const message of run) {
-  if (message.type === "assistant") {
+  if (message.type === "system" && message.subtype === "init") {
+    // Which credential pays for this run. 'ANTHROPIC_API_KEY' means the key from .env or the shell.
+    console.log(`[init] model: ${message.model}, credentials: ${message.apiKeySource}`);
+  } else if (message.type === "assistant") {
     for (const block of message.message.content) {
       if (block.type === "text") {
         console.log(`\nClaude: ${block.text}`);
@@ -39,5 +48,25 @@ for await (const message of run) {
     console.log(
       `\n[${message.subtype}] turns: ${String(message.num_turns)}, cost: $${message.total_cost_usd.toFixed(4)}`,
     );
+    // Where the cost went, per model: tokens in, tokens out (thinking included), and cache reads.
+    for (const [model, usage] of Object.entries(message.modelUsage)) {
+      console.log(
+        `  ${model}: input ${String(usage.inputTokens)}, output ${String(usage.outputTokens)}` +
+          ` (thinking ${String(usage.thinkingTokens ?? 0)}), cache read ${String(usage.cacheReadInputTokens)},` +
+          ` cache write ${String(usage.cacheCreationInputTokens)}, $${usage.costUSD.toFixed(4)}`,
+      );
+    }
+
+    if (message.subtype === "success") {
+      const triage = TriageSchema.safeParse(message.structured_output);
+      if (!triage.success) {
+        console.error(`Claude's answer didn't match the schema:\n${z.prettifyError(triage.error)}`);
+        process.exitCode = 1;
+      } else {
+        for (const failure of triage.data.failures) {
+          console.log(`${failure.category.padEnd(12)} ${failure.test}`);
+        }
+      }
+    }
   }
 }
