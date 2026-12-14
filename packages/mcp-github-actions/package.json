@@ -1,0 +1,20 @@
+{
+  "name": "@ci-triage/mcp-github-actions",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --noEmit",
+    "start": "tsx src/index.ts",
+    "inspect": "npx @modelcontextprotocol/inspector@2.19.0 tsx src/index.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "fflate": "^0.8.4",
+    "zod": "^4.6.7"
+  }
+}
