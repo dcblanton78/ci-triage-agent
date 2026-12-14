@@ -17,9 +17,12 @@ const ALL_CORRECT: [string, Category][] = [
   ["search.spec.ts › Product search › filters products by keyword", "flaky"],
 ];
 
+/** The run where all four planted failures failed: the same test names, without categories. */
+const ALL_FAILED = ALL_CORRECT.map(([test]) => test);
+
 describe("scoreTriage", () => {
   it("scores a fully correct triage as 4/4 with no mistakes", () => {
-    const score = scoreTriage(makeTriage(ALL_CORRECT), FIXTURE_ANSWER_KEY);
+    const score = scoreTriage(makeTriage(ALL_CORRECT), FIXTURE_ANSWER_KEY, ALL_FAILED);
 
     expect(score).toEqual({ correct: 4, total: 4, mistakes: [] });
   });
@@ -29,7 +32,7 @@ describe("scoreTriage", () => {
       test.includes("filters products") ? [test, "product-bug"] : [test, category],
     );
 
-    const score = scoreTriage(makeTriage(answers), FIXTURE_ANSWER_KEY);
+    const score = scoreTriage(makeTriage(answers), FIXTURE_ANSWER_KEY, ALL_FAILED);
 
     expect(score.correct).toBe(3);
     expect(score.mistakes).toEqual([
@@ -40,7 +43,7 @@ describe("scoreTriage", () => {
   it("records a test Claude left out as missing", () => {
     const answers = ALL_CORRECT.filter(([test]) => !test.includes("updates the display name"));
 
-    const score = scoreTriage(makeTriage(answers), FIXTURE_ANSWER_KEY);
+    const score = scoreTriage(makeTriage(answers), FIXTURE_ANSWER_KEY, ALL_FAILED);
 
     expect(score.correct).toBe(3);
     expect(score.mistakes).toEqual([
@@ -54,7 +57,7 @@ describe("scoreTriage", () => {
       category,
     ]);
 
-    expect(scoreTriage(makeTriage(answers), FIXTURE_ANSWER_KEY).correct).toBe(4);
+    expect(scoreTriage(makeTriage(answers), FIXTURE_ANSWER_KEY, ALL_FAILED).correct).toBe(4);
   });
 
   it("ignores extra answers that aren't in the answer key", () => {
@@ -63,9 +66,20 @@ describe("scoreTriage", () => {
       ["checkout.spec.ts › pays by card", "product-bug"],
     ];
 
-    expect(scoreTriage(makeTriage(answers), FIXTURE_ANSWER_KEY)).toEqual({
+    expect(scoreTriage(makeTriage(answers), FIXTURE_ANSWER_KEY, ALL_FAILED)).toEqual({
       correct: 4,
       total: 4,
+      mistakes: [],
+    });
+  });
+
+  it("skips answer-key tests that didn't fail in this run", () => {
+    const failedTests = ALL_FAILED.filter((name) => !name.includes("filters products by keyword"));
+    const answers = ALL_CORRECT.filter(([test]) => !test.includes("filters products by keyword"));
+
+    expect(scoreTriage(makeTriage(answers), FIXTURE_ANSWER_KEY, failedTests)).toEqual({
+      correct: 3,
+      total: 3,
       mistakes: [],
     });
   });

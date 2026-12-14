@@ -27,11 +27,21 @@ export const FIXTURE_ANSWER_KEY: AnswerKey = {
   "filters products by keyword": "flaky",
 };
 
-/** Compares Claude's triage with the answer key. */
-export function scoreTriage(triage: Triage, answerKey: AnswerKey): Score {
+/**
+ * Compares Claude's triage with the answer key, counting only the tests that
+ * actually failed in this run. `failedTests` holds each failure's full title path.
+ */
+export function scoreTriage(
+  triage: Triage,
+  answerKey: AnswerKey,
+  failedTests: readonly string[],
+): Score {
   const mistakes: Mistake[] = [];
+  const scored = Object.entries(answerKey).filter(([test]) =>
+    failedTests.some((name) => name.includes(test)),
+  );
 
-  for (const [test, expected] of Object.entries(answerKey)) {
+  for (const [test, expected] of scored) {
     const answer = triage.failures.find((failure) => failure.test.includes(test));
     const actual = answer?.category ?? "missing";
     if (actual !== expected) {
@@ -39,6 +49,6 @@ export function scoreTriage(triage: Triage, answerKey: AnswerKey): Score {
     }
   }
 
-  const total = Object.keys(answerKey).length;
+  const total = scored.length;
   return { correct: total - mistakes.length, total, mistakes };
 }

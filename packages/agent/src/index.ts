@@ -1,6 +1,8 @@
 import { query } from "@anthropic-ai/claude-agent-sdk";
 import { loadEnv } from "./env.js";
 import { createTriageServer } from "./tools.js";
+import { collectFailures } from "./failures.js";
+import { loadReport } from "./report.js";
 import { FIXTURE_ANSWER_KEY, scoreTriage } from "./score.js";
 import { TriageSchema } from "./triage.js";
 import { z } from "zod";
@@ -8,6 +10,11 @@ import { z } from "zod";
 loadEnv();
 
 const REPORT = new URL("../../../apps/demo-app/playwright-report/report.json", import.meta.url);
+
+// The tests that failed in this run, read before calling Claude so a missing report fails for free.
+const failedTests = collectFailures(loadReport(REPORT)).map((failure) =>
+  failure.titlePath.join(" › "),
+);
 
 const SYSTEM_PROMPT = `You triage failed CI runs. Call get_failures to see the failing tests, then for each one say which category it belongs to and why:
 - product-bug: the application behaves incorrectly
@@ -68,7 +75,7 @@ for await (const message of run) {
           console.log(`${failure.category.padEnd(12)} ${failure.test}`);
         }
 
-        const score = scoreTriage(triage.data, FIXTURE_ANSWER_KEY);
+        const score = scoreTriage(triage.data, FIXTURE_ANSWER_KEY, failedTests);
         console.log(`\nScore: ${String(score.correct)}/${String(score.total)}`);
         for (const mistake of score.mistakes) {
           console.log(`  ✗ ${mistake.test}: expected ${mistake.expected}, got ${mistake.actual}`);
