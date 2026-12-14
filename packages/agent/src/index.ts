@@ -7,7 +7,7 @@ import { z } from "zod";
 
 loadEnv();
 
-const REPORT = new URL("../fixtures/playwright-report.json", import.meta.url);
+const REPORT = new URL("../../../apps/demo-app/playwright-report/report.json", import.meta.url);
 
 const SYSTEM_PROMPT = `You triage failed CI runs. Call get_failures to see the failing tests, then for each one say which category it belongs to and why:
 - product-bug: the application behaves incorrectly
