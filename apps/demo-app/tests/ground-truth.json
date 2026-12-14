@@ -1,0 +1,6 @@
+{
+  "sends a reset link by email": "environment",
+  "applies a percentage promo code to the order total": "product-bug",
+  "updates the display name": "test-bug",
+  "filters products by keyword": "flaky"
+}

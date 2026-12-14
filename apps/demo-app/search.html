@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Product search · Demo shop</title>
+    <script type="module" src="/src/search.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Product search</h1>
+
+      <form id="search-form" role="search">
+        <label for="query">Search products</label>
+        <input id="query" name="q" type="search" />
+        <button type="submit">Search</button>
+      </form>
+
+      <ul id="search-results" aria-label="Search results"></ul>
+      <p id="search-empty" hidden></p>
+    </main>
+  </body>
+</html>

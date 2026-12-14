@@ -1,0 +1,16 @@
+{
+  "name": "@ci-triage/demo-app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A tiny shop with deliberately planted Playwright failures, one per triage category.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "vite": "^8.4.3"
+  }
+}

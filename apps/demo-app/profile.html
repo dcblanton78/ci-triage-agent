@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Profile settings · Demo shop</title>
+    <script type="module" src="/src/profile.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Profile settings</h1>
+
+      <form id="profile-form">
+        <label for="display-name">Display name</label>
+        <input id="display-name" name="displayName" value="Sam" />
+        <button type="submit" value="publish">Save</button>
+        <button type="submit" value="draft">Save as draft</button>
+      </form>
+
+      <label for="avatar">Avatar</label>
+      <input id="avatar" type="file" accept="image/*" />
+
+      <p id="profile-status" role="status"></p>
+    </main>
+  </body>
+</html>
