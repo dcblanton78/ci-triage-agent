@@ -1,6 +1,7 @@
 import { query } from "@anthropic-ai/claude-agent-sdk";
 import { loadEnv } from "./env.js";
 import { createTriageServer } from "./tools.js";
+import { FIXTURE_ANSWER_KEY, scoreTriage } from "./score.js";
 import { TriageSchema } from "./triage.js";
 import { z } from "zod";
 
@@ -65,6 +66,15 @@ for await (const message of run) {
       } else {
         for (const failure of triage.data.failures) {
           console.log(`${failure.category.padEnd(12)} ${failure.test}`);
+        }
+
+        const score = scoreTriage(triage.data, FIXTURE_ANSWER_KEY);
+        console.log(`\nScore: ${String(score.correct)}/${String(score.total)}`);
+        for (const mistake of score.mistakes) {
+          console.log(`  ✗ ${mistake.test}: expected ${mistake.expected}, got ${mistake.actual}`);
+        }
+        if (score.mistakes.length > 0) {
+          process.exitCode = 1;
         }
       }
     }
