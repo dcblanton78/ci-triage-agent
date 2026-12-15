@@ -1,8 +1,7 @@
 import { query } from "@anthropic-ai/claude-agent-sdk";
 import { loadEnv } from "./env.js";
 import { createTriageServer } from "./tools.js";
-import { collectFailures } from "./failures.js";
-import { loadReport } from "./report.js";
+import { collectFailures, loadReport } from "@ci-triage/playwright-report";
 import { FIXTURE_ANSWER_KEY, scoreTriage } from "./score.js";
 import { TriageSchema } from "./triage.js";
 import { z } from "zod";

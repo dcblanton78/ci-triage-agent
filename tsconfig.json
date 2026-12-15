@@ -2,6 +2,9 @@
   "files": [],
   "references": [
     {
+      "path": "./packages/playwright-report"
+    },
+    {
       "path": "./packages/agent"
     },
     {

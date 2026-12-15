@@ -19,7 +19,7 @@ export interface Score {
   mistakes: Mistake[];
 }
 
-/** The ground truth for fixtures/playwright-report.json: one planted failure per category. */
+/** The ground truth for packages/playwright-report/fixtures/playwright-report.json: one planted failure per category. */
 export const FIXTURE_ANSWER_KEY: AnswerKey = {
   "sends a reset link by email": "environment",
   "applies a percentage promo code to the order total": "product-bug",

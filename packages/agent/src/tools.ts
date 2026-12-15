@@ -1,7 +1,6 @@
 import { createSdkMcpServer, tool } from "@anthropic-ai/claude-agent-sdk";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { collectFailures } from "./failures.js";
-import { loadReport } from "./report.js";
+import { collectFailures, loadReport } from "@ci-triage/playwright-report";
 
 /** Builds the get_failures tool result: the failures as JSON, or an error Claude can read. */
 export function getFailuresResult(reportUrl: URL): CallToolResult {

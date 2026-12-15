@@ -14,7 +14,7 @@ function textOf(result: CallToolResult): string {
 describe("getFailuresResult", () => {
   it("returns the fixture's four failures as JSON text", () => {
     const result = getFailuresResult(
-      new URL("../fixtures/playwright-report.json", import.meta.url),
+      new URL("../../playwright-report/fixtures/playwright-report.json", import.meta.url),
     );
 
     expect(result.isError).toBeUndefined();
