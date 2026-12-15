@@ -1,27 +1,24 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { z } from "zod";
+import type { GitHubClient } from "./github.js";
+import { listWorkflowRuns, listWorkflowRunsInput } from "./runs.js";
 
 /**
  * Builds the GitHub Actions MCP server with its tools registered, but not yet
  * connected to anything. index.ts connects it to stdio; the tests connect it in memory.
+ * Every GitHub request goes through `github`, so tests can pass a fake client.
  */
-export function createServer(): McpServer {
+export function createServer(github: GitHubClient): McpServer {
   const server = new McpServer({ name: "github-actions", version: "0.0.0" });
 
-  // Temporary tool for step 2.1: proves the server starts and a client can call it.
-  // Replaced by the three GitHub tools in the next steps.
   server.registerTool(
-    "ping",
+    "list_workflow_runs",
     {
-      description: "Replies with pong and echoes the message. Used to check the server is running.",
-      inputSchema: { message: z.string().optional().describe("Any text to echo back") },
+      description:
+        "Lists a repository's most recent failed GitHub Actions runs, newest first. Use the run ids with get_failed_jobs.",
+      inputSchema: listWorkflowRunsInput,
       annotations: { readOnlyHint: true },
     },
-    ({ message }): Promise<CallToolResult> =>
-      Promise.resolve({
-        content: [{ type: "text", text: message === undefined ? "pong" : `pong: ${message}` }],
-      }),
+    (args) => listWorkflowRuns(github, args),
   );
 
   return server;
