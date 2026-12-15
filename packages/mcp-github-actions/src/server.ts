@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { GitHubClient } from "./github.js";
 import { listWorkflowRuns, listWorkflowRunsInput } from "./runs.js";
+import { getFailedJobs, getFailedJobsInput } from "./jobs.js";
 
 /**
  * Builds the GitHub Actions MCP server with its tools registered, but not yet
@@ -19,6 +20,15 @@ export function createServer(github: GitHubClient): McpServer {
       annotations: { readOnlyHint: true },
     },
     (args) => listWorkflowRuns(github, args),
+  );
+  server.registerTool(
+    "get_failed_jobs",
+    {
+      description: "Lists failed jobs and steps for a workflow run attempt.",
+      inputSchema: getFailedJobsInput,
+      annotations: { readOnlyHint: true },
+    },
+    (args) => getFailedJobs(github, args),
   );
 
   return server;

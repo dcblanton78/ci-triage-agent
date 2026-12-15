@@ -20,7 +20,7 @@ const RunListSchema = z.object({
 });
 
 /** Owner, repo and workflow names go into the URL, so allow only characters GitHub allows. */
-const GitHubName = z.string().regex(/^[\w.-]+$/, "Letters, digits, '.', '-' and '_' only");
+export const GitHubName = z.string().regex(/^[\w.-]+$/, "Letters, digits, '.', '-' and '_' only");
 
 export const listWorkflowRunsInput = {
   owner: GitHubName.describe("Repository owner, e.g. freeCodeCamp"),
