@@ -15,14 +15,16 @@ Most test failures in CI get the same manual triage: open the run, read the logs
 
 ## How it works
 
-| Part       | Path                          | What it does                                                                              |
-| ---------- | ----------------------------- | ----------------------------------------------------------------------------------------- |
-| Demo app   | `apps/demo-app`               | Small web app with deliberately flaky Playwright tests (eval ground truth)                |
-| MCP server | `packages/mcp-github-actions` | Read-only tools: list workflow runs, get failed jobs, fetch logs and report artifacts     |
-| Agent      | `packages/agent`              | TypeScript agent on the Claude Agent SDK that classifies each failure and drafts an issue |
-| Evals      | `evals`                       | Labeled failures, scorers per category, CI gate                                           |
+| Part          | Path                          | What it does                                                                                                               |
+| ------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Demo app      | `apps/demo-app`               | Small web app with one planted Playwright failure per triage category (eval ground truth)                                  |
+| Agent         | `packages/agent`              | TypeScript agent on the Claude Agent SDK that classifies each failure, drafts an issue and is scored against an answer key |
+| MCP server    | `packages/mcp-github-actions` | Read-only tools: list failed workflow runs and get a run's failed jobs. Fetching job logs is next, then report artifacts   |
+| Report parser | `packages/playwright-report`  | Loads and validates Playwright JSON reports, shared by the agent and the MCP server                                        |
+| Collector     | `scripts/collect-failures.sh` | Saves failed public CI runs (jobs, logs, reports) to a local cache every day, before GitHub deletes them                   |
+| Evals         | `evals`                       | Planned: labeled real failures, scorers per category, CI gate                                                              |
 
-Real failure data comes from public CI runs of open-source projects, starting with [freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) and [Cal.com](https://github.com/calcom/cal.com).
+Real failure data comes from public CI runs of open-source projects, starting with [freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) and [Rocket.Chat](https://github.com/RocketChat/Rocket.Chat).
 
 ## Triage categories
 
@@ -30,9 +32,9 @@ Real failure data comes from public CI runs of open-source projects, starting wi
 
 ## Status
 
-- [ ] Agent loop reading a Playwright JSON report
-- [ ] GitHub Actions MCP server (read-only)
-- [ ] Triage agent end to end
+- [x] Agent loop reading a Playwright JSON report, scored against the demo app's answer key
+- [ ] GitHub Actions MCP server (read-only): 2 of 3 tools done, job logs next
+- [ ] Triage agent end to end on real CI failures
 - [ ] OpenTelemetry tracing
 - [ ] Labeled eval set
 - [ ] Eval scorers and CI gate
@@ -43,3 +45,10 @@ See [docs/plan.md](docs/plan.md) for the full plan.
 ## Setup
 
 Copy `.env.example` to `.env` and fill in the values. Setup steps will be added as each part lands.
+
+To save recent failed CI runs into `.cache/github/` (needs the [GitHub CLI](https://cli.github.com/), logged in):
+
+```sh
+scripts/collect-failures.sh      # the last 2 days
+scripts/collect-failures.sh 7    # the last 7 days
+```
