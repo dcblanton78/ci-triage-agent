@@ -14,9 +14,14 @@
 
 set -euo pipefail
 
-# owner/repo:workflow-file. freeCodeCamp runs Playwright inside CI - Node.js.
+# One source per line: "owner/repo workflow-file report-job-pattern report-artifact-prefix".
+# Logs of every failed job are always saved. Report artifacts are saved only when a
+# failed job's name matches the pattern; "-" for both saves logs only.
 SOURCES=(
-  "freeCodeCamp/freeCodeCamp:node.js-tests.yml"
+  # Playwright runs inside CI - Node.js as the job "E2E / Run Playwright Tests (chromium)".
+  "freeCodeCamp/freeCodeCamp node.js-tests.yml [Pp]laywright playwright-report"
+  # Logs only: its UI tests upload Playwright traces, not reports, and they are large.
+  "RocketChat/Rocket.Chat ci.yml - -"
 )
 LOOKBACK_DAYS="${1:-2}"
 MAX_RUNS=200
@@ -55,8 +60,7 @@ saved_before=$(find "$CACHE_DIR" -type f | wc -l | tr -d ' ')
 since="$(date -u -v-"${LOOKBACK_DAYS}"d +%Y-%m-%d)"
 
 for source in "${SOURCES[@]}"; do
-  repo="${source%%:*}"
-  workflow="${source#*:}"
+  read -r repo workflow report_job_pattern report_prefix <<<"$source"
   log "$repo $workflow: failed runs since $since"
 
   runs="$(gh run list -R "$repo" --workflow "$workflow" --status failure \
@@ -70,15 +74,17 @@ for source in "${SOURCES[@]}"; do
     jobs_file="$(cache_path "$jobs_path" json)"
     fetch "$jobs_path" "$jobs_file" || continue
 
-    playwright_failed=false
+    report_job_failed=false
     while IFS=$'\t' read -r job_id job_name; do
       [[ -z "$job_id" ]] && continue
       logs_path="/repos/$repo/actions/jobs/$job_id/logs"
       fetch "$logs_path" "$(cache_path "$logs_path" log)" || true
-      if [[ "$job_name" =~ [Pp]laywright ]]; then playwright_failed=true; fi
+      if [[ "$report_job_pattern" != "-" && "$job_name" =~ $report_job_pattern ]]; then
+        report_job_failed=true
+      fi
     done < <(jq -r '.jobs[] | select(.conclusion == "failure") | "\(.id)\t\(.name)"' "$jobs_file")
 
-    if [[ "$playwright_failed" == true ]]; then
+    if [[ "$report_job_failed" == true ]]; then
       artifacts_path="/repos/$repo/actions/runs/$run_id/artifacts"
       artifacts_file="$(cache_path "$artifacts_path" json)"
       fetch "$artifacts_path" "$artifacts_file" || continue
@@ -91,8 +97,8 @@ for source in "${SOURCES[@]}"; do
         fi
         zip_path="/repos/$repo/actions/artifacts/$artifact_id/zip"
         fetch "$zip_path" "$(cache_path "$zip_path" zip)" || true
-      done < <(jq -r '.artifacts[]
-        | select((.name | startswith("playwright-report")) and (.expired | not))
+      done < <(jq -r --arg prefix "$report_prefix" '.artifacts[]
+        | select((.name | startswith($prefix)) and (.expired | not))
         | "\(.id)\t\(.size_in_bytes)"' "$artifacts_file")
     fi
   done <<<"$runs"
