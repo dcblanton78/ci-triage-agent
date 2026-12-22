@@ -1,5 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { assertRequiredEnv } from "./env.js";
+import { assertApiKeySource, assertRequiredEnv } from "./env.js";
+
+describe("assertApiKeySource", () => {
+  it("accepts ANTHROPIC_API_KEY", () => {
+    expect(() => {
+      assertApiKeySource("ANTHROPIC_API_KEY");
+    }).not.toThrow();
+  });
+  it("throws for 'none' and names it", () => {
+    expect(() => {
+      assertApiKeySource("none");
+    }).toThrow(/got 'none'/);
+  });
+  it("throws for any other source, not just 'none'", () => {
+    expect(() => {
+      assertApiKeySource("apiKeyHelper");
+    }).toThrow(/got 'apiKeyHelper'/);
+  });
+});
 
 describe("assertRequiredEnv", () => {
   it("throws when ANTHROPIC_API_KEY is missing", () => {

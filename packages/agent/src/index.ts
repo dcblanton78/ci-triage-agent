@@ -1,5 +1,5 @@
 import { query } from "@anthropic-ai/claude-agent-sdk";
-import { loadEnv } from "./env.js";
+import { assertApiKeySource, loadEnv } from "./env.js";
 import { createTriageServer } from "./tools.js";
 import { collectFailures, loadReport } from "@ci-triage/playwright-report";
 import { FIXTURE_ANSWER_KEY, scoreTriage } from "./score.js";
@@ -43,6 +43,7 @@ for await (const message of run) {
   if (message.type === "system" && message.subtype === "init") {
     // Which credential pays for this run. 'ANTHROPIC_API_KEY' means the key from .env or the shell.
     console.log(`[init] model: ${message.model}, credentials: ${message.apiKeySource}`);
+    assertApiKeySource(message.apiKeySource);
   } else if (message.type === "assistant") {
     for (const block of message.message.content) {
       if (block.type === "text") {
