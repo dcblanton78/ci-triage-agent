@@ -35,7 +35,11 @@ describe("github-actions MCP server", () => {
   it("lists its tools, all marked read-only", async () => {
     const { tools } = await client.listTools();
 
-    expect(tools.map((tool) => tool.name)).toEqual(["list_workflow_runs", "get_failed_jobs"]);
+    expect(tools.map((tool) => tool.name)).toEqual([
+      "list_workflow_runs",
+      "get_failed_jobs",
+      "get_job_log",
+    ]);
     for (const tool of tools) {
       expect(tool.annotations?.readOnlyHint).toBe(true);
     }
@@ -89,6 +93,36 @@ describe("github-actions MCP server", () => {
     const result = (await client.callTool({
       name: "get_failed_jobs",
       arguments: { owner: "octo", repo: "repo", run_id: 42, attempt: 0 },
+    })) as CallToolResult;
+    expect(result.isError).toBe(true);
+    expect(textOf(result)).not.toContain("should not call GitHub");
+  });
+  it("dispatches get_job_log through MCP", async () => {
+    let requestedPath = "";
+    const github: GitHubClient = {
+      getJson: () => Promise.reject(new Error("This test should not call getJson")),
+      getText: (path) => {
+        requestedPath = path;
+        return Promise.resolve(
+          "Running 1 test using 1 worker\n  1 failed\n##[error]Process completed with exit code 1.",
+        );
+      },
+    };
+    await client.close();
+    client = await connect(github);
+    const result = (await client.callTool({
+      name: "get_job_log",
+      arguments: { owner: "octo", repo: "repo", job_id: 7 },
+    })) as CallToolResult;
+    expect(requestedPath).toBe("/repos/octo/repo/actions/jobs/7/logs");
+    expect(textOf(result)).toContain(
+      "Running 1 test using 1 worker\n  1 failed\n----- END LOG -----",
+    );
+  });
+  it("rejects an invalid job id before calling GitHub", async () => {
+    const result = (await client.callTool({
+      name: "get_job_log",
+      arguments: { owner: "octo", repo: "repo", job_id: -1 },
     })) as CallToolResult;
     expect(result.isError).toBe(true);
     expect(textOf(result)).not.toContain("should not call GitHub");

@@ -2,6 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { GitHubClient } from "./github.js";
 import { listWorkflowRuns, listWorkflowRunsInput } from "./runs.js";
 import { getFailedJobs, getFailedJobsInput } from "./jobs.js";
+import { getJobLog, getJobLogInput } from "./job-log.js";
 
 /**
  * Builds the GitHub Actions MCP server with its tools registered, but not yet
@@ -29,6 +30,16 @@ export function createServer(github: GitHubClient): McpServer {
       annotations: { readOnlyHint: true },
     },
     (args) => getFailedJobs(github, args),
+  );
+  server.registerTool(
+    "get_job_log",
+    {
+      description:
+        "Returns the useful part of a failed job's log: Playwright's failures and retries if the tests ran, otherwise the lines just before the job failed. Use a job id from get_failed_jobs.",
+      inputSchema: getJobLogInput,
+      annotations: { readOnlyHint: true },
+    },
+    (args) => getJobLog(github, args),
   );
 
   return server;
