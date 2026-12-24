@@ -8,3 +8,8 @@ export function textOf(result: CallToolResult): string {
   }
   return block.text;
 }
+
+/** For fake GitHub clients in tests that never fetch text: fails loudly if one does. */
+export function unexpectedGetText(path: string): Promise<string> {
+  return Promise.reject(new Error(`This test should not call getText (${path})`));
+}

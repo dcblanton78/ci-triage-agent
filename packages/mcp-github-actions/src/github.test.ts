@@ -106,3 +106,107 @@ describe("createGitHubClient().getJson", () => {
     expect(existsSync(new URL("repos_octo_demo_actions_runs_1_jobs.json", cacheDir))).toBe(false);
   });
 });
+
+describe("createGitHubClient().getText", () => {
+  const LOG_PATH = "/repos/octo/demo/actions/jobs/7/logs";
+  // Like GitHub's real redirect: another host, with its own credential in the query string.
+  const DOWNLOAD_URL =
+    "https://results.example.blob.core.windows.net/logs/7.txt?sig=SECRET-SIGNATURE";
+  let cacheDir: URL;
+
+  beforeEach(() => {
+    cacheDir = pathToFileURL(`${mkdtempSync(join(tmpdir(), "gh-cache-"))}/`);
+  });
+
+  afterEach(() => {
+    rmSync(cacheDir, { recursive: true, force: true });
+  });
+
+  /** GitHub answers 302 to DOWNLOAD_URL; the download host answers with downloadStatus and body. */
+  function redirectingFetch(body: string, downloadStatus = 200) {
+    return vi.fn<typeof fetch>((input) =>
+      Promise.resolve(
+        (input instanceof Request ? input.url : input.toString()) === DOWNLOAD_URL
+          ? new Response(body, { status: downloadStatus })
+          : new Response(null, { status: 302, headers: { location: DOWNLOAD_URL } }),
+      ),
+    );
+  }
+
+  it("follows GitHub's redirect and returns the text, sending the token only to GitHub", async () => {
+    const fetchFn = redirectingFetch("line 1\nline 2");
+    const client = createGitHubClient({ token: TOKEN, cacheDir, fetchFn });
+
+    const text = await client.getText(LOG_PATH, { cache: false });
+
+    expect(text).toBe("line 1\nline 2");
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+    const [githubCall, downloadCall] = fetchFn.mock.calls;
+    expect(githubCall?.[0]).toBe(`https://api.github.com${LOG_PATH}`);
+    expect(githubCall?.[1]?.headers).toMatchObject({ Authorization: `Bearer ${TOKEN}` });
+    expect(downloadCall?.[0]).toBe(DOWNLOAD_URL);
+    expect(JSON.stringify(downloadCall?.[1] ?? {})).not.toContain(TOKEN);
+  });
+
+  it("returns the body directly when GitHub answers without a redirect", async () => {
+    const fetchFn = vi.fn<typeof fetch>(() =>
+      Promise.resolve(new Response("plain", { status: 200 })),
+    );
+    const client = createGitHubClient({ token: TOKEN, cacheDir, fetchFn });
+
+    expect(await client.getText(LOG_PATH, { cache: false })).toBe("plain");
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+
+  it("caches the text as a .log file and serves it without calling GitHub again", async () => {
+    const fetchFn = redirectingFetch("cached log");
+    const client = createGitHubClient({ token: TOKEN, cacheDir, fetchFn });
+
+    await client.getText(LOG_PATH, { cache: true });
+    const second = await client.getText(LOG_PATH, { cache: true });
+
+    expect(second).toBe("cached log");
+    expect(fetchFn).toHaveBeenCalledTimes(2); // GitHub + download, once
+    expect(readdirSync(cacheDir)).toEqual(["repos_octo_demo_actions_jobs_7_logs.log"]);
+  });
+
+  it("throws when the download fails, naming the path but never the token or signed URL", async () => {
+    const client = createGitHubClient({
+      token: TOKEN,
+      cacheDir,
+      fetchFn: redirectingFetch("", 403),
+    });
+
+    const error = await client.getText(LOG_PATH, { cache: true }).catch((e: unknown) => e);
+
+    expect(error).toBeInstanceOf(Error);
+    const { message } = error as Error;
+    expect(message).toContain(LOG_PATH);
+    expect(message).toContain("403");
+    expect(message).not.toContain(TOKEN);
+    expect(message).not.toContain("SECRET-SIGNATURE");
+    expect(readdirSync(cacheDir)).toEqual([]);
+  });
+
+  it("throws on a redirect with no Location header", async () => {
+    const fetchFn = vi.fn<typeof fetch>(() => Promise.resolve(new Response(null, { status: 302 })));
+    const client = createGitHubClient({ token: TOKEN, cacheDir, fetchFn });
+
+    await expect(client.getText(LOG_PATH, { cache: false })).rejects.toThrow(/without a Location/);
+  });
+
+  it("refuses to follow a redirect back into the API instead of resending the token", async () => {
+    const fetchFn = vi.fn<typeof fetch>(() =>
+      Promise.resolve(
+        new Response(null, {
+          status: 301,
+          headers: { location: "https://api.github.com/repositories/1/x" },
+        }),
+      ),
+    );
+    const client = createGitHubClient({ token: TOKEN, cacheDir, fetchFn });
+
+    await expect(client.getText(LOG_PATH, { cache: false })).rejects.toThrow(/renamed/);
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+});

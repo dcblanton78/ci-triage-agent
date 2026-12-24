@@ -4,10 +4,11 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { GitHubClient } from "./github.js";
 import { createServer } from "./server.js";
-import { textOf } from "./test-utils.js";
+import { textOf, unexpectedGetText } from "./test-utils.js";
 
 /** A GitHub client that fails loudly if a test reaches GitHub without meaning to. */
 const unusedGitHub: GitHubClient = {
+  getText: unexpectedGetText,
   getJson: () => Promise.reject(new Error("This test should not call GitHub")),
 };
 
@@ -53,6 +54,7 @@ describe("github-actions MCP server", () => {
   it("dispatches get_failed_jobs through MCP", async () => {
     let requestedPath = "";
     const github: GitHubClient = {
+      getText: unexpectedGetText,
       getJson: (path, schema) => {
         requestedPath = path;
         return Promise.resolve(

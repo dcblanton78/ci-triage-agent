@@ -1,13 +1,14 @@
 import { expect, it } from "vitest";
 import type { GetOptions, GitHubClient } from "./github.js";
 import { getFailedJobs } from "./jobs.js";
-import { textOf } from "./test-utils.js";
+import { textOf, unexpectedGetText } from "./test-utils.js";
 
 const args = { owner: "octo", repo: "repo", run_id: 42, attempt: 2 };
 
 function fakeGitHub(body: unknown) {
   const calls: { path: string; options: GetOptions }[] = [];
   const github: GitHubClient = {
+    getText: unexpectedGetText,
     getJson: (path, schema, options) => {
       calls.push({ path, options });
       return Promise.resolve(schema.parse(body));
@@ -58,7 +59,10 @@ it("returns an empty list when no jobs failed", async () => {
 });
 
 it("returns a tool error when GitHub fails", async () => {
-  const github: GitHubClient = { getJson: () => Promise.reject(new Error("offline")) };
+  const github: GitHubClient = {
+    getJson: () => Promise.reject(new Error("offline")),
+    getText: unexpectedGetText,
+  };
   const result = await getFailedJobs(github, args);
   expect(result.isError).toBe(true);
   expect(textOf(result)).toContain("offline");

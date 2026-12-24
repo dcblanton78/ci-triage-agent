@@ -2,7 +2,7 @@ import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { describe, expect, it } from "vitest";
 import type { GetOptions, GitHubClient } from "./github.js";
 import { listWorkflowRuns } from "./runs.js";
-import { textOf } from "./test-utils.js";
+import { textOf, unexpectedGetText } from "./test-utils.js";
 
 /** One run as GitHub sends it, trimmed to a few of its ~80 fields plus one we don't keep. */
 const GITHUB_RUN = {
@@ -21,6 +21,7 @@ const GITHUB_RUN = {
 function fakeGitHub(body: unknown) {
   const calls: { path: string; options: GetOptions }[] = [];
   const github: GitHubClient = {
+    getText: unexpectedGetText,
     getJson: (path, schema, options) => {
       calls.push({ path, options });
       return Promise.resolve(schema.parse(body));
@@ -96,6 +97,7 @@ describe("listWorkflowRuns", () => {
 
   it("returns an error result instead of throwing when GitHub fails", async () => {
     const github: GitHubClient = {
+      getText: unexpectedGetText,
       getJson: () => Promise.reject(new Error("GitHub GET /repos/o/r/actions/runs failed: 404")),
     };
 
