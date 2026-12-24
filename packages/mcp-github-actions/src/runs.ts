@@ -26,7 +26,7 @@ export const listWorkflowRunsInput = {
   owner: GitHubName.describe("Repository owner, e.g. freeCodeCamp"),
   repo: GitHubName.describe("Repository name, e.g. freeCodeCamp"),
   workflow: GitHubName.optional().describe(
-    "Workflow file name, e.g. e2e-playwright.yml. Omit for all workflows.",
+    "Workflow file name, e.g. node.js-tests.yml (freeCodeCamp runs Playwright inside it) or ci.yml (Rocket.Chat). Omit for all workflows.",
   ),
   limit: z.number().int().min(1).max(30).default(10).describe("How many runs, newest first"),
 };

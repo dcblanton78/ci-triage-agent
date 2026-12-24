@@ -74,12 +74,12 @@ describe("listWorkflowRuns", () => {
     await listWorkflowRuns(github, {
       owner: "freeCodeCamp",
       repo: "freeCodeCamp",
-      workflow: "e2e-playwright.yml",
+      workflow: "node.js-tests.yml",
       limit: 10,
     });
 
     expect(calls[0]?.path).toBe(
-      "/repos/freeCodeCamp/freeCodeCamp/actions/workflows/e2e-playwright.yml/runs?status=failure&per_page=10",
+      "/repos/freeCodeCamp/freeCodeCamp/actions/workflows/node.js-tests.yml/runs?status=failure&per_page=10",
     );
   });
 
