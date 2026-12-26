@@ -7,7 +7,8 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": "./dist/index.js",
-    "./triage": "./src/triage.ts"
+    "./triage": "./src/triage.ts",
+    "./score": "./src/score.ts"
   },
   "scripts": {
     "build": "tsc -b",

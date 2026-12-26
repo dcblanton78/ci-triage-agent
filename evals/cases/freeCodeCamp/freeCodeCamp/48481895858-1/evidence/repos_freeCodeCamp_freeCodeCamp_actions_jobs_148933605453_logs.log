@@ -1,0 +1,1706 @@
+﻿2026-12-10T05:50:27.8168480Z Current runner version: '2.338.2'
+2026-12-10T05:50:27.8192498Z ##[group]Runner Image Provisioner
+2026-12-10T05:50:27.8193292Z Hosted Compute Agent
+2026-12-10T05:50:27.8193879Z Version: 20261111.635
+2026-12-10T05:50:27.8194517Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T05:50:27.8195216Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T05:50:27.8195873Z Worker ID: {d77efbc5-8336-4ffc-b350-f59e09da7db0}
+2026-12-10T05:50:27.8196523Z Region: centralus
+2026-12-10T05:50:27.8197055Z Cloud: Azure
+2026-12-10T05:50:27.8197607Z ##[endgroup]
+2026-12-10T05:50:27.8198838Z ##[group]Operating System
+2026-12-10T05:50:27.8199384Z Ubuntu
+2026-12-10T05:50:27.8199962Z 26.04.1
+2026-12-10T05:50:27.8200697Z LTS
+2026-12-10T05:50:27.8201204Z ##[endgroup]
+2026-12-10T05:50:27.8201747Z ##[group]Runner Image
+2026-12-10T05:50:27.8202324Z Image: ubuntu-26.04
+2026-12-10T05:50:27.8202894Z Version: 20261129.15.1
+2026-12-10T05:50:27.8204040Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-10T05:50:27.8205472Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-10T05:50:27.8206315Z ##[endgroup]
+2026-12-10T05:50:27.8207345Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T05:50:27.8209896Z Contents: read
+2026-12-10T05:50:27.8210678Z Metadata: read
+2026-12-10T05:50:27.8211190Z ##[endgroup]
+2026-12-10T05:50:27.8213234Z Secret source: None
+2026-12-10T05:50:27.8214265Z Cache mode: write
+2026-12-10T05:50:27.8215484Z Using locked action versions from the workflow's lockfile
+2026-12-10T05:50:27.8216204Z Prepare workflow directory
+2026-12-10T05:50:27.8569021Z Prepare all required actions
+2026-12-10T05:50:27.8643088Z Getting action download info
+2026-12-10T05:50:28.2134894Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-10T05:50:28.3283634Z Download action repository 'actions/download-artifact@v8.0.1' (SHA:3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c)
+2026-12-10T05:50:28.7274073Z Download action repository 'actions/setup-node@v7.1.0' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-10T05:50:28.8538927Z Download action repository 'pnpm/action-setup@v6.0.10' (SHA:0977fd99725f1db4007ccb2928dbb4e90d06cc86)
+2026-12-10T05:50:29.1876581Z Download action repository 'actions/upload-artifact@v7.0.1' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+2026-12-10T05:50:29.3958294Z Uses: freeCodeCamp/freeCodeCamp/.github/workflows/e2e-playwright.yml@refs/pull/71945/merge (fe0b77e9f3d77fea23f43fcede394835fe7b8c1b)
+2026-12-10T05:50:29.3963978Z Complete job name: E2E / Run Playwright Tests (chromium)
+2026-12-10T05:50:29.4944404Z ##[group]Run echo "GITHUB_TOKEN=***" >> $GITHUB_ENV
+2026-12-10T05:50:29.4952926Z [36;1mecho "GITHUB_TOKEN=***" >> $GITHUB_ENV[0m
+2026-12-10T05:50:29.4992320Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:50:29.4993870Z env:
+2026-12-10T05:50:29.4994709Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:50:29.4995668Z ##[endgroup]
+2026-12-10T05:50:29.5408926Z ##[group]Run actions/checkout@v7.0.1
+2026-12-10T05:50:29.5410061Z with:
+2026-12-10T05:50:29.5411044Z   persist-credentials: false
+2026-12-10T05:50:29.5412058Z   repository: freeCodeCamp/freeCodeCamp
+2026-12-10T05:50:29.5419885Z   token: ***
+2026-12-10T05:50:29.5420790Z   ssh-strict: true
+2026-12-10T05:50:29.5421835Z   ssh-user: git
+2026-12-10T05:50:29.5422733Z   clean: true
+2026-12-10T05:50:29.5423792Z   sparse-checkout-cone-mode: true
+2026-12-10T05:50:29.5424781Z   fetch-depth: 1
+2026-12-10T05:50:29.5425746Z   fetch-tags: false
+2026-12-10T05:50:29.5426602Z   show-progress: true
+2026-12-10T05:50:29.5427454Z   lfs: false
+2026-12-10T05:50:29.5428249Z   submodules: false
+2026-12-10T05:50:29.5429207Z   set-safe-directory: true
+2026-12-10T05:50:29.5430204Z   allow-unsafe-pr-checkout: false
+2026-12-10T05:50:29.5431532Z env:
+2026-12-10T05:50:29.5432474Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:50:29.5440216Z   GITHUB_TOKEN: ***
+2026-12-10T05:50:29.5441193Z ##[endgroup]
+2026-12-10T05:50:29.8168190Z Syncing repository: freeCodeCamp/freeCodeCamp
+2026-12-10T05:50:29.8172624Z ##[group]Getting Git version info
+2026-12-10T05:50:29.8174571Z Working directory is '/home/runner/work/freeCodeCamp/freeCodeCamp'
+2026-12-10T05:50:29.8177339Z [command]/usr/bin/git version
+2026-12-10T05:50:29.8178698Z git version 2.56.1
+2026-12-10T05:50:29.8186434Z ##[endgroup]
+2026-12-10T05:50:29.8197415Z Temporarily overriding HOME='/home/runner/work/_temp/7ba4db16-d26d-44b6-bb58-4b006192b175' before making global git config changes
+2026-12-10T05:50:29.8201289Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T05:50:29.8204371Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/freeCodeCamp/freeCodeCamp
+2026-12-10T05:50:29.8339177Z Deleting the contents of '/home/runner/work/freeCodeCamp/freeCodeCamp'
+2026-12-10T05:50:29.8342523Z ##[group]Determining repository object format
+2026-12-10T05:50:29.8345738Z ##[endgroup]
+2026-12-10T05:50:29.8347832Z ##[group]Initializing the repository
+2026-12-10T05:50:29.8349669Z [command]/usr/bin/git init /home/runner/work/freeCodeCamp/freeCodeCamp
+2026-12-10T05:50:29.8464317Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T05:50:29.8466926Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T05:50:29.8468646Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T05:50:29.8469974Z hint: call:
+2026-12-10T05:50:29.8470930Z hint:
+2026-12-10T05:50:29.8471867Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T05:50:29.8473250Z hint:
+2026-12-10T05:50:29.8474843Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T05:50:29.8477271Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T05:50:29.8479281Z hint:
+2026-12-10T05:50:29.8480545Z hint: 	git branch -m <name>
+2026-12-10T05:50:29.8481772Z hint:
+2026-12-10T05:50:29.8483439Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T05:50:29.8486293Z Initialized empty Git repository in /home/runner/work/freeCodeCamp/freeCodeCamp/.git/
+2026-12-10T05:50:29.8490846Z [command]/usr/bin/git remote add origin https://github.com/freeCodeCamp/freeCodeCamp
+2026-12-10T05:50:29.8551337Z ##[endgroup]
+2026-12-10T05:50:29.8552811Z ##[group]Disabling automatic garbage collection
+2026-12-10T05:50:29.8555673Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T05:50:29.8596006Z ##[endgroup]
+2026-12-10T05:50:29.8597437Z ##[group]Setting up auth
+2026-12-10T05:50:29.8598389Z Removing SSH command configuration
+2026-12-10T05:50:29.8602470Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T05:50:29.8638797Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T05:50:29.9048913Z Removing HTTP extra header
+2026-12-10T05:50:29.9054539Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T05:50:29.9093376Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T05:50:29.9351052Z Removing includeIf entries pointing to credentials config files
+2026-12-10T05:50:29.9356071Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T05:50:29.9389012Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T05:50:29.9649506Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-774d1027-9f7c-4865-960d-8b0ec0cc170d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T05:50:29.9685450Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git.path /home/runner/work/_temp/git-credentials-774d1027-9f7c-4865-960d-8b0ec0cc170d.config
+2026-12-10T05:50:29.9714990Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-774d1027-9f7c-4865-960d-8b0ec0cc170d.config
+2026-12-10T05:50:29.9749648Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-774d1027-9f7c-4865-960d-8b0ec0cc170d.config
+2026-12-10T05:50:29.9781070Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-774d1027-9f7c-4865-960d-8b0ec0cc170d.config
+2026-12-10T05:50:29.9809589Z ##[endgroup]
+2026-12-10T05:50:29.9811178Z ##[group]Fetching the repository
+2026-12-10T05:50:29.9816059Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fe0b77e9f3d77fea23f43fcede394835fe7b8c1b:refs/remotes/pull/71945/merge
+2026-12-10T05:50:31.2268673Z From https://github.com/freeCodeCamp/freeCodeCamp
+2026-12-10T05:50:31.2270074Z  * [new ref]           fe0b77e9f3d77fea23f43fcede394835fe7b8c1b -> pull/71945/merge
+2026-12-10T05:50:31.2273302Z ##[endgroup]
+2026-12-10T05:50:31.2274012Z ##[group]Determining the checkout info
+2026-12-10T05:50:31.2274614Z ##[endgroup]
+2026-12-10T05:50:31.2278932Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T05:50:31.2341339Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T05:50:31.2377265Z ##[group]Checking out the ref
+2026-12-10T05:50:31.2377709Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/71945/merge
+2026-12-10T05:50:32.1001752Z Note: switching to 'refs/remotes/pull/71945/merge'.
+2026-12-10T05:50:32.1002594Z 
+2026-12-10T05:50:32.1002939Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-10T05:50:32.1003639Z changes and commit them, and you can discard any commits you make in this
+2026-12-10T05:50:32.1004310Z state without impacting any branches by switching back to a branch.
+2026-12-10T05:50:32.1004705Z 
+2026-12-10T05:50:32.1004994Z If you want to create a new branch to retain commits you create, you may
+2026-12-10T05:50:32.1005531Z do so (now or later) by using -c with the switch command. Example:
+2026-12-10T05:50:32.1005764Z 
+2026-12-10T05:50:32.1005868Z   git switch -c <new-branch-name>
+2026-12-10T05:50:32.1006030Z 
+2026-12-10T05:50:32.1006154Z Or undo this operation with:
+2026-12-10T05:50:32.1006313Z 
+2026-12-10T05:50:32.1006408Z   git switch -
+2026-12-10T05:50:32.1006541Z 
+2026-12-10T05:50:32.1006739Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-10T05:50:32.1006994Z 
+2026-12-10T05:50:32.1007293Z HEAD is now at fe0b77e9 Merge ca784037796fa72a7680804ed99fd946e74596bc into 5ddf396384c43b14a641d1eea17a24c739c30680
+2026-12-10T05:50:32.1038215Z ##[endgroup]
+2026-12-10T05:50:32.1093304Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T05:50:32.1120531Z fe0b77e9f3d77fea23f43fcede394835fe7b8c1b
+2026-12-10T05:50:32.1129373Z ##[group]Removing auth
+2026-12-10T05:50:32.1129782Z Removing SSH command configuration
+2026-12-10T05:50:32.1134028Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T05:50:32.1166602Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T05:50:32.1458296Z Removing HTTP extra header
+2026-12-10T05:50:32.1462789Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T05:50:32.1497927Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T05:50:32.1785293Z Removing includeIf entries pointing to credentials config files
+2026-12-10T05:50:32.1786928Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T05:50:32.1816383Z includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git.path
+2026-12-10T05:50:32.1817423Z includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git/worktrees/*.path
+2026-12-10T05:50:32.1818340Z includeif.gitdir:/github/workspace/.git.path
+2026-12-10T05:50:32.1819028Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T05:50:32.1826693Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git.path
+2026-12-10T05:50:32.1852284Z /home/runner/work/_temp/git-credentials-774d1027-9f7c-4865-960d-8b0ec0cc170d.config
+2026-12-10T05:50:32.1866903Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-774d1027\-9f7c\-4865\-960d\-8b0ec0cc170d\.config
+2026-12-10T05:50:32.1903039Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git/worktrees/*.path
+2026-12-10T05:50:32.1933422Z /home/runner/work/_temp/git-credentials-774d1027-9f7c-4865-960d-8b0ec0cc170d.config
+2026-12-10T05:50:32.1942344Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-774d1027\-9f7c\-4865\-960d\-8b0ec0cc170d\.config
+2026-12-10T05:50:32.1977088Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-10T05:50:32.2002591Z /github/runner_temp/git-credentials-774d1027-9f7c-4865-960d-8b0ec0cc170d.config
+2026-12-10T05:50:32.2009393Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-774d1027\-9f7c\-4865\-960d\-8b0ec0cc170d\.config
+2026-12-10T05:50:32.2048877Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T05:50:32.2075004Z /github/runner_temp/git-credentials-774d1027-9f7c-4865-960d-8b0ec0cc170d.config
+2026-12-10T05:50:32.2082847Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-774d1027\-9f7c\-4865\-960d\-8b0ec0cc170d\.config
+2026-12-10T05:50:32.2118666Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T05:50:32.2416929Z Removing credentials config '/home/runner/work/_temp/git-credentials-774d1027-9f7c-4865-960d-8b0ec0cc170d.config'
+2026-12-10T05:50:32.2427904Z ##[endgroup]
+2026-12-10T05:50:32.2618579Z ##[group]Run actions/download-artifact@v8.0.1
+2026-12-10T05:50:32.2618857Z with:
+2026-12-10T05:50:32.2619064Z   name: client-artifact
+2026-12-10T05:50:32.2619270Z   path: client/public
+2026-12-10T05:50:32.2619478Z   merge-multiple: false
+2026-12-10T05:50:32.2619715Z   repository: freeCodeCamp/freeCodeCamp
+2026-12-10T05:50:32.2619952Z   run-id: 48481895858
+2026-12-10T05:50:32.2620148Z   skip-decompress: false
+2026-12-10T05:50:32.2620592Z   digest-mismatch: error
+2026-12-10T05:50:32.2620791Z env:
+2026-12-10T05:50:32.2620992Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:50:32.2623279Z   GITHUB_TOKEN: ***
+2026-12-10T05:50:32.2623502Z ##[endgroup]
+2026-12-10T05:50:32.3909652Z Downloading single artifact
+2026-12-10T05:50:32.5993254Z Preparing to download the following artifacts:
+2026-12-10T05:50:32.5994182Z - client-artifact (ID: 16370427782, Size: 207993254, Expected Digest: sha256:f1287d2e10441d61e7d7d16e875affb3706d8db1aec96f38b03e173b457b2400)
+2026-12-10T05:50:32.9517231Z Redirecting to blob download url: https://productionresultssa5.blob.core.windows.net/actions-results/7735f702-6091-8b88-bc01-074ac242bf33/workflow-job-run-b8681a54-7741-52be-b1f0-5515709a38fd/artifacts/ee1ec293aecc6201d04b6d67145395fd316005d78f3f150544876398adf0ccde.zip
+2026-12-10T05:50:32.9518698Z Starting download of artifact to: /home/runner/work/freeCodeCamp/freeCodeCamp/client/public
+2026-12-10T05:50:33.1477083Z (node:2314) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-10T05:50:33.1478380Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T05:50:48.1276918Z SHA256 digest of downloaded artifact is f1287d2e10441d61e7d7d16e875affb3706d8db1aec96f38b03e173b457b2400
+2026-12-10T05:50:48.1277710Z Artifact download completed successfully.
+2026-12-10T05:50:48.1278125Z Total of 1 artifact(s) downloaded
+2026-12-10T05:50:48.1295201Z Download artifact has finished successfully
+2026-12-10T05:50:48.2271948Z ##[group]Run actions/checkout@v7.0.1
+2026-12-10T05:50:48.2272224Z with:
+2026-12-10T05:50:48.2272448Z   repository: freeCodeCamp/client-config
+2026-12-10T05:50:48.2272718Z   path: client-config
+2026-12-10T05:50:48.2272964Z   persist-credentials: false
+2026-12-10T05:50:48.2275098Z   token: ***
+2026-12-10T05:50:48.2275299Z   ssh-strict: true
+2026-12-10T05:50:48.2275508Z   ssh-user: git
+2026-12-10T05:50:48.2275700Z   clean: true
+2026-12-10T05:50:48.2275904Z   sparse-checkout-cone-mode: true
+2026-12-10T05:50:48.2276152Z   fetch-depth: 1
+2026-12-10T05:50:48.2276361Z   fetch-tags: false
+2026-12-10T05:50:48.2276561Z   show-progress: true
+2026-12-10T05:50:48.2276766Z   lfs: false
+2026-12-10T05:50:48.2276953Z   submodules: false
+2026-12-10T05:50:48.2277170Z   set-safe-directory: true
+2026-12-10T05:50:48.2277423Z   allow-unsafe-pr-checkout: false
+2026-12-10T05:50:48.2277663Z env:
+2026-12-10T05:50:48.2277859Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:50:48.2279896Z   GITHUB_TOKEN: ***
+2026-12-10T05:50:48.2280144Z ##[endgroup]
+2026-12-10T05:50:48.3112683Z Syncing repository: freeCodeCamp/client-config
+2026-12-10T05:50:48.3116612Z ##[group]Getting Git version info
+2026-12-10T05:50:48.3117231Z Working directory is '/home/runner/work/freeCodeCamp/freeCodeCamp/client-config'
+2026-12-10T05:50:48.3143405Z [command]/usr/bin/git version
+2026-12-10T05:50:48.3180625Z git version 2.56.1
+2026-12-10T05:50:48.3197215Z ##[endgroup]
+2026-12-10T05:50:48.3206267Z Temporarily overriding HOME='/home/runner/work/_temp/9f150f01-7a6c-4861-b224-5182ce80c947' before making global git config changes
+2026-12-10T05:50:48.3207309Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T05:50:48.3211369Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/freeCodeCamp/freeCodeCamp/client-config
+2026-12-10T05:50:48.3264670Z ##[group]Determining repository object format
+2026-12-10T05:50:48.6424366Z ##[endgroup]
+2026-12-10T05:50:48.6424993Z ##[group]Initializing the repository
+2026-12-10T05:50:48.6437509Z [command]/usr/bin/git init /home/runner/work/freeCodeCamp/freeCodeCamp/client-config
+2026-12-10T05:50:48.6509099Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T05:50:48.6509931Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T05:50:48.6510794Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T05:50:48.6511333Z hint: call:
+2026-12-10T05:50:48.6511582Z hint:
+2026-12-10T05:50:48.6511959Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T05:50:48.6512365Z hint:
+2026-12-10T05:50:48.6512750Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T05:50:48.6513451Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T05:50:48.6513967Z hint:
+2026-12-10T05:50:48.6514245Z hint: 	git branch -m <name>
+2026-12-10T05:50:48.6514556Z hint:
+2026-12-10T05:50:48.6515026Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T05:50:48.6515879Z Initialized empty Git repository in /home/runner/work/freeCodeCamp/freeCodeCamp/client-config/.git/
+2026-12-10T05:50:48.6517347Z [command]/usr/bin/git remote add origin https://github.com/freeCodeCamp/client-config
+2026-12-10T05:50:48.6580235Z ##[endgroup]
+2026-12-10T05:50:48.6581224Z ##[group]Disabling automatic garbage collection
+2026-12-10T05:50:48.6584946Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T05:50:48.6664910Z ##[endgroup]
+2026-12-10T05:50:48.6665584Z ##[group]Setting up auth
+2026-12-10T05:50:48.6666124Z Removing SSH command configuration
+2026-12-10T05:50:48.6666722Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T05:50:48.6717237Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T05:50:48.7034358Z Removing HTTP extra header
+2026-12-10T05:50:48.7043947Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T05:50:48.7081202Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T05:50:48.7353135Z Removing includeIf entries pointing to credentials config files
+2026-12-10T05:50:48.7353692Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T05:50:48.7390531Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T05:50:48.7665764Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-807bc71f-d11d-4bda-b207-ab2f2652a7b8.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T05:50:48.7744224Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/client-config/.git.path /home/runner/work/_temp/git-credentials-807bc71f-d11d-4bda-b207-ab2f2652a7b8.config
+2026-12-10T05:50:48.7849802Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/client-config/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-807bc71f-d11d-4bda-b207-ab2f2652a7b8.config
+2026-12-10T05:50:48.7951752Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/client-config/.git.path /github/runner_temp/git-credentials-807bc71f-d11d-4bda-b207-ab2f2652a7b8.config
+2026-12-10T05:50:48.8051256Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/client-config/.git/worktrees/*.path /github/runner_temp/git-credentials-807bc71f-d11d-4bda-b207-ab2f2652a7b8.config
+2026-12-10T05:50:48.8137192Z ##[endgroup]
+2026-12-10T05:50:48.8137644Z ##[group]Determining the default branch
+2026-12-10T05:50:48.8139614Z Retrieving the default branch name
+2026-12-10T05:50:49.1019835Z Default branch 'master'
+2026-12-10T05:50:49.1020829Z ##[endgroup]
+2026-12-10T05:50:49.1021350Z ##[group]Fetching the repository
+2026-12-10T05:50:49.1026562Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/master:refs/remotes/origin/master
+2026-12-10T05:50:49.4629947Z From https://github.com/freeCodeCamp/client-config
+2026-12-10T05:50:49.4630791Z  * [new branch]      master     -> origin/master
+2026-12-10T05:50:49.4634948Z ##[endgroup]
+2026-12-10T05:50:49.4635485Z ##[group]Determining the checkout info
+2026-12-10T05:50:49.4636032Z ##[endgroup]
+2026-12-10T05:50:49.4640647Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T05:50:49.4852395Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T05:50:49.5041579Z ##[group]Checking out the ref
+2026-12-10T05:50:49.5045868Z [command]/usr/bin/git checkout --progress --force -B master refs/remotes/origin/master
+2026-12-10T05:50:49.5133149Z Reset branch 'master'
+2026-12-10T05:50:49.5134343Z branch 'master' set up to track 'origin/master'.
+2026-12-10T05:50:49.5143643Z ##[endgroup]
+2026-12-10T05:50:49.5189778Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T05:50:49.5220229Z b1ed468633f878a87ad3f0f27951e6ad1c926277
+2026-12-10T05:50:49.5238259Z ##[group]Removing auth
+2026-12-10T05:50:49.5238620Z Removing SSH command configuration
+2026-12-10T05:50:49.5242498Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T05:50:49.5282832Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T05:50:49.5554310Z Removing HTTP extra header
+2026-12-10T05:50:49.5557973Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T05:50:49.5598680Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T05:50:49.5879197Z Removing includeIf entries pointing to credentials config files
+2026-12-10T05:50:49.5887111Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T05:50:49.5917512Z includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/client-config/.git.path
+2026-12-10T05:50:49.5918537Z includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/client-config/.git/worktrees/*.path
+2026-12-10T05:50:49.5919886Z includeif.gitdir:/github/workspace/client-config/.git.path
+2026-12-10T05:50:49.5920796Z includeif.gitdir:/github/workspace/client-config/.git/worktrees/*.path
+2026-12-10T05:50:49.5931584Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/client-config/.git.path
+2026-12-10T05:50:49.5960751Z /home/runner/work/_temp/git-credentials-807bc71f-d11d-4bda-b207-ab2f2652a7b8.config
+2026-12-10T05:50:49.5971041Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/client-config/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-807bc71f\-d11d\-4bda\-b207\-ab2f2652a7b8\.config
+2026-12-10T05:50:49.6031819Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/client-config/.git/worktrees/*.path
+2026-12-10T05:50:49.6069082Z /home/runner/work/_temp/git-credentials-807bc71f-d11d-4bda-b207-ab2f2652a7b8.config
+2026-12-10T05:50:49.6078416Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/client-config/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-807bc71f\-d11d\-4bda\-b207\-ab2f2652a7b8\.config
+2026-12-10T05:50:49.6119470Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/client-config/.git.path
+2026-12-10T05:50:49.6149936Z /github/runner_temp/git-credentials-807bc71f-d11d-4bda-b207-ab2f2652a7b8.config
+2026-12-10T05:50:49.6158504Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/client-config/.git.path \/github\/runner_temp\/git\-credentials\-807bc71f\-d11d\-4bda\-b207\-ab2f2652a7b8\.config
+2026-12-10T05:50:49.6225370Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/client-config/.git/worktrees/*.path
+2026-12-10T05:50:49.6271572Z /github/runner_temp/git-credentials-807bc71f-d11d-4bda-b207-ab2f2652a7b8.config
+2026-12-10T05:50:49.6280876Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/client-config/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-807bc71f\-d11d\-4bda\-b207\-ab2f2652a7b8\.config
+2026-12-10T05:50:49.6328693Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T05:50:49.6655705Z Removing credentials config '/home/runner/work/_temp/git-credentials-807bc71f-d11d-4bda-b207-ab2f2652a7b8.config'
+2026-12-10T05:50:49.6674483Z ##[endgroup]
+2026-12-10T05:50:49.6915275Z ##[group]Run cp client-config/serve.json client/public/serve.json
+2026-12-10T05:50:49.6915730Z [36;1mcp client-config/serve.json client/public/serve.json[0m
+2026-12-10T05:50:49.6949045Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:50:49.6949285Z env:
+2026-12-10T05:50:49.6949487Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:50:49.6951884Z   GITHUB_TOKEN: ***
+2026-12-10T05:50:49.6952105Z ##[endgroup]
+2026-12-10T05:50:49.7122876Z ##[group]Run actions/download-artifact@v8.0.1
+2026-12-10T05:50:49.7123324Z with:
+2026-12-10T05:50:49.7123639Z   name: api-artifact
+2026-12-10T05:50:49.7123956Z   path: api-artifact
+2026-12-10T05:50:49.7124283Z   merge-multiple: false
+2026-12-10T05:50:49.7124633Z   repository: freeCodeCamp/freeCodeCamp
+2026-12-10T05:50:49.7125021Z   run-id: 48481895858
+2026-12-10T05:50:49.7125329Z   skip-decompress: false
+2026-12-10T05:50:49.7125663Z   digest-mismatch: error
+2026-12-10T05:50:49.7125981Z env:
+2026-12-10T05:50:49.7126279Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:50:49.7129986Z   GITHUB_TOKEN: ***
+2026-12-10T05:50:49.7130298Z ##[endgroup]
+2026-12-10T05:50:49.8485536Z Downloading single artifact
+2026-12-10T05:50:50.0487301Z Preparing to download the following artifacts:
+2026-12-10T05:50:50.0488282Z - api-artifact (ID: 16369803293, Size: 482331685, Expected Digest: sha256:dba8cd9c0a9f92840e570d92529bcaf7bc1d8d4c2d0c6c0afd6b17ff122b0fed)
+2026-12-10T05:50:50.4180237Z Redirecting to blob download url: https://productionresultssa5.blob.core.windows.net/actions-results/7735f702-6091-8b88-bc01-074ac242bf33/workflow-job-run-49cb1fec-745b-552d-b091-2bb9e7e42e5d/artifacts/54d7483183527530633397b2442c4a4da382e046351d56addafc057444d08a7f.zip
+2026-12-10T05:50:50.4181604Z Starting download of artifact to: /home/runner/work/freeCodeCamp/freeCodeCamp/api-artifact
+2026-12-10T05:50:50.6267201Z (node:2536) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-10T05:50:50.6268315Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T05:50:59.0544451Z SHA256 digest of downloaded artifact is dba8cd9c0a9f92840e570d92529bcaf7bc1d8d4c2d0c6c0afd6b17ff122b0fed
+2026-12-10T05:50:59.0545487Z Artifact download completed successfully.
+2026-12-10T05:50:59.0546000Z Total of 1 artifact(s) downloaded
+2026-12-10T05:50:59.0561110Z Download artifact has finished successfully
+2026-12-10T05:50:59.0679675Z ##[group]Run docker load < api-artifact/api-artifact.tar
+2026-12-10T05:50:59.0680069Z [36;1mdocker load < api-artifact/api-artifact.tar[0m
+2026-12-10T05:50:59.0680602Z [36;1mrm api-artifact/api-artifact.tar[0m
+2026-12-10T05:50:59.0711215Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:50:59.0711443Z env:
+2026-12-10T05:50:59.0711637Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:50:59.0713679Z   GITHUB_TOKEN: ***
+2026-12-10T05:50:59.0713892Z ##[endgroup]
+2026-12-10T05:51:14.3927910Z Loaded image: fcc-api:latest
+2026-12-10T05:51:14.4860131Z ##[group]Run actions/setup-node@v7.1.0
+2026-12-10T05:51:14.4860769Z with:
+2026-12-10T05:51:14.4861056Z   node-version-file: .nvmrc
+2026-12-10T05:51:14.4861381Z   check-latest: false
+2026-12-10T05:51:14.4864939Z   token: ***
+2026-12-10T05:51:14.4865247Z   package-manager-cache: true
+2026-12-10T05:51:14.4865605Z env:
+2026-12-10T05:51:14.4865891Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:51:14.4869422Z   GITHUB_TOKEN: ***
+2026-12-10T05:51:14.4869739Z ##[endgroup]
+2026-12-10T05:51:14.6026738Z Node version file is not TOML file
+2026-12-10T05:51:14.6027688Z Resolved .nvmrc as 26
+2026-12-10T05:51:14.6088632Z Found in cache @ /opt/hostedtoolcache/node/26.13.1/x64
+2026-12-10T05:51:14.6819484Z ##[group]Environment details
+2026-12-10T05:51:14.9935729Z node: v26.13.1
+2026-12-10T05:51:14.9936111Z npm: 11.20.0
+2026-12-10T05:51:14.9936415Z yarn: 1.22.22
+2026-12-10T05:51:14.9937052Z ##[endgroup]
+2026-12-10T05:51:15.0073449Z ##[group]Run pnpm/action-setup@v6.0.10
+2026-12-10T05:51:15.0073731Z with:
+2026-12-10T05:51:15.0073934Z   run_install: false
+2026-12-10T05:51:15.0074157Z   dest: ~/setup-pnpm
+2026-12-10T05:51:15.0074359Z   cache: false
+2026-12-10T05:51:15.0074570Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-10T05:51:15.0075036Z   package_json_file: package.json
+2026-12-10T05:51:15.0075336Z   standalone: false
+2026-12-10T05:51:15.0075578Z env:
+2026-12-10T05:51:15.0075804Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:51:15.0077916Z   GITHUB_TOKEN: ***
+2026-12-10T05:51:15.0078130Z ##[endgroup]
+2026-12-10T05:51:15.1397595Z ##[group]Running self-installer...
+2026-12-10T05:51:16.3430962Z 
+2026-12-10T05:51:16.3436869Z added 1 package, and audited 2 packages in 1s
+2026-12-10T05:51:16.3437157Z 
+2026-12-10T05:51:16.3437355Z 1 package is looking for funding
+2026-12-10T05:51:16.3437635Z   run `npm fund` for details
+2026-12-10T05:51:16.3438926Z 
+2026-12-10T05:51:16.3439087Z found 0 vulnerabilities
+2026-12-10T05:51:16.8894309Z Checking for updates...
+2026-12-10T05:51:17.1519422Z Switching pnpm from v11.19.0 to v12.26.0...
+2026-12-10T05:51:17.5100123Z .../v11/a76-1a25e81897a-dd089eb088172e4b | Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-10T05:51:17.5123475Z .../v11/a76-1a25e81897a-dd089eb088172e4b |   +2 +
+2026-12-10T05:51:18.0434197Z .../v11/a76-1a25e81897a-dd089eb088172e4b | Progress: resolved 2, reused 0, downloaded 2, added 2, done
+2026-12-10T05:51:19.6256066Z [WARN] Detected a pnpm v10 installation layout at PNPM_HOME. The pnpm shims at PNPM_HOME have been refreshed so the new version is active, but pnpm v11 expects bins in PNPM_HOME/bin. Run "pnpm setup" to migrate your PATH to the v11 layout.
+2026-12-10T05:51:19.6353006Z Successfully updated pnpm to v12.26.0
+2026-12-10T05:51:19.7962072Z ##[endgroup]
+2026-12-10T05:51:19.7962626Z Installation Completed!
+2026-12-10T05:51:19.8095223Z ##[group]Run pnpm install
+2026-12-10T05:51:19.8095515Z [36;1mpnpm install[0m
+2026-12-10T05:51:19.8128066Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:51:19.8128320Z env:
+2026-12-10T05:51:19.8128534Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:51:19.8130838Z   GITHUB_TOKEN: ***
+2026-12-10T05:51:19.8131130Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-10T05:51:19.8131432Z ##[endgroup]
+2026-12-10T05:51:19.9883104Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-10T05:51:20.1808068Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-10T05:51:20.1862830Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-10T05:51:20.1869482Z   Virtual store is at:             node_modules/.pnpm
+2026-12-10T05:51:20.8861611Z Downloading @oxlint-tsgolint/linux-x64@7.0.2009: 7.99 MB/7.99 MB, done
+2026-12-10T05:51:22.1554858Z Progress: resolved 2471, reused 0, downloaded 324, added 321
+2026-12-10T05:51:22.6502607Z Downloading @turbo/linux-64@2.11.13: 27.39 MB/27.39 MB, done
+2026-12-10T05:51:22.9561867Z Downloading @oxlint/binding-linux-x64-gnu@1.96.0: 6.95 MB/6.95 MB, done
+2026-12-10T05:51:23.5892031Z Downloading monaco-editor@0.55.1: 13.67 MB/13.67 MB, done
+2026-12-10T05:51:23.5998659Z Downloading @rolldown/binding-linux-x64-gnu@1.0.0-rc.17: 9.39 MB/9.39 MB, done
+2026-12-10T05:51:24.3182204Z Downloading @prisma/client@6.19.3: 27.25 MB/27.25 MB, done
+2026-12-10T05:51:24.8632097Z Downloading prisma@6.19.3: 17.62 MB/17.62 MB, done
+2026-12-10T05:51:24.9692021Z Downloading @typescript/typescript-linux-x64@7.0.2: 9.66 MB/9.66 MB, done
+2026-12-10T05:51:25.1606732Z Downloading @parcel/transformer-js@2.8.3: 48.43 MB/48.43 MB, done
+2026-12-10T05:51:25.1711889Z Downloading @babel/standalone@7.29.17: 5.60 MB/5.60 MB, done
+2026-12-10T05:51:26.3931928Z Progress: resolved 2471, reused 0, downloaded 762, added 772
+2026-12-10T05:51:26.3985552Z Downloading @codesandbox/sandpack-client@2.19.8: 17.77 MB/17.77 MB, done
+2026-12-10T05:51:27.3964668Z Progress: resolved 2471, reused 0, downloaded 1203, added 1180
+2026-12-10T05:51:28.4774772Z Progress: resolved 2471, reused 0, downloaded 1387, added 1321
+2026-12-10T05:51:29.4832147Z Progress: resolved 2471, reused 0, downloaded 1685, added 1674
+2026-12-10T05:51:30.4872204Z Progress: resolved 2471, reused 0, downloaded 1835, added 1827
+2026-12-10T05:51:31.4982530Z Progress: resolved 2471, reused 0, downloaded 2107, added 2083
+2026-12-10T05:51:32.6816634Z Progress: resolved 2471, reused 0, downloaded 2165, added 2177
+2026-12-10T05:51:33.6952554Z Progress: resolved 2471, reused 0, downloaded 2377, added 2362
+2026-12-10T05:51:34.5829949Z Progress: resolved 2471, reused 0, downloaded 2453, added 2471, done
+2026-12-10T05:51:34.5830778Z Packages: +2471 (100% downloaded)
+2026-12-10T05:51:34.5831901Z ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+2026-12-10T05:51:34.9182579Z .../node_modules/puppeteer postinstall$ node install.mjs
+2026-12-10T05:51:34.9183969Z .../node_modules/puppeteer postinstall: **INFO** Skipping downloading browsers as instructed.
+2026-12-10T05:51:37.6782360Z .../node_modules/@prisma/client postinstall$ node scripts/postinstall.js
+2026-12-10T05:51:37.6783805Z .../node_modules/@prisma/client postinstall: prisma:warn We could not find your Prisma schema in the default locations (see: https://pris.ly/d/prisma-schema-location).
+2026-12-10T05:51:37.6785273Z .../node_modules/@prisma/client postinstall: If you have a Prisma schema file in a custom path, you will need to run
+2026-12-10T05:51:37.6786521Z .../node_modules/@prisma/client postinstall: `prisma generate --schema=./path/to/your/schema.prisma` to generate Prisma Client.
+2026-12-10T05:51:37.6787299Z .../node_modules/@prisma/client postinstall: If you do not have a Prisma schema file yet, you can ignore this message.
+2026-12-10T05:51:37.6787812Z .../node_modules/@prisma/client postinstall: 
+2026-12-10T05:51:38.8417962Z api postinstall$ prisma generate
+2026-12-10T05:51:38.8419097Z api postinstall: Loaded Prisma config from prisma.config.ts.
+2026-12-10T05:51:38.8419722Z api postinstall: 
+2026-12-10T05:51:38.9851222Z api postinstall: Prisma config detected, skipping environment variable loading.
+2026-12-10T05:51:38.9856709Z api postinstall: Prisma schema loaded from prisma
+2026-12-10T05:51:39.9228927Z api postinstall: 
+2026-12-10T05:51:39.9230825Z api postinstall: ✔ Generated Prisma Client (v6.19.3) to ./../node_modules/.pnpm/@prisma+client@6.19.3_prisma@6.19.3_typescript@7.0.2__typescript@7.0.2/node_modules/@prisma/client in 258ms
+2026-12-10T05:51:39.9231822Z api postinstall: 
+2026-12-10T05:51:39.9232303Z api postinstall: Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+2026-12-10T05:51:39.9232729Z api postinstall: 
+2026-12-10T05:51:39.9233360Z api postinstall: Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+2026-12-10T05:51:39.9233902Z api postinstall: 
+2026-12-10T05:51:39.9862376Z 
+2026-12-10T05:51:39.9863669Z ✓ Lockfile passes supply-chain policies
+2026-12-10T05:51:39.9864435Z ✓ 2 project scripts ran: . prepare and api postinstall
+2026-12-10T05:51:39.9865359Z ✓ 10 dependencies were built: @prisma/client@6.19.3, @prisma/engines@6.19.3, esbuild@0.28.2 and 7 more
+2026-12-10T05:51:39.9867117Z ✗ 17 packages want Node.js >=18.0.0 <26, not 26.13.1: @gatsbyjs/parcel-namer-relative-to-cwd@2.16.0, babel-plugin-remove-graphql-queries@5.16.0, babel-preset-gatsby@3.16.0 and 14 more (see "pnpm audit engines")
+2026-12-10T05:51:39.9868506Z · Lockfile is up to date, resolution step is skipped
+2026-12-10T05:51:39.9868810Z 
+2026-12-10T05:51:39.9869012Z Done in 20.2s using pnpm v12.26.0
+2026-12-10T05:51:40.0624677Z ##[group]Run sed '/^[[:space:]]*#/d; /^$/d' sample.env >> $GITHUB_ENV
+2026-12-10T05:51:40.0625127Z [36;1msed '/^[[:space:]]*#/d; /^$/d' sample.env >> $GITHUB_ENV[0m
+2026-12-10T05:51:40.0625463Z [36;1mcp sample.env .env # for docker compose[0m
+2026-12-10T05:51:40.0658649Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:51:40.0658911Z env:
+2026-12-10T05:51:40.0659136Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:51:40.0661569Z   GITHUB_TOKEN: ***
+2026-12-10T05:51:40.0661865Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-10T05:51:40.0662167Z ##[endgroup]
+2026-12-10T05:51:40.0795480Z ##[group]Run pnpm exec playwright install --with-deps --only-shell chromium
+2026-12-10T05:51:40.0795992Z [36;1mpnpm exec playwright install --with-deps --only-shell chromium[0m
+2026-12-10T05:51:40.0827963Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:51:40.0828206Z env:
+2026-12-10T05:51:40.0828426Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:51:40.0830711Z   GITHUB_TOKEN: ***
+2026-12-10T05:51:40.0830992Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-10T05:51:40.0831433Z   MONGOHQ_URL: mongodb://127.0.0.1:27017/freecodecamp?directConnection=true
+2026-12-10T05:51:40.0831812Z   SENTRY_DSN: dsn_from_sentry_dashboard
+2026-12-10T05:51:40.0832090Z   SENTRY_CLIENT_DSN: dsn_from_sentry_dashboard
+2026-12-10T05:51:40.0832380Z   SENTRY_ENVIRONMENT: development
+2026-12-10T05:51:40.0832634Z   SENTRY_SERVER_NAME: fcc-api
+2026-12-10T05:51:40.0832877Z   SENTRY_TRACES_SAMPLE_RATE: 0.1
+2026-12-10T05:51:40.0833135Z   SENTRY_PROFILE_SESSION_SAMPLE_RATE: 0.1
+2026-12-10T05:51:40.0833465Z   SENTRY_LOGS_DEBUG_SAMPLE_RATE: 0.05
+2026-12-10T05:51:40.0833723Z   SENTRY_LOGS_INFO_SAMPLE_RATE: 1.0
+2026-12-10T05:51:40.0833993Z   AUTH0_CLIENT_ID: client_id_from_auth0_dashboard
+2026-12-10T05:51:40.0834321Z   AUTH0_CLIENT_SECRET: client_secret_from_auth0_dashboard
+2026-12-10T05:51:40.0834629Z   AUTH0_DOMAIN: example.auth0.com
+2026-12-10T05:51:40.0834935Z   SESSION_SECRET: a_thirty_two_plus_character_session_secret
+2026-12-10T05:51:40.0835247Z   COOKIE_SECRET: a_cookie_secret
+2026-12-10T05:51:40.0835720Z   JWT_SECRET: a_jwt_secret
+2026-12-10T05:51:40.0836003Z   ALGOLIA_APP_ID: app_id_from_algolia_dashboard
+2026-12-10T05:51:40.0836302Z   ALGOLIA_API_KEY: api_key_from_algolia_dashboard
+2026-12-10T05:51:40.0836625Z   STRIPE_PUBLIC_KEY: pk_test_TYooMQauvdEDq54NiTphI7jx
+2026-12-10T05:51:40.0836934Z   STRIPE_SECRET_KEY: sk_from_stripe_dashboard
+2026-12-10T05:51:40.0837244Z   TPA_API_BEARER_TOKEN: tpa_api_bearer_token_from_dashboard
+2026-12-10T05:51:40.0837603Z   PAYPAL_API_URL: https://api-m.sandbox.paypal.com
+2026-12-10T05:51:40.0837895Z   PAYPAL_CLIENT_ID: sb
+2026-12-10T05:51:40.0838151Z   PAYPAL_CLIENT_SECRET: secret_from_paypal_dashboard
+2026-12-10T05:51:40.0838479Z   PATREON_CLIENT_ID: local-dev-patreon-client-id
+2026-12-10T05:51:40.0838787Z   GROWTHBOOK_URI: api_URI_from_Growthbook_dashboard
+2026-12-10T05:51:40.0839178Z   GROWTHBOOK_FASTIFY_API_HOST: fastify_api_sdk_api_host_from_growthbook_dashboard
+2026-12-10T05:51:40.0839651Z   GROWTHBOOK_FASTIFY_CLIENT_KEY: fastify_api_sdk_client_key_from_growthbook_dashboard
+2026-12-10T05:51:40.0840026Z   SOCRATES_API_KEY: something
+2026-12-10T05:51:40.0840292Z   SOCRATES_ENDPOINT: https://localhost:4000
+2026-12-10T05:51:40.0840778Z   HOME_LOCATION: http://localhost:8000
+2026-12-10T05:51:40.0841075Z   API_LOCATION: http://localhost:3000
+2026-12-10T05:51:40.0841369Z   FORUM_LOCATION: https://forum.freecodecamp.org
+2026-12-10T05:51:40.0841692Z   NEWS_LOCATION: https://www.freecodecamp.org/news
+2026-12-10T05:51:40.0842023Z   RADIO_LOCATION: https://coderadio.freecodecamp.org
+2026-12-10T05:51:40.0842308Z   DEPLOYMENT_ENV: staging
+2026-12-10T05:51:40.0842548Z   FREECODECAMP_NODE_ENV: development
+2026-12-10T05:51:40.0842798Z   CLIENT_LOCALE: english
+2026-12-10T05:51:40.0843036Z   CURRICULUM_LOCALE: english
+2026-12-10T05:51:40.0843273Z   SHOW_UPCOMING_CHANGES: false
+2026-12-10T05:51:40.0843506Z   FCC_ENABLE_SWAGGER_UI: true
+2026-12-10T05:51:40.0843744Z   FCC_ENABLE_DEV_LOGIN_MODE: true
+2026-12-10T05:51:40.0843989Z   FCC_ENABLE_SENTRY_ROUTES: false
+2026-12-10T05:51:40.0844217Z   FCC_ENABLE_CLASSROOM: false
+2026-12-10T05:51:40.0844449Z   FCC_API_LOG_LEVEL: info
+2026-12-10T05:51:40.0844675Z   FCC_API_LOG_TRANSPORT: pretty
+2026-12-10T05:51:40.0844917Z   FCC_DRAIN_TIMEOUT_MS: 20000
+2026-12-10T05:51:40.0845146Z   EMAIL_PROVIDER: nodemailer
+2026-12-10T05:51:40.0845365Z   MAILPIT_HOST: localhost
+2026-12-10T05:51:40.0845593Z   SES_SMTP_USERNAME: 
+2026-12-10T05:51:40.0845923Z   SES_SMTP_PASSWORD: ses_smtp_password_from_aws
+2026-12-10T05:51:40.0846469Z   SES_SMTP_HOST: email-smtp.us-east-1.amazonaws.com
+2026-12-10T05:51:40.0846769Z   GATSBY_UPDATE_SCHEMA_SNAPSHOT: false
+2026-12-10T05:51:40.0847027Z ##[endgroup]
+2026-12-10T05:51:40.5177337Z Installing dependencies...
+2026-12-10T05:51:40.5282581Z Switching to root user to install dependencies...
+2026-12-10T05:51:40.6178349Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-10T05:51:40.6488786Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-10T05:51:40.6493249Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-10T05:51:40.6513150Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-10T05:51:40.6544146Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-10T05:51:40.6561962Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-10T05:51:40.6823306Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [191 kB]
+2026-12-10T05:51:40.7015027Z Get:16 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1186 B]
+2026-12-10T05:51:40.7051576Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [988 kB]
+2026-12-10T05:51:40.7052405Z Get:17 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [206 kB]
+2026-12-10T05:51:40.7124501Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [219 kB]
+2026-12-10T05:51:40.7161359Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [473 kB]
+2026-12-10T05:51:40.7173055Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [159 kB]
+2026-12-10T05:51:40.7211339Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [708 kB]
+2026-12-10T05:51:40.7266296Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [145 kB]
+2026-12-10T05:51:40.7267644Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [18.5 kB]
+2026-12-10T05:51:40.7268921Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [2512 B]
+2026-12-10T05:51:40.7284254Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [828 kB]
+2026-12-10T05:51:40.7327113Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [181 kB]
+2026-12-10T05:51:40.7771278Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [286 kB]
+2026-12-10T05:51:40.7788989Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [102 kB]
+2026-12-10T05:51:40.7821761Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [680 kB]
+2026-12-10T05:51:40.7831411Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [141 kB]
+2026-12-10T05:51:40.7841677Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [28.7 kB]
+2026-12-10T05:51:40.7846608Z Get:25 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [4024 B]
+2026-12-10T05:51:43.9454024Z Fetched 5778 kB in 0s (14.1 MB/s)
+2026-12-10T05:51:44.5807530Z Reading package lists...
+2026-12-10T05:51:44.6050843Z Reading package lists...
+2026-12-10T05:51:44.7627428Z Building dependency tree...
+2026-12-10T05:51:44.7634245Z Reading state information...
+2026-12-10T05:51:44.7968382Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-10T05:51:44.7969118Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-10T05:51:44.7969787Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-10T05:51:44.7970484Z libatk1.0-0t64 set to manually installed.
+2026-12-10T05:51:44.7971114Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-10T05:51:44.7971699Z libatspi2.0-0t64 set to manually installed.
+2026-12-10T05:51:44.7972931Z libcairo2 is already the newest version (1.18.4-3).
+2026-12-10T05:51:44.7973432Z libcairo2 set to manually installed.
+2026-12-10T05:51:44.7973821Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2026-12-10T05:51:44.7974362Z libglib2.0-0t64 set to manually installed.
+2026-12-10T05:51:44.7974753Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2026-12-10T05:51:44.7975101Z libnspr4 set to manually installed.
+2026-12-10T05:51:44.7975453Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2026-12-10T05:51:44.7975792Z libnss3 set to manually installed.
+2026-12-10T05:51:44.7976145Z libpango-1.0-0 is already the newest version (1.57.0-1).
+2026-12-10T05:51:44.7976514Z libpango-1.0-0 set to manually installed.
+2026-12-10T05:51:44.7976884Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2026-12-10T05:51:44.7977232Z libx11-6 set to manually installed.
+2026-12-10T05:51:44.7977568Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2026-12-10T05:51:44.7977908Z libxcb1 set to manually installed.
+2026-12-10T05:51:44.7978273Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2026-12-10T05:51:44.7978647Z libxcomposite1 set to manually installed.
+2026-12-10T05:51:44.7978995Z libxdamage1 is already the newest version (1:1.1.7-1).
+2026-12-10T05:51:44.7979336Z libxdamage1 set to manually installed.
+2026-12-10T05:51:44.7979680Z libxext6 is already the newest version (2:1.3.4-1build3).
+2026-12-10T05:51:44.7980009Z libxext6 set to manually installed.
+2026-12-10T05:51:44.7980533Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2026-12-10T05:51:44.7980900Z libxfixes3 set to manually installed.
+2026-12-10T05:51:44.7981248Z libxkbcommon0 is already the newest version (1.13.1-1).
+2026-12-10T05:51:44.7981587Z libxkbcommon0 set to manually installed.
+2026-12-10T05:51:44.7981950Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2026-12-10T05:51:44.7982290Z libxrandr2 set to manually installed.
+2026-12-10T05:51:44.7982642Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-10T05:51:44.7983083Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2026-12-10T05:51:44.7983541Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2026-12-10T05:51:44.7983901Z libfontconfig1 set to manually installed.
+2026-12-10T05:51:44.7984285Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2026-12-10T05:51:44.7984664Z libfreetype6 set to manually installed.
+2026-12-10T05:51:44.7985040Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2026-12-10T05:51:44.7985418Z fonts-liberation set to manually installed.
+2026-12-10T05:51:44.8523387Z Solving dependencies...
+2026-12-10T05:51:44.9340806Z The following additional packages will be installed:
+2026-12-10T05:51:44.9341502Z   dbus dbus-bin dbus-broker dbus-daemon dbus-session-bus-common
+2026-12-10T05:51:44.9342223Z   dbus-system-bus-common libasound2-data libdrm-amdgpu1 libdrm-common
+2026-12-10T05:51:44.9350659Z   libdrm-intel1 libgl1-mesa-dri libglx-mesa0 mesa-libgallium xfonts-encodings
+2026-12-10T05:51:44.9351084Z   xfonts-utils
+2026-12-10T05:51:44.9355275Z Recommended packages:
+2026-12-10T05:51:44.9355602Z   fonts-ipafont-mincho fonts-tlwg-loma
+2026-12-10T05:51:44.9700964Z The following NEW packages will be installed:
+2026-12-10T05:51:44.9701565Z   dbus-broker fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf
+2026-12-10T05:51:44.9706677Z   fonts-unifont fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings
+2026-12-10T05:51:44.9707079Z   xfonts-scalable xfonts-utils
+2026-12-10T05:51:44.9709110Z The following packages will be upgraded:
+2026-12-10T05:51:44.9709974Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-10T05:51:44.9710764Z   libasound2-data libasound2t64 libcups2t64 libdbus-1-3 libdrm-amdgpu1
+2026-12-10T05:51:44.9713386Z   libdrm-common libdrm-intel1 libdrm2 libgbm1 libgl1-mesa-dri libglx-mesa0
+2026-12-10T05:51:44.9714636Z   mesa-libgallium
+2026-12-10T05:51:44.9904443Z 17 upgraded, 10 newly installed, 0 to remove and 129 not upgraded.
+2026-12-10T05:51:44.9905072Z Need to get 36.0 MB of archives.
+2026-12-10T05:51:44.9905693Z After this operation, 84.9 MB of additional disk space will be used.
+2026-12-10T05:51:44.9906557Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-10T05:51:45.0133583Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2026-12-10T05:51:45.0359530Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-session-bus-common all 1.16.2-2ubuntu4.1 [49.7 kB]
+2026-12-10T05:51:45.0403363Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-daemon amd64 1.16.2-2ubuntu4.1 [120 kB]
+2026-12-10T05:51:45.0499620Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-bin amd64 1.16.2-2ubuntu4.1 [40.1 kB]
+2026-12-10T05:51:45.0508600Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-system-bus-common all 1.16.2-2ubuntu4.1 [51.1 kB]
+2026-12-10T05:51:45.0516979Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus amd64 1.16.2-2ubuntu4.1 [24.2 kB]
+2026-12-10T05:51:45.0704454Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdbus-1-3 amd64 1.16.2-2ubuntu4.1 [181 kB]
+2026-12-10T05:51:45.0839960Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+2026-12-10T05:51:45.0998986Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+2026-12-10T05:51:45.1009856Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 dbus-broker amd64 37-5 [155 kB]
+2026-12-10T05:51:45.1031025Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2026-12-10T05:51:45.1885263Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2026-12-10T05:51:45.2294926Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2026-12-10T05:51:45.2490753Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2026-12-10T05:51:45.3304384Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.3 [418 kB]
+2026-12-10T05:51:45.3595017Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.3 [19.9 kB]
+2026-12-10T05:51:45.3700863Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 libcups2t64 amd64 2.4.16-1ubuntu1.5 [272 kB]
+2026-12-10T05:51:45.3780075Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+2026-12-10T05:51:45.4208186Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+2026-12-10T05:51:45.4218442Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+2026-12-10T05:51:45.4228137Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+2026-12-10T05:51:45.4294810Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+2026-12-10T05:51:45.4311742Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+2026-12-10T05:51:45.6898788Z Get:25 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-12-10T05:51:45.7103185Z Get:26 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-12-10T05:51:45.7186252Z Get:27 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2026-12-10T05:51:45.7289377Z Get:28 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2026-12-10T05:51:46.3357661Z Fetched 36.0 MB in 1s (47.5 MB/s)
+2026-12-10T05:51:46.4985033Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-10T05:51:46.5298620Z (Reading database ... 
+2026-12-10T05:51:46.5299234Z (Reading database ... 5%
+2026-12-10T05:51:46.5299637Z (Reading database ... 10%
+2026-12-10T05:51:46.5299901Z (Reading database ... 15%
+2026-12-10T05:51:46.5300124Z (Reading database ... 20%
+2026-12-10T05:51:46.5300504Z (Reading database ... 25%
+2026-12-10T05:51:46.5300759Z (Reading database ... 30%
+2026-12-10T05:51:46.5300976Z (Reading database ... 35%
+2026-12-10T05:51:46.5301202Z (Reading database ... 40%
+2026-12-10T05:51:46.5301453Z (Reading database ... 45%
+2026-12-10T05:51:46.5301840Z (Reading database ... 50%
+2026-12-10T05:51:46.5584094Z (Reading database ... 55%
+2026-12-10T05:51:46.6184081Z (Reading database ... 60%
+2026-12-10T05:51:46.6532185Z (Reading database ... 65%
+2026-12-10T05:51:46.6859373Z (Reading database ... 70%
+2026-12-10T05:51:46.7440037Z (Reading database ... 75%
+2026-12-10T05:51:46.8271096Z (Reading database ... 80%
+2026-12-10T05:51:46.9368032Z (Reading database ... 85%
+2026-12-10T05:51:47.0779083Z (Reading database ... 90%
+2026-12-10T05:51:47.2389872Z (Reading database ... 95%
+2026-12-10T05:51:47.2390519Z (Reading database ... 100%
+2026-12-10T05:51:47.2391123Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-10T05:51:47.2437890Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2026-12-10T05:51:47.3038573Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-10T05:51:47.4920019Z Preparing to unpack .../01-dbus-session-bus-common_1.16.2-2ubuntu4.1_all.deb ...
+2026-12-10T05:51:47.4968939Z Unpacking dbus-session-bus-common (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-10T05:51:47.5601141Z Preparing to unpack .../02-dbus-daemon_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-10T05:51:47.5773949Z Unpacking dbus-daemon (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-10T05:51:47.7428527Z Preparing to unpack .../03-dbus-bin_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-10T05:51:47.7465002Z Unpacking dbus-bin (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-10T05:51:47.8446473Z Preparing to unpack .../04-dbus-system-bus-common_1.16.2-2ubuntu4.1_all.deb ...
+2026-12-10T05:51:47.8551787Z Unpacking dbus-system-bus-common (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-10T05:51:47.9314817Z Preparing to unpack .../05-dbus_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-10T05:51:47.9525856Z Unpacking dbus (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-10T05:51:48.0405881Z Preparing to unpack .../06-libdbus-1-3_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-10T05:51:48.0462504Z Unpacking libdbus-1-3:amd64 (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-10T05:51:48.1386751Z Preparing to unpack .../07-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
+2026-12-10T05:51:48.1458646Z Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-10T05:51:48.2304280Z Preparing to unpack .../08-libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-10T05:51:48.3579422Z Unpacking libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-10T05:51:48.5155743Z Selecting previously unselected package dbus-broker.
+2026-12-10T05:51:48.5293326Z Preparing to unpack .../09-dbus-broker_37-5_amd64v3.deb ...
+2026-12-10T05:51:48.5331818Z Unpacking dbus-broker (37-5) ...
+2026-12-10T05:51:48.6236448Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-10T05:51:48.6369636Z Preparing to unpack .../10-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2026-12-10T05:51:48.6433784Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-10T05:51:49.0119707Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-10T05:51:49.0269395Z Preparing to unpack .../11-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2026-12-10T05:51:49.0323004Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-10T05:51:49.1120148Z Selecting previously unselected package fonts-unifont.
+2026-12-10T05:51:49.1253835Z Preparing to unpack .../12-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2026-12-10T05:51:49.1276607Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2026-12-10T05:51:49.3514614Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-10T05:51:49.3648637Z Preparing to unpack .../13-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2026-12-10T05:51:49.3831361Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-10T05:51:49.5849993Z Preparing to unpack .../14-libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb ...
+2026-12-10T05:51:49.5913630Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-10T05:51:49.6848034Z Preparing to unpack .../15-libasound2-data_1.2.15.3-1ubuntu1.3_all.deb ...
+2026-12-10T05:51:49.6907886Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-10T05:51:49.8147424Z Preparing to unpack .../16-libcups2t64_2.4.16-1ubuntu1.5_amd64v3.deb ...
+2026-12-10T05:51:49.8212720Z Unpacking libcups2t64:amd64 (2.4.16-1ubuntu1.5) over (2.4.16-1ubuntu1.3) ...
+2026-12-10T05:51:49.8749364Z Preparing to unpack .../17-libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-10T05:51:49.8818110Z Unpacking libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-10T05:51:49.9367475Z Preparing to unpack .../18-libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-10T05:51:49.9407728Z Unpacking libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-10T05:51:50.0030148Z Preparing to unpack .../19-libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-10T05:51:50.0388580Z Unpacking libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-10T05:51:50.2013902Z Preparing to unpack .../20-libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-10T05:51:50.3688148Z Unpacking libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-10T05:51:50.4088671Z Preparing to unpack .../21-libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-10T05:51:50.4108592Z Unpacking libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-10T05:51:50.5762708Z Preparing to unpack .../22-mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-10T05:51:50.5784460Z Unpacking mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-10T05:51:50.9838424Z Selecting previously unselected package xfonts-encodings.
+2026-12-10T05:51:50.9981955Z Preparing to unpack .../23-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-12-10T05:51:50.9988292Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-10T05:51:51.0262076Z Selecting previously unselected package xfonts-utils.
+2026-12-10T05:51:51.0404110Z Preparing to unpack .../24-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-12-10T05:51:51.0410708Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-12-10T05:51:51.0877056Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-10T05:51:51.1016166Z Preparing to unpack .../25-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2026-12-10T05:51:51.1022400Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-10T05:51:51.1443634Z Selecting previously unselected package xfonts-scalable.
+2026-12-10T05:51:51.1577174Z Preparing to unpack .../26-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2026-12-10T05:51:51.1597924Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-10T05:51:51.2285254Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-10T05:51:51.2421777Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-10T05:51:51.2783226Z Setting up libasound2-data (1.2.15.3-1ubuntu1.3) ...
+2026-12-10T05:51:51.2799682Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) ...
+2026-12-10T05:51:51.2815969Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-10T05:51:51.2831388Z Setting up libdbus-1-3:amd64 (1.16.2-2ubuntu4.1) ...
+2026-12-10T05:51:51.2846344Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-10T05:51:51.2871012Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-10T05:51:51.2947281Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-10T05:51:51.2961588Z Setting up dbus-session-bus-common (1.16.2-2ubuntu4.1) ...
+2026-12-10T05:51:51.2996093Z Setting up dbus-system-bus-common (1.16.2-2ubuntu4.1) ...
+2026-12-10T05:51:51.3057445Z Setting up libdrm-common (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-10T05:51:51.3072618Z Setting up libcups2t64:amd64 (2.4.16-1ubuntu1.5) ...
+2026-12-10T05:51:51.3092442Z Setting up dbus-bin (1.16.2-2ubuntu4.1) ...
+2026-12-10T05:51:51.3263144Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2026-12-10T05:51:51.3277970Z Setting up dbus-daemon (1.16.2-2ubuntu4.1) ...
+2026-12-10T05:51:51.3366636Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-12-10T05:51:51.3416274Z Setting up dbus (1.16.2-2ubuntu4.1) ...
+2026-12-10T05:51:51.3528120Z A reboot is required to replace the running dbus-daemon.
+2026-12-10T05:51:51.3528608Z Please reboot the system when convenient.
+2026-12-10T05:51:51.7090221Z Setting up libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-10T05:51:51.7105658Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-10T05:51:51.7519209Z Setting up dbus-broker (37-5) ...
+2026-12-10T05:51:51.7582840Z Replacing the running dbus-daemon with dbus-broker requires a reboot:
+2026-12-10T05:51:51.7583531Z please reboot the system when convenient.
+2026-12-10T05:51:51.8601063Z Created symlink '/etc/systemd/user/dbus.service' → '/usr/lib/systemd/user/dbus-broker.service'.
+2026-12-10T05:51:51.8601478Z 
+2026-12-10T05:51:51.9524202Z Created symlink '/etc/systemd/system/dbus.service' → '/usr/lib/systemd/system/dbus-broker.service'.
+2026-12-10T05:51:51.9524824Z 
+2026-12-10T05:51:51.9554849Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-10T05:51:51.9942138Z Setting up libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-10T05:51:51.9973577Z Setting up libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-10T05:51:52.0116089Z Setting up mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-10T05:51:52.0132982Z Setting up libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-10T05:51:52.0149785Z Setting up libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-10T05:51:52.0235870Z Setting up libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-10T05:51:52.0312634Z Processing triggers for systemd (259.9-0ubuntu0.1) ...
+2026-12-10T05:51:52.0516971Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-10T05:51:52.0537302Z Not building database; man-db/auto-update is not 'true'.
+2026-12-10T05:51:52.0548808Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-12-10T05:51:52.1497417Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-10T05:51:52.9322566Z 
+2026-12-10T05:51:52.9323524Z Running kernel seems to be up-to-date.
+2026-12-10T05:51:52.9323828Z 
+2026-12-10T05:51:52.9323950Z Restarting services...
+2026-12-10T05:51:52.9549963Z 
+2026-12-10T05:51:52.9550840Z Service restarts being deferred:
+2026-12-10T05:51:52.9553650Z  /etc/needrestart/restart.d/dbus.service
+2026-12-10T05:51:52.9554207Z  systemctl restart hosted-compute-agent.service
+2026-12-10T05:51:52.9554588Z  systemctl restart networkd-dispatcher.service
+2026-12-10T05:51:52.9554795Z 
+2026-12-10T05:51:52.9555154Z No containers need to be restarted.
+2026-12-10T05:51:52.9555424Z 
+2026-12-10T05:51:52.9555593Z No user sessions are running outdated binaries.
+2026-12-10T05:51:52.9555787Z 
+2026-12-10T05:51:52.9556036Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-10T05:51:53.9637310Z Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+2026-12-10T05:51:54.3589137Z |                                                                                |   0% of 125.7 MiB
+2026-12-10T05:51:54.6017545Z |■■■■■■■■                                                                        |  10% of 125.7 MiB
+2026-12-10T05:51:54.6417144Z |■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
+2026-12-10T05:51:54.6946063Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
+2026-12-10T05:51:54.7417103Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
+2026-12-10T05:51:54.7741938Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
+2026-12-10T05:51:54.8220556Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
+2026-12-10T05:51:54.8644601Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
+2026-12-10T05:51:54.9063755Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
+2026-12-10T05:51:54.9342791Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
+2026-12-10T05:51:54.9741008Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
+2026-12-10T05:51:56.8319480Z Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1255
+2026-12-10T05:51:56.8322015Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+2026-12-10T05:51:57.2991556Z |                                                                                |   0% of 2.2 MiB
+2026-12-10T05:51:57.3285560Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+2026-12-10T05:51:57.3426576Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+2026-12-10T05:51:57.3512012Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+2026-12-10T05:51:57.3568326Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+2026-12-10T05:51:57.3611901Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+2026-12-10T05:51:57.3652341Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+2026-12-10T05:51:57.3685357Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+2026-12-10T05:51:57.3716427Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+2026-12-10T05:51:57.3742947Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+2026-12-10T05:51:57.3761251Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+2026-12-10T05:51:57.4245001Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+2026-12-10T05:51:57.5112440Z ##[group]Run pnpm install
+2026-12-10T05:51:57.5112720Z [36;1mpnpm install[0m
+2026-12-10T05:51:57.5144174Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:51:57.5144401Z env:
+2026-12-10T05:51:57.5144614Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:51:57.5146702Z   GITHUB_TOKEN: ***
+2026-12-10T05:51:57.5146974Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-10T05:51:57.5147379Z   MONGOHQ_URL: mongodb://127.0.0.1:27017/freecodecamp?directConnection=true
+2026-12-10T05:51:57.5147767Z   SENTRY_DSN: dsn_from_sentry_dashboard
+2026-12-10T05:51:57.5148053Z   SENTRY_CLIENT_DSN: dsn_from_sentry_dashboard
+2026-12-10T05:51:57.5148338Z   SENTRY_ENVIRONMENT: development
+2026-12-10T05:51:57.5148583Z   SENTRY_SERVER_NAME: fcc-api
+2026-12-10T05:51:57.5148820Z   SENTRY_TRACES_SAMPLE_RATE: 0.1
+2026-12-10T05:51:57.5149099Z   SENTRY_PROFILE_SESSION_SAMPLE_RATE: 0.1
+2026-12-10T05:51:57.5149362Z   SENTRY_LOGS_DEBUG_SAMPLE_RATE: 0.05
+2026-12-10T05:51:57.5149649Z   SENTRY_LOGS_INFO_SAMPLE_RATE: 1.0
+2026-12-10T05:51:57.5149915Z   AUTH0_CLIENT_ID: client_id_from_auth0_dashboard
+2026-12-10T05:51:57.5150240Z   AUTH0_CLIENT_SECRET: client_secret_from_auth0_dashboard
+2026-12-10T05:51:57.5150636Z   AUTH0_DOMAIN: example.auth0.com
+2026-12-10T05:51:57.5150925Z   SESSION_SECRET: a_thirty_two_plus_character_session_secret
+2026-12-10T05:51:57.5151233Z   COOKIE_SECRET: a_cookie_secret
+2026-12-10T05:51:57.5151459Z   JWT_SECRET: a_jwt_secret
+2026-12-10T05:51:57.5151708Z   ALGOLIA_APP_ID: app_id_from_algolia_dashboard
+2026-12-10T05:51:57.5152005Z   ALGOLIA_API_KEY: api_key_from_algolia_dashboard
+2026-12-10T05:51:57.5152319Z   STRIPE_PUBLIC_KEY: pk_test_TYooMQauvdEDq54NiTphI7jx
+2026-12-10T05:51:57.5152622Z   STRIPE_SECRET_KEY: sk_from_stripe_dashboard
+2026-12-10T05:51:57.5152930Z   TPA_API_BEARER_TOKEN: tpa_api_bearer_token_from_dashboard
+2026-12-10T05:51:57.5153276Z   PAYPAL_API_URL: https://api-m.sandbox.paypal.com
+2026-12-10T05:51:57.5153556Z   PAYPAL_CLIENT_ID: sb
+2026-12-10T05:51:57.5153806Z   PAYPAL_CLIENT_SECRET: secret_from_paypal_dashboard
+2026-12-10T05:51:57.5154117Z   PATREON_CLIENT_ID: local-dev-patreon-client-id
+2026-12-10T05:51:57.5154417Z   GROWTHBOOK_URI: api_URI_from_Growthbook_dashboard
+2026-12-10T05:51:57.5154798Z   GROWTHBOOK_FASTIFY_API_HOST: fastify_api_sdk_api_host_from_growthbook_dashboard
+2026-12-10T05:51:57.5155265Z   GROWTHBOOK_FASTIFY_CLIENT_KEY: fastify_api_sdk_client_key_from_growthbook_dashboard
+2026-12-10T05:51:57.5155633Z   SOCRATES_API_KEY: something
+2026-12-10T05:51:57.5155897Z   SOCRATES_ENDPOINT: https://localhost:4000
+2026-12-10T05:51:57.5156176Z   HOME_LOCATION: http://localhost:8000
+2026-12-10T05:51:57.5156450Z   API_LOCATION: http://localhost:3000
+2026-12-10T05:51:57.5156735Z   FORUM_LOCATION: https://forum.freecodecamp.org
+2026-12-10T05:51:57.5157041Z   NEWS_LOCATION: https://www.freecodecamp.org/news
+2026-12-10T05:51:57.5157371Z   RADIO_LOCATION: https://coderadio.freecodecamp.org
+2026-12-10T05:51:57.5157655Z   DEPLOYMENT_ENV: staging
+2026-12-10T05:51:57.5157892Z   FREECODECAMP_NODE_ENV: development
+2026-12-10T05:51:57.5158136Z   CLIENT_LOCALE: english
+2026-12-10T05:51:57.5158353Z   CURRICULUM_LOCALE: english
+2026-12-10T05:51:57.5158616Z   SHOW_UPCOMING_CHANGES: false
+2026-12-10T05:51:57.5158850Z   FCC_ENABLE_SWAGGER_UI: true
+2026-12-10T05:51:57.5159079Z   FCC_ENABLE_DEV_LOGIN_MODE: true
+2026-12-10T05:51:57.5159333Z   FCC_ENABLE_SENTRY_ROUTES: false
+2026-12-10T05:51:57.5159564Z   FCC_ENABLE_CLASSROOM: false
+2026-12-10T05:51:57.5159795Z   FCC_API_LOG_LEVEL: info
+2026-12-10T05:51:57.5160024Z   FCC_API_LOG_TRANSPORT: pretty
+2026-12-10T05:51:57.5160256Z   FCC_DRAIN_TIMEOUT_MS: 20000
+2026-12-10T05:51:57.5160598Z   EMAIL_PROVIDER: nodemailer
+2026-12-10T05:51:57.5160823Z   MAILPIT_HOST: localhost
+2026-12-10T05:51:57.5161040Z   SES_SMTP_USERNAME: 
+2026-12-10T05:51:57.5161462Z   SES_SMTP_PASSWORD: ses_smtp_password_from_aws
+2026-12-10T05:51:57.5161763Z   SES_SMTP_HOST: email-smtp.us-east-1.amazonaws.com
+2026-12-10T05:51:57.5162056Z   GATSBY_UPDATE_SCHEMA_SNAPSHOT: false
+2026-12-10T05:51:57.5162458Z ##[endgroup]
+2026-12-10T05:51:57.5454504Z Already up to date
+2026-12-10T05:51:57.5455410Z Done in 9ms using pnpm v12.26.0
+2026-12-10T05:51:57.5505997Z ##[group]Run docker compose -f docker/docker-compose.yml -f docker/docker-compose.ports.yml -f docker/docker-compose.e2e.yml up -d
+2026-12-10T05:51:57.5507296Z [36;1mdocker compose -f docker/docker-compose.yml -f docker/docker-compose.ports.yml -f docker/docker-compose.e2e.yml up -d[0m
+2026-12-10T05:51:57.5508045Z [36;1mpnpm run serve:client-ci &[0m
+2026-12-10T05:51:57.5508436Z [36;1msleep 10[0m
+2026-12-10T05:51:57.5553878Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:51:57.5554249Z env:
+2026-12-10T05:51:57.5554554Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:51:57.5558400Z   GITHUB_TOKEN: ***
+2026-12-10T05:51:57.5558831Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-10T05:51:57.5559503Z   MONGOHQ_URL: mongodb://127.0.0.1:27017/freecodecamp?directConnection=true
+2026-12-10T05:51:57.5560087Z   SENTRY_DSN: dsn_from_sentry_dashboard
+2026-12-10T05:51:57.5560772Z   SENTRY_CLIENT_DSN: dsn_from_sentry_dashboard
+2026-12-10T05:51:57.5561259Z   SENTRY_ENVIRONMENT: development
+2026-12-10T05:51:57.5561636Z   SENTRY_SERVER_NAME: fcc-api
+2026-12-10T05:51:57.5562010Z   SENTRY_TRACES_SAMPLE_RATE: 0.1
+2026-12-10T05:51:57.5562446Z   SENTRY_PROFILE_SESSION_SAMPLE_RATE: 0.1
+2026-12-10T05:51:57.5562864Z   SENTRY_LOGS_DEBUG_SAMPLE_RATE: 0.05
+2026-12-10T05:51:57.5563278Z   SENTRY_LOGS_INFO_SAMPLE_RATE: 1.0
+2026-12-10T05:51:57.5563709Z   AUTH0_CLIENT_ID: client_id_from_auth0_dashboard
+2026-12-10T05:51:57.5564214Z   AUTH0_CLIENT_SECRET: client_secret_from_auth0_dashboard
+2026-12-10T05:51:57.5564700Z   AUTH0_DOMAIN: example.auth0.com
+2026-12-10T05:51:57.5565162Z   SESSION_SECRET: a_thirty_two_plus_character_session_secret
+2026-12-10T05:51:57.5565654Z   COOKIE_SECRET: a_cookie_secret
+2026-12-10T05:51:57.5566032Z   JWT_SECRET: a_jwt_secret
+2026-12-10T05:51:57.5566405Z   ALGOLIA_APP_ID: app_id_from_algolia_dashboard
+2026-12-10T05:51:57.5566872Z   ALGOLIA_API_KEY: api_key_from_algolia_dashboard
+2026-12-10T05:51:57.5567366Z   STRIPE_PUBLIC_KEY: pk_test_TYooMQauvdEDq54NiTphI7jx
+2026-12-10T05:51:57.5567859Z   STRIPE_SECRET_KEY: sk_from_stripe_dashboard
+2026-12-10T05:51:57.5568343Z   TPA_API_BEARER_TOKEN: tpa_api_bearer_token_from_dashboard
+2026-12-10T05:51:57.5568850Z   PAYPAL_API_URL: https://api-m.sandbox.paypal.com
+2026-12-10T05:51:57.5569309Z   PAYPAL_CLIENT_ID: sb
+2026-12-10T05:51:57.5569685Z   PAYPAL_CLIENT_SECRET: secret_from_paypal_dashboard
+2026-12-10T05:51:57.5570172Z   PATREON_CLIENT_ID: local-dev-patreon-client-id
+2026-12-10T05:51:57.5570874Z   GROWTHBOOK_URI: api_URI_from_Growthbook_dashboard
+2026-12-10T05:51:57.5571469Z   GROWTHBOOK_FASTIFY_API_HOST: fastify_api_sdk_api_host_from_growthbook_dashboard
+2026-12-10T05:51:57.5572238Z   GROWTHBOOK_FASTIFY_CLIENT_KEY: fastify_api_sdk_client_key_from_growthbook_dashboard
+2026-12-10T05:51:57.5572854Z   SOCRATES_API_KEY: something
+2026-12-10T05:51:57.5573262Z   SOCRATES_ENDPOINT: https://localhost:4000
+2026-12-10T05:51:57.5573720Z   HOME_LOCATION: http://localhost:8000
+2026-12-10T05:51:57.5574144Z   API_LOCATION: http://localhost:3000
+2026-12-10T05:51:57.5574651Z   FORUM_LOCATION: https://forum.freecodecamp.org
+2026-12-10T05:51:57.5575162Z   NEWS_LOCATION: https://www.freecodecamp.org/news
+2026-12-10T05:51:57.5575686Z   RADIO_LOCATION: https://coderadio.freecodecamp.org
+2026-12-10T05:51:57.5576117Z   DEPLOYMENT_ENV: staging
+2026-12-10T05:51:57.5576349Z   FREECODECAMP_NODE_ENV: development
+2026-12-10T05:51:57.5576601Z   CLIENT_LOCALE: english
+2026-12-10T05:51:57.5576821Z   CURRICULUM_LOCALE: english
+2026-12-10T05:51:57.5577050Z   SHOW_UPCOMING_CHANGES: false
+2026-12-10T05:51:57.5577290Z   FCC_ENABLE_SWAGGER_UI: true
+2026-12-10T05:51:57.5577519Z   FCC_ENABLE_DEV_LOGIN_MODE: true
+2026-12-10T05:51:57.5577987Z   FCC_ENABLE_SENTRY_ROUTES: false
+2026-12-10T05:51:57.5578229Z   FCC_ENABLE_CLASSROOM: false
+2026-12-10T05:51:57.5578449Z   FCC_API_LOG_LEVEL: info
+2026-12-10T05:51:57.5578685Z   FCC_API_LOG_TRANSPORT: pretty
+2026-12-10T05:51:57.5578926Z   FCC_DRAIN_TIMEOUT_MS: 20000
+2026-12-10T05:51:57.5579157Z   EMAIL_PROVIDER: nodemailer
+2026-12-10T05:51:57.5579540Z   MAILPIT_HOST: localhost
+2026-12-10T05:51:57.5579756Z   SES_SMTP_USERNAME: 
+2026-12-10T05:51:57.5579989Z   SES_SMTP_PASSWORD: ses_smtp_password_from_aws
+2026-12-10T05:51:57.5580310Z   SES_SMTP_HOST: email-smtp.us-east-1.amazonaws.com
+2026-12-10T05:51:57.5580860Z   GATSBY_UPDATE_SCHEMA_SNAPSHOT: false
+2026-12-10T05:51:57.5581117Z ##[endgroup]
+2026-12-10T05:51:57.7390003Z  Image axllent/mailpit Pulling 
+2026-12-10T05:51:57.7390669Z  Image mongo:8.2 Pulling 
+2026-12-10T05:51:57.7391022Z  Image mongo:8.2 Pulling 
+2026-12-10T05:51:58.3738910Z  e7dcacb0816f Pulling fs layer 0B
+2026-12-10T05:51:58.3739486Z  ece2966105df Pulling fs layer 0B
+2026-12-10T05:51:58.3739982Z  21ac84f9ca5c Pulling fs layer 0B
+2026-12-10T05:51:58.3740583Z  ca2678b20700 Pulling fs layer 0B
+2026-12-10T05:51:58.3740998Z  dd73b7dff09c Pulling fs layer 0B
+2026-12-10T05:51:58.3741417Z  e3a92d6db844 Pulling fs layer 0B
+2026-12-10T05:51:58.3741832Z  f5288e6265f3 Pulling fs layer 0B
+2026-12-10T05:51:58.3742281Z  be8bd401cb77 Pulling fs layer 0B
+2026-12-10T05:51:58.3897760Z  22b76c67bd17 Pulling fs layer 0B
+2026-12-10T05:51:58.3898314Z  6d75fef464d0 Pulling fs layer 0B
+2026-12-10T05:51:58.3898755Z  881fc932939e Pulling fs layer 0B
+2026-12-10T05:51:58.3978332Z  e7dcacb0816f Pulling fs layer 0B
+2026-12-10T05:51:58.3980638Z  e3a92d6db844 Pulling fs layer 0B
+2026-12-10T05:51:58.3981392Z  be8bd401cb77 Pulling fs layer 0B
+2026-12-10T05:51:58.3982005Z  f5288e6265f3 Pulling fs layer 0B
+2026-12-10T05:51:58.3982603Z  21ac84f9ca5c Pulling fs layer 0B
+2026-12-10T05:51:58.3983241Z  ece2966105df Pulling fs layer 0B
+2026-12-10T05:51:58.3983806Z  ca2678b20700 Pulling fs layer 0B
+2026-12-10T05:51:58.3984529Z  dd73b7dff09c Pulling fs layer 0B
+2026-12-10T05:51:58.5433694Z  6d75fef464d0 Download complete 0B
+2026-12-10T05:51:58.5434197Z  ca2678b20700 Downloading 8.389MB
+2026-12-10T05:51:58.5436106Z  e3a92d6db844 Download complete 0B
+2026-12-10T05:51:58.5437047Z  f5288e6265f3 Downloading 7.34MB
+2026-12-10T05:51:58.5446893Z  e3a92d6db844 Download complete 0B
+2026-12-10T05:51:58.5448300Z  f5288e6265f3 Downloading 7.34MB
+2026-12-10T05:51:58.5449695Z  21ac84f9ca5c Download complete 0B
+2026-12-10T05:51:58.5456526Z  dd73b7dff09c Download complete 0B
+2026-12-10T05:51:58.5457275Z  dd73b7dff09c Download complete 0B
+2026-12-10T05:51:58.5458035Z  e7dcacb0816f Download complete 0B
+2026-12-10T05:51:58.5463134Z  e7dcacb0816f Download complete 0B
+2026-12-10T05:51:58.5463597Z  ece2966105df Download complete 0B
+2026-12-10T05:51:58.5464092Z  ca2678b20700 Downloading 8.389MB
+2026-12-10T05:51:58.5468331Z  ece2966105df Download complete 0B
+2026-12-10T05:51:58.5474078Z  21ac84f9ca5c Download complete 0B
+2026-12-10T05:51:58.6438709Z  ca2678b20700 Downloading 25.17MB
+2026-12-10T05:51:58.6441171Z  f5288e6265f3 Downloading 25.17MB
+2026-12-10T05:51:58.6441660Z  be8bd401cb77 Download complete 0B
+2026-12-10T05:51:58.6442138Z  1872e150d3c4 Download complete 0B
+2026-12-10T05:51:58.6442518Z  881fc932939e Download complete 0B
+2026-12-10T05:51:58.6442905Z  22b76c67bd17 Downloading 11.03MB
+2026-12-10T05:51:58.6443697Z  be8bd401cb77 Download complete 0B
+2026-12-10T05:51:58.6444111Z  ca2678b20700 Downloading 25.17MB
+2026-12-10T05:51:58.6444474Z  f5288e6265f3 Downloading 25.17MB
+2026-12-10T05:51:58.6444859Z  1872e150d3c4 Download complete 0B
+2026-12-10T05:51:58.6461075Z  44136fa355b3 Already exists 0B
+2026-12-10T05:51:58.6574323Z  881fc932939e Extracting 1B
+2026-12-10T05:51:58.7415536Z  a4c7e52d1052 Downloading 2.644MB
+2026-12-10T05:51:58.7417839Z  ca2678b20700 Downloading 29.74MB
+2026-12-10T05:51:58.7418287Z  f5288e6265f3 Downloading 49.28MB
+2026-12-10T05:51:58.7418781Z  22b76c67bd17 Downloading 11.03MB
+2026-12-10T05:51:58.7419186Z  ca2678b20700 Downloading 29.74MB
+2026-12-10T05:51:58.7686315Z  f5288e6265f3 Downloading 49.28MB
+2026-12-10T05:51:58.7686757Z  a4c7e52d1052 Downloading 2.644MB
+2026-12-10T05:51:58.7687128Z  881fc932939e Extracting 1B
+2026-12-10T05:51:58.8429747Z  ca2678b20700 Downloading 29.74MB
+2026-12-10T05:51:58.8435229Z  f5288e6265f3 Downloading 72.35MB
+2026-12-10T05:51:58.8436620Z  a4c7e52d1052 Downloading 2.644MB
+2026-12-10T05:51:58.8437453Z  a4c7e52d1052 Downloading 2.644MB
+2026-12-10T05:51:58.8438162Z  ca2678b20700 Downloading 29.74MB
+2026-12-10T05:51:58.8438646Z  f5288e6265f3 Downloading 72.35MB
+2026-12-10T05:51:58.8454944Z  22b76c67bd17 Download complete 0B
+2026-12-10T05:51:58.8461776Z  67055f18b2ec Download complete 0B
+2026-12-10T05:51:58.8560155Z  881fc932939e Extracting 1B
+2026-12-10T05:51:58.9436650Z  a4c7e52d1052 Download complete 0B
+2026-12-10T05:51:58.9438357Z  ca2678b20700 Download complete 0B
+2026-12-10T05:51:58.9439589Z  f5288e6265f3 Downloading 96.47MB
+2026-12-10T05:51:58.9442122Z  ca2678b20700 Download complete 0B
+2026-12-10T05:51:58.9442986Z  f5288e6265f3 Downloading 96.47MB
+2026-12-10T05:51:58.9457409Z  a4c7e52d1052 Download complete 0B
+2026-12-10T05:51:58.9530061Z  881fc932939e Extracting 1B
+2026-12-10T05:51:58.9673511Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:58.9704866Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.0427941Z  f5288e6265f3 Downloading 118.5MB
+2026-12-10T05:51:59.0429944Z  f5288e6265f3 Downloading 118.5MB
+2026-12-10T05:51:59.0499245Z  881fc932939e Pull complete 0B
+2026-12-10T05:51:59.0567522Z  22b76c67bd17 Extracting 1B
+2026-12-10T05:51:59.0715003Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.0731980Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.1419926Z  f5288e6265f3 Downloading 137.4MB
+2026-12-10T05:51:59.1436342Z  f5288e6265f3 Downloading 137.4MB
+2026-12-10T05:51:59.1463483Z  22b76c67bd17 Extracting 1B
+2026-12-10T05:51:59.1634108Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.1649606Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.2417601Z  f5288e6265f3 Downloading 157.3MB
+2026-12-10T05:51:59.2419673Z  f5288e6265f3 Downloading 157.3MB
+2026-12-10T05:51:59.2503863Z  22b76c67bd17 Extracting 1B
+2026-12-10T05:51:59.2648319Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.2677468Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.3429356Z  6d75fef464d0 Extracting 1B
+2026-12-10T05:51:59.3439313Z  f5288e6265f3 Downloading 176.2MB
+2026-12-10T05:51:59.3440749Z  f5288e6265f3 Downloading 176.2MB
+2026-12-10T05:51:59.3468706Z  22b76c67bd17 Pull complete 0B
+2026-12-10T05:51:59.3617408Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.3618935Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.4418573Z  f5288e6265f3 Downloading 201.3MB
+2026-12-10T05:51:59.4419374Z  f5288e6265f3 Downloading 201.3MB
+2026-12-10T05:51:59.4639013Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.4691772Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.4811341Z  6d75fef464d0 Pull complete 0B
+2026-12-10T05:51:59.4843000Z  Image axllent/mailpit Pulled 
+2026-12-10T05:51:59.5416246Z  f5288e6265f3 Downloading 224.4MB
+2026-12-10T05:51:59.5416983Z  f5288e6265f3 Downloading 224.4MB
+2026-12-10T05:51:59.5581328Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.5600071Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.6438685Z  f5288e6265f3 Downloading 251.7MB
+2026-12-10T05:51:59.6439219Z  f5288e6265f3 Downloading 251.7MB
+2026-12-10T05:51:59.6596444Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.6637932Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.7423519Z  f5288e6265f3 Downloading 277.9MB
+2026-12-10T05:51:59.7429604Z  f5288e6265f3 Downloading 277.9MB
+2026-12-10T05:51:59.7644150Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.7648437Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.8421246Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:51:59.8421636Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:51:59.8561402Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.8572447Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.9412718Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:51:59.9413860Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:51:59.9494245Z  ca2678b20700 Extracting 1B
+2026-12-10T05:51:59.9495187Z  ca2678b20700 Extracting 1B
+2026-12-10T05:52:00.0415457Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.0416334Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.0502614Z  ca2678b20700 Extracting 2B
+2026-12-10T05:52:00.0503309Z  ca2678b20700 Extracting 2B
+2026-12-10T05:52:00.1424164Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.1424971Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.1564387Z  ca2678b20700 Extracting 2B
+2026-12-10T05:52:00.1565037Z  ca2678b20700 Extracting 2B
+2026-12-10T05:52:00.2414969Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.2417739Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.2502261Z  ca2678b20700 Extracting 2B
+2026-12-10T05:52:00.2512445Z  ca2678b20700 Extracting 2B
+2026-12-10T05:52:00.3417460Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.3418004Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.3505863Z  ca2678b20700 Pull complete 0B
+2026-12-10T05:52:00.3508117Z  ca2678b20700 Pull complete 0B
+2026-12-10T05:52:00.4421479Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.4421943Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.5417503Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.5418281Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.6424149Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.6424558Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.7413867Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.7414735Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.8420007Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.8420640Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.9421470Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:00.9421867Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:01.0421332Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:01.0421712Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:01.1425066Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:01.1425568Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:01.2417146Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:01.2417949Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:01.3622254Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:01.3622945Z  f5288e6265f3 Downloading 304.6MB
+2026-12-10T05:52:01.3623865Z  e3a92d6db844 Extracting 1B
+2026-12-10T05:52:01.3624708Z  e3a92d6db844 Extracting 1B
+2026-12-10T05:52:01.4414890Z  f5288e6265f3 Download complete 0B
+2026-12-10T05:52:01.4425728Z  f5288e6265f3 Download complete 0B
+2026-12-10T05:52:01.4445378Z  e3a92d6db844 Pull complete 0B
+2026-12-10T05:52:01.4449642Z  e3a92d6db844 Pull complete 0B
+2026-12-10T05:52:01.5489855Z  be8bd401cb77 Extracting 1B
+2026-12-10T05:52:01.5531518Z  be8bd401cb77 Extracting 1B
+2026-12-10T05:52:01.6478901Z  be8bd401cb77 Extracting 1B
+2026-12-10T05:52:01.6480563Z  be8bd401cb77 Extracting 1B
+2026-12-10T05:52:01.7477077Z  be8bd401cb77 Pull complete 0B
+2026-12-10T05:52:01.7479186Z  be8bd401cb77 Pull complete 0B
+2026-12-10T05:52:01.9527946Z  ece2966105df Extracting 1B
+2026-12-10T05:52:01.9528697Z  ece2966105df Extracting 1B
+2026-12-10T05:52:02.0444615Z  21ac84f9ca5c Pull complete 0B
+2026-12-10T05:52:02.0448545Z  dd73b7dff09c Pull complete 0B
+2026-12-10T05:52:02.0465293Z  dd73b7dff09c Pull complete 0B
+2026-12-10T05:52:02.0478059Z  ece2966105df Pull complete 0B
+2026-12-10T05:52:02.0495946Z  21ac84f9ca5c Pull complete 0B
+2026-12-10T05:52:02.0499360Z  ece2966105df Pull complete 0B
+2026-12-10T05:52:02.0520145Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.0528872Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.1449175Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.1452080Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.2464242Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.2491110Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.3458727Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.3459735Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.4492541Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.4493007Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.5495404Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.5496268Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.6446224Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.6446874Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.7474270Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.7475002Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.8449036Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.8450626Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.9462970Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:02.9479580Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:03.0449517Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:03.0450762Z  f5288e6265f3 Extracting 1B
+2026-12-10T05:52:03.1488601Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.1495875Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.2449307Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.2449938Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.3465812Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.3471799Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.4456947Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.4463967Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.5469064Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.5470301Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.6447745Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.6449176Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.7457182Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.7488113Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.8454492Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.8456157Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.9462452Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:03.9475503Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:04.0443925Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:04.0444882Z  f5288e6265f3 Extracting 2B
+2026-12-10T05:52:04.1494229Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.1498071Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.2446571Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.2460787Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.3456064Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.3469508Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.4463057Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.4463897Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.5497921Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.5500327Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.6449582Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.6473438Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.7475319Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.7475931Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.8446527Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.8461102Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.9461702Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:04.9478822Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:05.0442893Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:05.0445527Z  f5288e6265f3 Extracting 3B
+2026-12-10T05:52:05.1478518Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.1487027Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.2441686Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.2451031Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.3472113Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.3472959Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.4449297Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.4459465Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.5462865Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.5499034Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.6442627Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.6443099Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.7474522Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.7474992Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.8460620Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.8460985Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.9439912Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:05.9440234Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:06.0451083Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:06.0453980Z  f5288e6265f3 Extracting 4B
+2026-12-10T05:52:06.1435480Z  f5288e6265f3 Pull complete 0B
+2026-12-10T05:52:06.1436203Z  f5288e6265f3 Pull complete 0B
+2026-12-10T05:52:06.3428744Z  e7dcacb0816f Extracting 1B
+2026-12-10T05:52:06.3429116Z  e7dcacb0816f Extracting 1B
+2026-12-10T05:52:06.4427065Z  e7dcacb0816f Pull complete 0B
+2026-12-10T05:52:06.4427446Z  e7dcacb0816f Pull complete 0B
+2026-12-10T05:52:06.9419360Z  Image mongo:8.2 Pulled 
+2026-12-10T05:52:06.9612087Z  Image mongo:8.2 Pulled 
+2026-12-10T05:52:06.9897747Z  Network freecodecamp-local_default Creating 
+2026-12-10T05:52:07.0235107Z  Network freecodecamp-local_default Created 
+2026-12-10T05:52:07.0238799Z  Volume freecodecamp-local_db-data Creating 
+2026-12-10T05:52:07.0259416Z  Volume freecodecamp-local_db-data Created 
+2026-12-10T05:52:07.0265544Z  Container freecodecamp-local-db-1 Creating 
+2026-12-10T05:52:07.0266257Z  Container freecodecamp-local-mailpit-1 Creating 
+2026-12-10T05:52:11.5734326Z  Container freecodecamp-local-mailpit-1 Created 
+2026-12-10T05:52:11.5735273Z  Container freecodecamp-local-db-1 Created 
+2026-12-10T05:52:11.5736564Z  Container freecodecamp-local-setup-1 Creating 
+2026-12-10T05:52:11.5737135Z  Container freecodecamp-local-api-1 Creating 
+2026-12-10T05:52:11.6068180Z  Container freecodecamp-local-api-1 Created 
+2026-12-10T05:52:11.6075121Z  Container freecodecamp-local-setup-1 Created 
+2026-12-10T05:52:11.6247070Z  Container freecodecamp-local-mailpit-1 Starting 
+2026-12-10T05:52:11.6247686Z  Container freecodecamp-local-db-1 Starting 
+2026-12-10T05:52:11.8678247Z  Container freecodecamp-local-mailpit-1 Started 
+2026-12-10T05:52:11.8933377Z  Container freecodecamp-local-db-1 Started 
+2026-12-10T05:52:11.8934458Z  Container freecodecamp-local-db-1 Waiting 
+2026-12-10T05:52:11.8935216Z  Container freecodecamp-local-api-1 Starting 
+2026-12-10T05:52:12.1222179Z  Container freecodecamp-local-api-1 Started 
+2026-12-10T05:52:17.3942963Z  Container freecodecamp-local-db-1 Healthy 
+2026-12-10T05:52:17.3943934Z  Container freecodecamp-local-setup-1 Starting 
+2026-12-10T05:52:17.5326861Z  Container freecodecamp-local-setup-1 Started 
+2026-12-10T05:52:17.5631435Z $ cd ./client && pnpm run serve-ci
+2026-12-10T05:52:17.5884872Z $ serve -l 8000 -c serve.json public
+2026-12-10T05:52:17.7752139Z UPDATE AVAILABLE The latest version of `serve` is 14.2.8
+2026-12-10T05:52:17.7781520Z INFO: Discovered configuration in `serve.json`
+2026-12-10T05:52:17.8169690Z INFO: Accepting connections at http://localhost:8000
+2026-12-10T05:52:32.5490774Z ##[group]Run pnpm run seed:exams
+2026-12-10T05:52:32.5491091Z [36;1mpnpm run seed:exams[0m
+2026-12-10T05:52:32.5524478Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:52:32.5524734Z env:
+2026-12-10T05:52:32.5524950Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:52:32.5527219Z   GITHUB_TOKEN: ***
+2026-12-10T05:52:32.5527499Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-10T05:52:32.5527923Z   MONGOHQ_URL: mongodb://127.0.0.1:27017/freecodecamp?directConnection=true
+2026-12-10T05:52:32.5528300Z   SENTRY_DSN: dsn_from_sentry_dashboard
+2026-12-10T05:52:32.5528579Z   SENTRY_CLIENT_DSN: dsn_from_sentry_dashboard
+2026-12-10T05:52:32.5528897Z   SENTRY_ENVIRONMENT: development
+2026-12-10T05:52:32.5529152Z   SENTRY_SERVER_NAME: fcc-api
+2026-12-10T05:52:32.5529415Z   SENTRY_TRACES_SAMPLE_RATE: 0.1
+2026-12-10T05:52:32.5529676Z   SENTRY_PROFILE_SESSION_SAMPLE_RATE: 0.1
+2026-12-10T05:52:32.5529945Z   SENTRY_LOGS_DEBUG_SAMPLE_RATE: 0.05
+2026-12-10T05:52:32.5530230Z   SENTRY_LOGS_INFO_SAMPLE_RATE: 1.0
+2026-12-10T05:52:32.5530621Z   AUTH0_CLIENT_ID: client_id_from_auth0_dashboard
+2026-12-10T05:52:32.5530945Z   AUTH0_CLIENT_SECRET: client_secret_from_auth0_dashboard
+2026-12-10T05:52:32.5531249Z   AUTH0_DOMAIN: example.auth0.com
+2026-12-10T05:52:32.5531546Z   SESSION_SECRET: a_thirty_two_plus_character_session_secret
+2026-12-10T05:52:32.5531854Z   COOKIE_SECRET: a_cookie_secret
+2026-12-10T05:52:32.5532095Z   JWT_SECRET: a_jwt_secret
+2026-12-10T05:52:32.5532348Z   ALGOLIA_APP_ID: app_id_from_algolia_dashboard
+2026-12-10T05:52:32.5532655Z   ALGOLIA_API_KEY: api_key_from_algolia_dashboard
+2026-12-10T05:52:32.5533170Z   STRIPE_PUBLIC_KEY: pk_test_TYooMQauvdEDq54NiTphI7jx
+2026-12-10T05:52:32.5533475Z   STRIPE_SECRET_KEY: sk_from_stripe_dashboard
+2026-12-10T05:52:32.5533801Z   TPA_API_BEARER_TOKEN: tpa_api_bearer_token_from_dashboard
+2026-12-10T05:52:32.5534151Z   PAYPAL_API_URL: https://api-m.sandbox.paypal.com
+2026-12-10T05:52:32.5534453Z   PAYPAL_CLIENT_ID: sb
+2026-12-10T05:52:32.5534715Z   PAYPAL_CLIENT_SECRET: secret_from_paypal_dashboard
+2026-12-10T05:52:32.5535031Z   PATREON_CLIENT_ID: local-dev-patreon-client-id
+2026-12-10T05:52:32.5535345Z   GROWTHBOOK_URI: api_URI_from_Growthbook_dashboard
+2026-12-10T05:52:32.5535724Z   GROWTHBOOK_FASTIFY_API_HOST: fastify_api_sdk_api_host_from_growthbook_dashboard
+2026-12-10T05:52:32.5536207Z   GROWTHBOOK_FASTIFY_CLIENT_KEY: fastify_api_sdk_client_key_from_growthbook_dashboard
+2026-12-10T05:52:32.5536579Z   SOCRATES_API_KEY: something
+2026-12-10T05:52:32.5536839Z   SOCRATES_ENDPOINT: https://localhost:4000
+2026-12-10T05:52:32.5537132Z   HOME_LOCATION: http://localhost:8000
+2026-12-10T05:52:32.5537405Z   API_LOCATION: http://localhost:3000
+2026-12-10T05:52:32.5537696Z   FORUM_LOCATION: https://forum.freecodecamp.org
+2026-12-10T05:52:32.5538009Z   NEWS_LOCATION: https://www.freecodecamp.org/news
+2026-12-10T05:52:32.5538328Z   RADIO_LOCATION: https://coderadio.freecodecamp.org
+2026-12-10T05:52:32.5538625Z   DEPLOYMENT_ENV: staging
+2026-12-10T05:52:32.5538864Z   FREECODECAMP_NODE_ENV: development
+2026-12-10T05:52:32.5539124Z   CLIENT_LOCALE: english
+2026-12-10T05:52:32.5539349Z   CURRICULUM_LOCALE: english
+2026-12-10T05:52:32.5539587Z   SHOW_UPCOMING_CHANGES: false
+2026-12-10T05:52:32.5539828Z   FCC_ENABLE_SWAGGER_UI: true
+2026-12-10T05:52:32.5540076Z   FCC_ENABLE_DEV_LOGIN_MODE: true
+2026-12-10T05:52:32.5540322Z   FCC_ENABLE_SENTRY_ROUTES: false
+2026-12-10T05:52:32.5540681Z   FCC_ENABLE_CLASSROOM: false
+2026-12-10T05:52:32.5540908Z   FCC_API_LOG_LEVEL: info
+2026-12-10T05:52:32.5541131Z   FCC_API_LOG_TRANSPORT: pretty
+2026-12-10T05:52:32.5541378Z   FCC_DRAIN_TIMEOUT_MS: 20000
+2026-12-10T05:52:32.5541613Z   EMAIL_PROVIDER: nodemailer
+2026-12-10T05:52:32.5541845Z   MAILPIT_HOST: localhost
+2026-12-10T05:52:32.5542058Z   SES_SMTP_USERNAME: 
+2026-12-10T05:52:32.5542297Z   SES_SMTP_PASSWORD: ses_smtp_password_from_aws
+2026-12-10T05:52:32.5542605Z   SES_SMTP_HOST: email-smtp.us-east-1.amazonaws.com
+2026-12-10T05:52:32.5542894Z   GATSBY_UPDATE_SCHEMA_SNAPSHOT: false
+2026-12-10T05:52:32.5543300Z ##[endgroup]
+2026-12-10T05:52:32.5785683Z $ DEBUG=fcc:* node tools/scripts/seed-exams/create-exams
+2026-12-10T05:52:32.7431894Z 2026-12-10T05:52:32.742Z fcc:tools:seedExams Connected successfully to mongo
+2026-12-10T05:52:32.7583185Z 2026-12-10T05:52:32.758Z fcc:tools:seedExams 'Foundational C# with Microsoft Certification Exam' added to exams database.
+2026-12-10T05:52:32.7631421Z 2026-12-10T05:52:32.763Z fcc:tools:seedExams 'Example Certification Exam' added to exams database.
+2026-12-10T05:52:32.7632009Z 2026-12-10T05:52:32.763Z fcc:tools:seedExams Finished seeding exams.
+2026-12-10T05:52:32.7783744Z ##[group]Run pnpm run playwright:run --project=chromium
+2026-12-10T05:52:32.7784154Z [36;1mpnpm run playwright:run --project=chromium[0m
+2026-12-10T05:52:32.7816764Z shell: /usr/bin/bash -e {0}
+2026-12-10T05:52:32.7817004Z env:
+2026-12-10T05:52:32.7817208Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T05:52:32.7819333Z   GITHUB_TOKEN: ***
+2026-12-10T05:52:32.7819609Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-10T05:52:32.7820021Z   MONGOHQ_URL: mongodb://127.0.0.1:27017/freecodecamp?directConnection=true
+2026-12-10T05:52:32.7820575Z   SENTRY_DSN: dsn_from_sentry_dashboard
+2026-12-10T05:52:32.7820870Z   SENTRY_CLIENT_DSN: dsn_from_sentry_dashboard
+2026-12-10T05:52:32.7821150Z   SENTRY_ENVIRONMENT: development
+2026-12-10T05:52:32.7821406Z   SENTRY_SERVER_NAME: fcc-api
+2026-12-10T05:52:32.7821645Z   SENTRY_TRACES_SAMPLE_RATE: 0.1
+2026-12-10T05:52:32.7821898Z   SENTRY_PROFILE_SESSION_SAMPLE_RATE: 0.1
+2026-12-10T05:52:32.7822201Z   SENTRY_LOGS_DEBUG_SAMPLE_RATE: 0.05
+2026-12-10T05:52:32.7822656Z   SENTRY_LOGS_INFO_SAMPLE_RATE: 1.0
+2026-12-10T05:52:32.7822925Z   AUTH0_CLIENT_ID: client_id_from_auth0_dashboard
+2026-12-10T05:52:32.7823248Z   AUTH0_CLIENT_SECRET: client_secret_from_auth0_dashboard
+2026-12-10T05:52:32.7823543Z   AUTH0_DOMAIN: example.auth0.com
+2026-12-10T05:52:32.7823842Z   SESSION_SECRET: a_thirty_two_plus_character_session_secret
+2026-12-10T05:52:32.7824149Z   COOKIE_SECRET: a_cookie_secret
+2026-12-10T05:52:32.7824377Z   JWT_SECRET: a_jwt_secret
+2026-12-10T05:52:32.7824630Z   ALGOLIA_APP_ID: app_id_from_algolia_dashboard
+2026-12-10T05:52:32.7824925Z   ALGOLIA_API_KEY: api_key_from_algolia_dashboard
+2026-12-10T05:52:32.7825234Z   STRIPE_PUBLIC_KEY: pk_test_TYooMQauvdEDq54NiTphI7jx
+2026-12-10T05:52:32.7825531Z   STRIPE_SECRET_KEY: sk_from_stripe_dashboard
+2026-12-10T05:52:32.7825836Z   TPA_API_BEARER_TOKEN: tpa_api_bearer_token_from_dashboard
+2026-12-10T05:52:32.7826183Z   PAYPAL_API_URL: https://api-m.sandbox.paypal.com
+2026-12-10T05:52:32.7826473Z   PAYPAL_CLIENT_ID: sb
+2026-12-10T05:52:32.7826759Z   PAYPAL_CLIENT_SECRET: secret_from_paypal_dashboard
+2026-12-10T05:52:32.7827082Z   PATREON_CLIENT_ID: local-dev-patreon-client-id
+2026-12-10T05:52:32.7827385Z   GROWTHBOOK_URI: api_URI_from_Growthbook_dashboard
+2026-12-10T05:52:32.7827774Z   GROWTHBOOK_FASTIFY_API_HOST: fastify_api_sdk_api_host_from_growthbook_dashboard
+2026-12-10T05:52:32.7828243Z   GROWTHBOOK_FASTIFY_CLIENT_KEY: fastify_api_sdk_client_key_from_growthbook_dashboard
+2026-12-10T05:52:32.7828620Z   SOCRATES_API_KEY: something
+2026-12-10T05:52:32.7828878Z   SOCRATES_ENDPOINT: https://localhost:4000
+2026-12-10T05:52:32.7829150Z   HOME_LOCATION: http://localhost:8000
+2026-12-10T05:52:32.7829421Z   API_LOCATION: http://localhost:3000
+2026-12-10T05:52:32.7829702Z   FORUM_LOCATION: https://forum.freecodecamp.org
+2026-12-10T05:52:32.7830010Z   NEWS_LOCATION: https://www.freecodecamp.org/news
+2026-12-10T05:52:32.7830332Z   RADIO_LOCATION: https://coderadio.freecodecamp.org
+2026-12-10T05:52:32.7830860Z   DEPLOYMENT_ENV: staging
+2026-12-10T05:52:32.7831108Z   FREECODECAMP_NODE_ENV: development
+2026-12-10T05:52:32.7831353Z   CLIENT_LOCALE: english
+2026-12-10T05:52:32.7831573Z   CURRICULUM_LOCALE: english
+2026-12-10T05:52:32.7831808Z   SHOW_UPCOMING_CHANGES: false
+2026-12-10T05:52:32.7832039Z   FCC_ENABLE_SWAGGER_UI: true
+2026-12-10T05:52:32.7832270Z   FCC_ENABLE_DEV_LOGIN_MODE: true
+2026-12-10T05:52:32.7832510Z   FCC_ENABLE_SENTRY_ROUTES: false
+2026-12-10T05:52:32.7832740Z   FCC_ENABLE_CLASSROOM: false
+2026-12-10T05:52:32.7832967Z   FCC_API_LOG_LEVEL: info
+2026-12-10T05:52:32.7833187Z   FCC_API_LOG_TRANSPORT: pretty
+2026-12-10T05:52:32.7833416Z   FCC_DRAIN_TIMEOUT_MS: 20000
+2026-12-10T05:52:32.7833648Z   EMAIL_PROVIDER: nodemailer
+2026-12-10T05:52:32.7833867Z   MAILPIT_HOST: localhost
+2026-12-10T05:52:32.7834087Z   SES_SMTP_USERNAME: 
+2026-12-10T05:52:32.7834320Z   SES_SMTP_PASSWORD: ses_smtp_password_from_aws
+2026-12-10T05:52:32.7834619Z   SES_SMTP_HOST: email-smtp.us-east-1.amazonaws.com
+2026-12-10T05:52:32.7835085Z   GATSBY_UPDATE_SCHEMA_SNAPSHOT: false
+2026-12-10T05:52:32.7835342Z ##[endgroup]
+2026-12-10T05:52:32.8064233Z $ pnpm -F e2e run playwright:run --project=chromium
+2026-12-10T05:52:32.8317810Z $ turbo run setup && playwright test --project=chromium
+2026-12-10T05:52:32.8622204Z 
+2026-12-10T05:52:32.8622870Z Attention:
+2026-12-10T05:52:32.8623554Z Turborepo now collects completely anonymous telemetry regarding usage.
+2026-12-10T05:52:32.8624445Z This information is used to shape the Turborepo roadmap and prioritize features.
+2026-12-10T05:52:32.8625555Z You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-10T05:52:32.8626393Z https://turborepo.dev/docs/telemetry
+2026-12-10T05:52:32.8626667Z 
+2026-12-10T05:52:32.9282295Z 
+2026-12-10T05:52:32.9283749Z    • Packages in scope: @freecodecamp/e2e
+2026-12-10T05:52:32.9284628Z    • Running setup in 1 package
+2026-12-10T05:52:32.9285574Z    • Remote caching disabled
+2026-12-10T05:52:32.9286350Z 
+2026-12-10T05:52:34.5243872Z ##[group]@freecodecamp/shared:build
+2026-12-10T05:52:34.5244710Z cache miss, executing 5ad13fdf3b1635cc
+2026-12-10T05:52:34.5245602Z $ tsdown --log-level warn --no-clean --format cjs --format esm
+2026-12-10T05:52:34.5246159Z 
+2026-12-10T05:52:34.5247039Z [43m WARN [49m We recommend using the ESM format instead of CommonJS.
+2026-12-10T05:52:34.5248217Z The ESM format is compatible with modern platforms and runtimes, and most new libraries are now distributed only in ESM format.
+2026-12-10T05:52:34.5249366Z Learn more at https://nodejs.org/en/learn/modules/publishing-a-package#how-did-we-get-here
+2026-12-10T05:52:34.5250007Z 
+2026-12-10T05:52:34.5250648Z ##[endgroup]
+2026-12-10T05:52:34.5252743Z 
+2026-12-10T05:52:34.5253101Z  Tasks:    1 successful, 1 total
+2026-12-10T05:52:34.5254043Z Cached:    0 cached, 1 total
+2026-12-10T05:52:34.5254860Z   Time:    1.663s 
+2026-12-10T05:52:34.5255570Z 
+2026-12-10T05:52:37.8786706Z 
+2026-12-10T05:52:37.8787671Z Running 286 tests using 3 workers
+2026-12-10T05:55:05.1152590Z ·············°··×······×····F······°············································
+2026-12-10T05:57:19.3588616Z ··················°··································°·°·°°·°°°°·····°··········
+2026-12-10T05:59:28.0582414Z ······························································°··°········°·°°··
+2026-12-10T06:01:21.8453625Z ··············································××T·
+2026-12-10T06:01:21.8461687Z 
+2026-12-10T06:01:21.8472514Z   1) [chromium] › bread-crumb.spec.ts:16:3 › Challenge Breadcrumb Tests › should display correctly ─
+2026-12-10T06:01:21.8473051Z 
+2026-12-10T06:01:21.8473262Z     Error: expect(locator).toBeVisible() failed
+2026-12-10T06:01:21.8473531Z 
+2026-12-10T06:01:21.8474136Z     Locator: getByTestId('breadcrumb-mobile').getByRole('listitem').first().getByRole('link', { name: 'Responsive Web Design Certification' })
+2026-12-10T06:01:21.8474899Z     Expected: visible
+2026-12-10T06:01:21.8475226Z     Timeout: 5000ms
+2026-12-10T06:01:21.8475601Z     Error: element(s) not found
+2026-12-10T06:01:21.8475852Z 
+2026-12-10T06:01:21.8475981Z     Call log:
+2026-12-10T06:01:21.8476886Z       - Expect "toBeVisible" getByTestId('breadcrumb-mobile').getByRole('listitem').first().getByRole('link', { name: 'Responsive Web Design Certification' }) with timeout 5000ms
+2026-12-10T06:01:21.8478324Z       - waiting for getByTestId('breadcrumb-mobile').getByRole('listitem').first().getByRole('link', { name: 'Responsive Web Design Certification' })
+2026-12-10T06:01:21.8479002Z 
+2026-12-10T06:01:21.8479009Z 
+2026-12-10T06:01:21.8479244Z       23 |         name: 'Responsive Web Design Certification'
+2026-12-10T06:01:21.8479678Z       24 |       });
+2026-12-10T06:01:21.8480082Z     > 25 |       await expect(superBlockLink).toBeVisible();
+2026-12-10T06:01:21.8480770Z          |                                    ^
+2026-12-10T06:01:21.8481268Z       26 |       await expect(superBlockLink).toHaveAttribute(
+2026-12-10T06:01:21.8481721Z       27 |         'href',
+2026-12-10T06:01:21.8482696Z       28 |         '/learn/responsive-web-design-v9'
+2026-12-10T06:01:21.8483454Z         at mobileBreadcrumb (/home/runner/work/freeCodeCamp/freeCodeCamp/e2e/bread-crumb.spec.ts:25:36)
+2026-12-10T06:01:21.8484312Z         at /home/runner/work/freeCodeCamp/freeCodeCamp/e2e/bread-crumb.spec.ts:55:5
+2026-12-10T06:01:21.8484738Z 
+2026-12-10T06:01:21.8485237Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8486301Z     playwright/test-results/bread-crumb-Challenge-Brea-bec1f-ts-should-display-correctly-chromium/test-failed-1.png
+2026-12-10T06:01:21.8487429Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8487814Z 
+2026-12-10T06:01:21.8488482Z     Error Context: playwright/test-results/bread-crumb-Challenge-Brea-bec1f-ts-should-display-correctly-chromium/error-context.md
+2026-12-10T06:01:21.8489227Z 
+2026-12-10T06:01:21.8489722Z     Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8490108Z 
+2026-12-10T06:01:21.8490319Z     Error: expect(locator).toBeVisible() failed
+2026-12-10T06:01:21.8490716Z 
+2026-12-10T06:01:21.8491320Z     Locator: getByTestId('breadcrumb-mobile').getByRole('listitem').first().getByRole('link', { name: 'Responsive Web Design Certification' })
+2026-12-10T06:01:21.8491997Z     Expected: visible
+2026-12-10T06:01:21.8492280Z     Timeout: 5000ms
+2026-12-10T06:01:21.8492584Z     Error: element(s) not found
+2026-12-10T06:01:21.8492776Z 
+2026-12-10T06:01:21.8492893Z     Call log:
+2026-12-10T06:01:21.8493730Z       - Expect "toBeVisible" getByTestId('breadcrumb-mobile').getByRole('listitem').first().getByRole('link', { name: 'Responsive Web Design Certification' }) with timeout 5000ms
+2026-12-10T06:01:21.8494999Z       - waiting for getByTestId('breadcrumb-mobile').getByRole('listitem').first().getByRole('link', { name: 'Responsive Web Design Certification' })
+2026-12-10T06:01:21.8495686Z 
+2026-12-10T06:01:21.8495698Z 
+2026-12-10T06:01:21.8495870Z       23 |         name: 'Responsive Web Design Certification'
+2026-12-10T06:01:21.8496163Z       24 |       });
+2026-12-10T06:01:21.8496443Z     > 25 |       await expect(superBlockLink).toBeVisible();
+2026-12-10T06:01:21.8496760Z          |                                    ^
+2026-12-10T06:01:21.8497073Z       26 |       await expect(superBlockLink).toHaveAttribute(
+2026-12-10T06:01:21.8497359Z       27 |         'href',
+2026-12-10T06:01:21.8497623Z       28 |         '/learn/responsive-web-design-v9'
+2026-12-10T06:01:21.8498101Z         at mobileBreadcrumb (/home/runner/work/freeCodeCamp/freeCodeCamp/e2e/bread-crumb.spec.ts:25:36)
+2026-12-10T06:01:21.8498634Z         at /home/runner/work/freeCodeCamp/freeCodeCamp/e2e/bread-crumb.spec.ts:55:5
+2026-12-10T06:01:21.8498892Z 
+2026-12-10T06:01:21.8499266Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8499965Z     playwright/test-results/bread-crumb-Challenge-Brea-bec1f-ts-should-display-correctly-chromium-retry1/test-failed-1.png
+2026-12-10T06:01:21.8500902Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8501128Z 
+2026-12-10T06:01:21.8501561Z     Error Context: playwright/test-results/bread-crumb-Challenge-Brea-bec1f-ts-should-display-correctly-chromium-retry1/error-context.md
+2026-12-10T06:01:21.8502005Z 
+2026-12-10T06:01:21.8502333Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8502961Z     playwright/test-results/bread-crumb-Challenge-Brea-bec1f-ts-should-display-correctly-chromium-retry1/trace.zip
+2026-12-10T06:01:21.8503425Z     Usage:
+2026-12-10T06:01:21.8503528Z 
+2026-12-10T06:01:21.8504124Z         pnpm exec playwright show-trace playwright/test-results/bread-crumb-Challenge-Brea-bec1f-ts-should-display-correctly-chromium-retry1/trace.zip
+2026-12-10T06:01:21.8504825Z 
+2026-12-10T06:01:21.8505239Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8505482Z 
+2026-12-10T06:01:21.8505773Z     Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8506002Z 
+2026-12-10T06:01:21.8506141Z     Error: expect(locator).toBeVisible() failed
+2026-12-10T06:01:21.8506318Z 
+2026-12-10T06:01:21.8506715Z     Locator: getByTestId('breadcrumb-mobile').getByRole('listitem').first().getByRole('link', { name: 'Responsive Web Design Certification' })
+2026-12-10T06:01:21.8507199Z     Expected: visible
+2026-12-10T06:01:21.8507410Z     Timeout: 5000ms
+2026-12-10T06:01:21.8507634Z     Error: element(s) not found
+2026-12-10T06:01:21.8507779Z 
+2026-12-10T06:01:21.8507864Z     Call log:
+2026-12-10T06:01:21.8508486Z       - Expect "toBeVisible" getByTestId('breadcrumb-mobile').getByRole('listitem').first().getByRole('link', { name: 'Responsive Web Design Certification' }) with timeout 5000ms
+2026-12-10T06:01:21.8509401Z       - waiting for getByTestId('breadcrumb-mobile').getByRole('listitem').first().getByRole('link', { name: 'Responsive Web Design Certification' })
+2026-12-10T06:01:21.8509819Z 
+2026-12-10T06:01:21.8509823Z 
+2026-12-10T06:01:21.8509989Z       23 |         name: 'Responsive Web Design Certification'
+2026-12-10T06:01:21.8510274Z       24 |       });
+2026-12-10T06:01:21.8510767Z     > 25 |       await expect(superBlockLink).toBeVisible();
+2026-12-10T06:01:21.8511079Z          |                                    ^
+2026-12-10T06:01:21.8511387Z       26 |       await expect(superBlockLink).toHaveAttribute(
+2026-12-10T06:01:21.8511662Z       27 |         'href',
+2026-12-10T06:01:21.8511919Z       28 |         '/learn/responsive-web-design-v9'
+2026-12-10T06:01:21.8512390Z         at mobileBreadcrumb (/home/runner/work/freeCodeCamp/freeCodeCamp/e2e/bread-crumb.spec.ts:25:36)
+2026-12-10T06:01:21.8512924Z         at /home/runner/work/freeCodeCamp/freeCodeCamp/e2e/bread-crumb.spec.ts:55:5
+2026-12-10T06:01:21.8513186Z 
+2026-12-10T06:01:21.8513523Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8514199Z     playwright/test-results/bread-crumb-Challenge-Brea-bec1f-ts-should-display-correctly-chromium-retry2/test-failed-1.png
+2026-12-10T06:01:21.8514911Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8515134Z 
+2026-12-10T06:01:21.8515566Z     Error Context: playwright/test-results/bread-crumb-Challenge-Brea-bec1f-ts-should-display-correctly-chromium-retry2/error-context.md
+2026-12-10T06:01:21.8516012Z 
+2026-12-10T06:01:21.8516458Z   2) [chromium] › upper-jaw-scroll-mobile.spec.ts:176:1 › breadcrumb links and example code dropdown are interactive on mobile 
+2026-12-10T06:01:21.8516840Z 
+2026-12-10T06:01:21.8516951Z     Test timeout of 15000ms exceeded.
+2026-12-10T06:01:21.8517114Z 
+2026-12-10T06:01:21.8517400Z     Error: locator.tap: Test timeout of 15000ms exceeded.
+2026-12-10T06:01:21.8517799Z     Call log:
+2026-12-10T06:01:21.8518234Z       - waiting for getByTestId('breadcrumb-mobile').getByRole('link', { name: 'Responsive Web Design Certification' })
+2026-12-10T06:01:21.8518584Z 
+2026-12-10T06:01:21.8518589Z 
+2026-12-10T06:01:21.8518701Z       198 |   await mobileBreadcrumb
+2026-12-10T06:01:21.8519074Z       199 |     .getByRole('link', { name: 'Responsive Web Design Certification' })
+2026-12-10T06:01:21.8519392Z     > 200 |     .tap();
+2026-12-10T06:01:21.8519604Z           |      ^
+2026-12-10T06:01:21.8519918Z       201 |   await expect(page).toHaveURL('/learn/responsive-web-design-v9/');
+2026-12-10T06:01:21.8520247Z       202 | });
+2026-12-10T06:01:21.8520681Z       203 |
+2026-12-10T06:01:21.8521069Z         at /home/runner/work/freeCodeCamp/freeCodeCamp/e2e/upper-jaw-scroll-mobile.spec.ts:200:6
+2026-12-10T06:01:21.8521362Z 
+2026-12-10T06:01:21.8521710Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8522364Z     playwright/test-results/upper-jaw-scroll-mobile-br-22c69-n-are-interactive-on-mobile-chromium/test-failed-1.png
+2026-12-10T06:01:21.8523037Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8523270Z 
+2026-12-10T06:01:21.8523670Z     Error Context: playwright/test-results/upper-jaw-scroll-mobile-br-22c69-n-are-interactive-on-mobile-chromium/error-context.md
+2026-12-10T06:01:21.8524083Z 
+2026-12-10T06:01:21.8524362Z     Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8524599Z 
+2026-12-10T06:01:21.8524718Z     Test timeout of 15000ms exceeded.
+2026-12-10T06:01:21.8524880Z 
+2026-12-10T06:01:21.8525030Z     Error: locator.tap: Test timeout of 15000ms exceeded.
+2026-12-10T06:01:21.8525310Z     Call log:
+2026-12-10T06:01:21.8525751Z       - waiting for getByTestId('breadcrumb-mobile').getByRole('link', { name: 'Responsive Web Design Certification' })
+2026-12-10T06:01:21.8526105Z 
+2026-12-10T06:01:21.8526109Z 
+2026-12-10T06:01:21.8526225Z       198 |   await mobileBreadcrumb
+2026-12-10T06:01:21.8526568Z       199 |     .getByRole('link', { name: 'Responsive Web Design Certification' })
+2026-12-10T06:01:21.8526894Z     > 200 |     .tap();
+2026-12-10T06:01:21.8527094Z           |      ^
+2026-12-10T06:01:21.8527422Z       201 |   await expect(page).toHaveURL('/learn/responsive-web-design-v9/');
+2026-12-10T06:01:21.8527748Z       202 | });
+2026-12-10T06:01:21.8527942Z       203 |
+2026-12-10T06:01:21.8528309Z         at /home/runner/work/freeCodeCamp/freeCodeCamp/e2e/upper-jaw-scroll-mobile.spec.ts:200:6
+2026-12-10T06:01:21.8528608Z 
+2026-12-10T06:01:21.8529102Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8530065Z     playwright/test-results/upper-jaw-scroll-mobile-br-22c69-n-are-interactive-on-mobile-chromium-retry1/test-failed-1.png
+2026-12-10T06:01:21.8531168Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8531530Z 
+2026-12-10T06:01:21.8531975Z     Error Context: playwright/test-results/upper-jaw-scroll-mobile-br-22c69-n-are-interactive-on-mobile-chromium-retry1/error-context.md
+2026-12-10T06:01:21.8532430Z 
+2026-12-10T06:01:21.8532756Z     attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8533394Z     playwright/test-results/upper-jaw-scroll-mobile-br-22c69-n-are-interactive-on-mobile-chromium-retry1/trace.zip
+2026-12-10T06:01:21.8533849Z     Usage:
+2026-12-10T06:01:21.8533951Z 
+2026-12-10T06:01:21.8534405Z         pnpm exec playwright show-trace playwright/test-results/upper-jaw-scroll-mobile-br-22c69-n-are-interactive-on-mobile-chromium-retry1/trace.zip
+2026-12-10T06:01:21.8534865Z 
+2026-12-10T06:01:21.8535152Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8535400Z 
+2026-12-10T06:01:21.8535684Z     Retry #2 ───────────────────────────────────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8535919Z 
+2026-12-10T06:01:21.8536030Z     Test timeout of 15000ms exceeded.
+2026-12-10T06:01:21.8536183Z 
+2026-12-10T06:01:21.8536341Z     Error: locator.tap: Test timeout of 15000ms exceeded.
+2026-12-10T06:01:21.8536608Z     Call log:
+2026-12-10T06:01:21.8537055Z       - waiting for getByTestId('breadcrumb-mobile').getByRole('link', { name: 'Responsive Web Design Certification' })
+2026-12-10T06:01:21.8537401Z 
+2026-12-10T06:01:21.8537405Z 
+2026-12-10T06:01:21.8537511Z       198 |   await mobileBreadcrumb
+2026-12-10T06:01:21.8537864Z       199 |     .getByRole('link', { name: 'Responsive Web Design Certification' })
+2026-12-10T06:01:21.8538175Z     > 200 |     .tap();
+2026-12-10T06:01:21.8538379Z           |      ^
+2026-12-10T06:01:21.8538697Z       201 |   await expect(page).toHaveURL('/learn/responsive-web-design-v9/');
+2026-12-10T06:01:21.8539049Z       202 | });
+2026-12-10T06:01:21.8539238Z       203 |
+2026-12-10T06:01:21.8539616Z         at /home/runner/work/freeCodeCamp/freeCodeCamp/e2e/upper-jaw-scroll-mobile.spec.ts:200:6
+2026-12-10T06:01:21.8539908Z 
+2026-12-10T06:01:21.8540234Z     attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8541122Z     playwright/test-results/upper-jaw-scroll-mobile-br-22c69-n-are-interactive-on-mobile-chromium-retry2/test-failed-1.png
+2026-12-10T06:01:21.8541812Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+2026-12-10T06:01:21.8542040Z 
+2026-12-10T06:01:21.8542466Z     Error Context: playwright/test-results/upper-jaw-scroll-mobile-br-22c69-n-are-interactive-on-mobile-chromium-retry2/error-context.md
+2026-12-10T06:01:21.8542906Z 
+2026-12-10T06:01:21.8542984Z   2 failed
+2026-12-10T06:01:21.8543563Z     [chromium] › bread-crumb.spec.ts:16:3 › Challenge Breadcrumb Tests › should display correctly ──
+2026-12-10T06:01:21.8544411Z     [chromium] › upper-jaw-scroll-mobile.spec.ts:176:1 › breadcrumb links and example code dropdown are interactive on mobile 
+2026-12-10T06:01:21.8544855Z   17 skipped
+2026-12-10T06:01:21.8545060Z   267 passed (8.8m)
+2026-12-10T06:01:22.0592099Z [ELIFECYCLE] Command failed with exit code 1.
+2026-12-10T06:01:22.0598011Z Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+2026-12-10T06:01:22.0598345Z 
+2026-12-10T06:01:22.0599052Z   × "pnpm recursive run" failed in /home/runner/work/freeCodeCamp/freeCodeCamp/e2e
+2026-12-10T06:01:22.0599462Z 
+2026-12-10T06:01:22.0610817Z [ELIFECYCLE] Command failed with exit code 1.
+2026-12-10T06:01:22.0643250Z ##[error]Process completed with exit code 1.
+2026-12-10T06:01:22.0715852Z ##[group]Run actions/upload-artifact@v7.0.1
+2026-12-10T06:01:22.0716133Z with:
+2026-12-10T06:01:22.0716357Z   name: playwright-report-chromium
+2026-12-10T06:01:22.0716610Z   path: e2e/playwright/reporter
+2026-12-10T06:01:22.0716844Z   retention-days: 7
+2026-12-10T06:01:22.0717056Z   if-no-files-found: warn
+2026-12-10T06:01:22.0717305Z   compression-level: 6
+2026-12-10T06:01:22.0717520Z   overwrite: false
+2026-12-10T06:01:22.0717728Z   include-hidden-files: false
+2026-12-10T06:01:22.0717952Z   archive: true
+2026-12-10T06:01:22.0718146Z env:
+2026-12-10T06:01:22.0718339Z   PUPPETEER_SKIP_DOWNLOAD: true
+2026-12-10T06:01:22.0720586Z   GITHUB_TOKEN: ***
+2026-12-10T06:01:22.0720925Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-10T06:01:22.0721324Z   MONGOHQ_URL: mongodb://127.0.0.1:27017/freecodecamp?directConnection=true
+2026-12-10T06:01:22.0721672Z   SENTRY_DSN: dsn_from_sentry_dashboard
+2026-12-10T06:01:22.0721942Z   SENTRY_CLIENT_DSN: dsn_from_sentry_dashboard
+2026-12-10T06:01:22.0722241Z   SENTRY_ENVIRONMENT: development
+2026-12-10T06:01:22.0722486Z   SENTRY_SERVER_NAME: fcc-api
+2026-12-10T06:01:22.0722735Z   SENTRY_TRACES_SAMPLE_RATE: 0.1
+2026-12-10T06:01:22.0722994Z   SENTRY_PROFILE_SESSION_SAMPLE_RATE: 0.1
+2026-12-10T06:01:22.0723255Z   SENTRY_LOGS_DEBUG_SAMPLE_RATE: 0.05
+2026-12-10T06:01:22.0723517Z   SENTRY_LOGS_INFO_SAMPLE_RATE: 1.0
+2026-12-10T06:01:22.0723784Z   AUTH0_CLIENT_ID: client_id_from_auth0_dashboard
+2026-12-10T06:01:22.0724095Z   AUTH0_CLIENT_SECRET: client_secret_from_auth0_dashboard
+2026-12-10T06:01:22.0724396Z   AUTH0_DOMAIN: example.auth0.com
+2026-12-10T06:01:22.0724796Z   SESSION_SECRET: a_thirty_two_plus_character_session_secret
+2026-12-10T06:01:22.0725274Z   COOKIE_SECRET: a_cookie_secret
+2026-12-10T06:01:22.0725556Z   JWT_SECRET: a_jwt_secret
+2026-12-10T06:01:22.0725806Z   ALGOLIA_APP_ID: app_id_from_algolia_dashboard
+2026-12-10T06:01:22.0726106Z   ALGOLIA_API_KEY: api_key_from_algolia_dashboard
+2026-12-10T06:01:22.0726419Z   STRIPE_PUBLIC_KEY: pk_test_TYooMQauvdEDq54NiTphI7jx
+2026-12-10T06:01:22.0726719Z   STRIPE_SECRET_KEY: sk_from_stripe_dashboard
+2026-12-10T06:01:22.0727026Z   TPA_API_BEARER_TOKEN: tpa_api_bearer_token_from_dashboard
+2026-12-10T06:01:22.0727361Z   PAYPAL_API_URL: https://api-m.sandbox.paypal.com
+2026-12-10T06:01:22.0727655Z   PAYPAL_CLIENT_ID: sb
+2026-12-10T06:01:22.0727907Z   PAYPAL_CLIENT_SECRET: secret_from_paypal_dashboard
+2026-12-10T06:01:22.0728221Z   PATREON_CLIENT_ID: local-dev-patreon-client-id
+2026-12-10T06:01:22.0728516Z   GROWTHBOOK_URI: api_URI_from_Growthbook_dashboard
+2026-12-10T06:01:22.0728881Z   GROWTHBOOK_FASTIFY_API_HOST: fastify_api_sdk_api_host_from_growthbook_dashboard
+2026-12-10T06:01:22.0729345Z   GROWTHBOOK_FASTIFY_CLIENT_KEY: fastify_api_sdk_client_key_from_growthbook_dashboard
+2026-12-10T06:01:22.0729704Z   SOCRATES_API_KEY: something
+2026-12-10T06:01:22.0729962Z   SOCRATES_ENDPOINT: https://localhost:4000
+2026-12-10T06:01:22.0730305Z   HOME_LOCATION: http://localhost:8000
+2026-12-10T06:01:22.0730844Z   API_LOCATION: http://localhost:3000
+2026-12-10T06:01:22.0731285Z   FORUM_LOCATION: https://forum.freecodecamp.org
+2026-12-10T06:01:22.0731765Z   NEWS_LOCATION: https://www.freecodecamp.org/news
+2026-12-10T06:01:22.0732259Z   RADIO_LOCATION: https://coderadio.freecodecamp.org
+2026-12-10T06:01:22.0732703Z   DEPLOYMENT_ENV: staging
+2026-12-10T06:01:22.0733188Z   FREECODECAMP_NODE_ENV: development
+2026-12-10T06:01:22.0733449Z   CLIENT_LOCALE: english
+2026-12-10T06:01:22.0733667Z   CURRICULUM_LOCALE: english
+2026-12-10T06:01:22.0733901Z   SHOW_UPCOMING_CHANGES: false
+2026-12-10T06:01:22.0734142Z   FCC_ENABLE_SWAGGER_UI: true
+2026-12-10T06:01:22.0734367Z   FCC_ENABLE_DEV_LOGIN_MODE: true
+2026-12-10T06:01:22.0734608Z   FCC_ENABLE_SENTRY_ROUTES: false
+2026-12-10T06:01:22.0734838Z   FCC_ENABLE_CLASSROOM: false
+2026-12-10T06:01:22.0735058Z   FCC_API_LOG_LEVEL: info
+2026-12-10T06:01:22.0735284Z   FCC_API_LOG_TRANSPORT: pretty
+2026-12-10T06:01:22.0735510Z   FCC_DRAIN_TIMEOUT_MS: 20000
+2026-12-10T06:01:22.0735878Z   EMAIL_PROVIDER: nodemailer
+2026-12-10T06:01:22.0736107Z   MAILPIT_HOST: localhost
+2026-12-10T06:01:22.0736313Z   SES_SMTP_USERNAME: 
+2026-12-10T06:01:22.0736551Z   SES_SMTP_PASSWORD: ses_smtp_password_from_aws
+2026-12-10T06:01:22.0736848Z   SES_SMTP_HOST: email-smtp.us-east-1.amazonaws.com
+2026-12-10T06:01:22.0737143Z   GATSBY_UPDATE_SCHEMA_SNAPSHOT: false
+2026-12-10T06:01:22.0737391Z ##[endgroup]
+2026-12-10T06:01:22.2298984Z With the provided path, there will be 30 files uploaded
+2026-12-10T06:01:22.2303030Z Artifact name is valid!
+2026-12-10T06:01:22.2303457Z Root directory input is valid!
+2026-12-10T06:01:22.4925090Z Uploading artifact: playwright-report-chromium.zip
+2026-12-10T06:01:22.4955504Z Beginning upload of artifact content to blob storage
+2026-12-10T06:01:23.1820752Z Uploaded bytes 5863607
+2026-12-10T06:01:23.2262568Z Finished uploading artifact content to blob storage!
+2026-12-10T06:01:23.2263316Z SHA256 digest of uploaded artifact is 2fce4411a23f693658b378c0f2cd85c2f163575bdef77ecccecb497131266f8e
+2026-12-10T06:01:23.2263882Z Finalizing artifact upload
+2026-12-10T06:01:23.6150846Z Artifact playwright-report-chromium successfully finalized. Artifact ID 16372250332
+2026-12-10T06:01:23.6151733Z Artifact playwright-report-chromium has been successfully uploaded! Final size is 5863607 bytes. Artifact ID is 16372250332
+2026-12-10T06:01:23.6154533Z Artifact download URL: https://github.com/freeCodeCamp/freeCodeCamp/actions/runs/48481895858/artifacts/16372250332
+2026-12-10T06:01:23.6321069Z Post job cleanup.
+2026-12-10T06:01:23.7546768Z Pruning is unnecessary.
+2026-12-10T06:01:23.7692502Z Post job cleanup.
+2026-12-10T06:01:23.8434512Z [command]/usr/bin/git version
+2026-12-10T06:01:23.8472825Z git version 2.56.1
+2026-12-10T06:01:23.8501056Z Temporarily overriding HOME='/home/runner/work/_temp/46b84f30-a288-4365-9beb-96f91c3dc8e6' before making global git config changes
+2026-12-10T06:01:23.8502241Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T06:01:23.8506337Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/freeCodeCamp/freeCodeCamp/client-config
+2026-12-10T06:01:23.8536758Z Removing SSH command configuration
+2026-12-10T06:01:23.8542017Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T06:01:23.8574883Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T06:01:23.8821062Z Removing HTTP extra header
+2026-12-10T06:01:23.8826284Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T06:01:23.8858510Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T06:01:23.9090132Z Removing includeIf entries pointing to credentials config files
+2026-12-10T06:01:23.9096230Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T06:01:23.9127137Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T06:01:23.9516018Z Post job cleanup.
+2026-12-10T06:01:24.0236227Z [command]/usr/bin/git version
+2026-12-10T06:01:24.0274138Z git version 2.56.1
+2026-12-10T06:01:24.0301740Z Temporarily overriding HOME='/home/runner/work/_temp/231a98d9-f8fa-42e6-b876-03008a833737' before making global git config changes
+2026-12-10T06:01:24.0303130Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T06:01:24.0307404Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/freeCodeCamp/freeCodeCamp
+2026-12-10T06:01:24.0340544Z Removing SSH command configuration
+2026-12-10T06:01:24.0346988Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T06:01:24.0383573Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T06:01:24.0677736Z Removing HTTP extra header
+2026-12-10T06:01:24.0685621Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T06:01:24.0727943Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T06:01:24.1013745Z Removing includeIf entries pointing to credentials config files
+2026-12-10T06:01:24.1019568Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T06:01:24.1056571Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T06:01:24.1477190Z Cleaning up orphan processes
+2026-12-10T06:01:24.1856526Z Terminate orphan process: pid (4953) (pnpm)
+2026-12-10T06:01:24.1886468Z Terminate orphan process: pid (4984) (sh)

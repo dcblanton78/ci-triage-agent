@@ -5,7 +5,8 @@ import { CATEGORIES } from "./triage.js";
 export type Category = Triage["failures"][number]["category"];
 
 /** Where an Eval Case's Failures come from. See GLOSSARY.md. */
-export type Source = "planted" | "real";
+export const SOURCES = ["planted", "real"] as const;
+export type Source = (typeof SOURCES)[number];
 
 /**
  * The Labels for one Run Attempt, plus the Failures left out because the Evidence
