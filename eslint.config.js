@@ -14,7 +14,12 @@ export default tseslint.config(
       parserOptions: {
         projectService: {
           // Config files live outside any package tsconfig; lint them with a default project.
-          allowDefaultProject: ["*.js", "*.ts", "packages/*/vitest.config.ts"],
+          allowDefaultProject: [
+            "*.js",
+            "*.ts",
+            "packages/*/vitest.config.ts",
+            "evals/vitest.config.ts",
+          ],
         },
         tsconfigRootDir: import.meta.dirname,
       },

@@ -5,3 +5,6 @@ pnpm-lock.yaml
 **/fixtures/
 test-results/
 playwright-report/
+
+# Raw GitHub responses, kept byte for byte (ADR 0003)
+evals/cases/**/evidence/

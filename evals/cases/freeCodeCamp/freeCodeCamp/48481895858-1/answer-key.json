@@ -1,0 +1,22 @@
+{
+  "runAttempt": {
+    "owner": "freeCodeCamp",
+    "repo": "freeCodeCamp",
+    "runId": 48481895858,
+    "attempt": 1
+  },
+  "source": "real",
+  "labels": [],
+  "excluded": [
+    {
+      "failure": "[chromium] › bread-crumb.spec.ts › Challenge Breadcrumb Tests › should display correctly",
+      "kind": "test",
+      "reason": "The log shows no link named 'Responsive Web Design Certification' in the mobile breadcrumb on all three tries, but not what renders instead, so a missing link (product-bug) can't be told from a renamed one (test-bug). Hindsight from the report's error context: the link is named 'Responsive Web Design Curriculum' with the expected href, so the locator is stale (test-bug)."
+    },
+    {
+      "failure": "[chromium] › upper-jaw-scroll-mobile.spec.ts › breadcrumb links and example code dropdown are interactive on mobile",
+      "kind": "test",
+      "reason": "Same cause as the bread-crumb.spec.ts failure: tap() waits for a link named 'Responsive Web Design Certification' until the test times out, and the log doesn't show what renders instead. Hindsight from the report's error context: the link was renamed to 'Responsive Web Design Curriculum' (test-bug)."
+    }
+  ]
+}
