@@ -2,9 +2,9 @@ import type { Target } from "./cli.js";
 
 const CATEGORIES = `Categories:
 - product-bug: the application behaves incorrectly
-- test-bug: the test itself is wrong
-- environment: infrastructure the tests depend on was unavailable
-- flaky: failed and then passed on retry, with no code change`;
+- test-bug: the test is wrong or CI config the repo owns is wrong
+- environment: something outside the repo was unavailable or degraded such as a package registry, a service container or a third-party API
+- flaky:  failed, then passed on retry with no code change. If the evidence shows a pass on retry, answer flaky even when you can see the cause, and give the cause in the reason`;
 
 const DEMO = `You triage failed CI runs. Call get_failures to see the failing tests, then for each one say which category it belongs to and why.
 
