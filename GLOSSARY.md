@@ -42,7 +42,7 @@ _Avoid_: Build, run (when the attempt matters)
 ## Evaluation
 
 **Evidence**:
-Everything the agent's tools return for one **Run Attempt**: its jobs, the logs of its failed jobs and its Playwright report.
+Everything the agent's tools return for one **Run Attempt**: its jobs and the logs of its failed jobs. Anything the tools don't return, such as a Playwright report, is not Evidence.
 _Avoid_: Context, data
 
 **Label**:
