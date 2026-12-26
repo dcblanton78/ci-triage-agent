@@ -9,4 +9,6 @@ playwright-report/
 blob-report/
 coverage/
 *.log
+# Eval Case evidence is committed on purpose, logs included (ADR 0003)
+!evals/cases/**/evidence/*.log
 .DS_Store

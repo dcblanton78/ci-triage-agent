@@ -1,7 +1,16 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { failureKey, scoreTriage } from "@ci-triage/agent/score";
 import { describe, expect, it } from "vitest";
 import { readAnswerKey } from "./answer-key.js";
-import { CASES_DIR, caseDir, caseFiles, evidenceFileNames, readFailedJobs } from "./eval-case.js";
+import {
+  CASES_DIR,
+  caseDir,
+  caseFiles,
+  cacheFileName,
+  evidenceFileNames,
+  jobLogPath,
+  readFailedJobs,
+} from "./eval-case.js";
 
 /** Every committed Eval Case: evals/cases/<owner>/<repo>/<runId>-<attempt>/answer-key.json */
 const answerKeys = existsSync(CASES_DIR)
@@ -41,5 +50,38 @@ describe.each(answerKeys)("Eval Case %s", (path) => {
     );
     const jobKeys = [...labels, ...excluded].filter((f) => f.kind === "job").map((f) => f.failure);
     expect(jobKeys.filter((name) => !failedJobNames.includes(name))).toEqual([]);
+  });
+
+  it("names every Test Failure exactly as its job log does, without :line:col", () => {
+    const { runAttempt, labels, excluded } = readAnswerKey(file);
+    const { evidence } = caseFiles(caseDir(runAttempt));
+    const logs = readFailedJobs(runAttempt, evidence)
+      .map((job) =>
+        readFileSync(
+          new URL(cacheFileName(jobLogPath(runAttempt, job.id), "log"), evidence),
+          "utf8",
+        ),
+      )
+      .join("\n");
+    const inLogs = failureKey(logs.replaceAll(/:\d+:\d+ ›/g, " ›"));
+    const tests = [...labels, ...excluded].filter((f) => f.kind === "test").map((f) => f.failure);
+    expect(tests.filter((name) => !inLogs.includes(name))).toEqual([]);
+  });
+
+  it("is scored 100% by a triage that answers every Label correctly", () => {
+    const key = readAnswerKey(file);
+    const triage = {
+      failures: key.labels.map(({ failure, category }) => ({
+        test: failure,
+        category,
+        reason: "",
+        issueDraft: "",
+      })),
+    };
+    expect(scoreTriage(triage, key)).toMatchObject({
+      correct: key.labels.length,
+      total: key.labels.length,
+      invented: [],
+    });
   });
 });

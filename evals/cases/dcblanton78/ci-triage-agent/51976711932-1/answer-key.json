@@ -1,0 +1,27 @@
+{
+  "runAttempt": {
+    "owner": "dcblanton78",
+    "repo": "ci-triage-agent",
+    "runId": 51976711932,
+    "attempt": 1
+  },
+  "source": "planted",
+  "labels": [
+    {
+      "failure": "[chromium] › tests/auth/password-reset.spec.ts › Password reset › sends a reset link by email",
+      "kind": "test",
+      "category": "environment"
+    },
+    {
+      "failure": "[chromium] › tests/cart.spec.ts › Cart › applies a percentage promo code to the order total",
+      "kind": "test",
+      "category": "product-bug"
+    },
+    {
+      "failure": "[chromium] › tests/profile.spec.ts › Profile settings › updates the display name",
+      "kind": "test",
+      "category": "test-bug"
+    }
+  ],
+  "excluded": []
+}

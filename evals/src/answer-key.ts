@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { SOURCES } from "@ci-triage/agent/score";
 import { CATEGORIES } from "@ci-triage/agent/triage";
 import { z } from "zod";
 
@@ -33,7 +34,7 @@ export const RunAttemptSchema = z.strictObject({
 export const AnswerKeySchema = z
   .strictObject({
     runAttempt: RunAttemptSchema,
-    source: z.enum(["planted", "real"]),
+    source: z.enum(SOURCES),
     labels: z.array(LabelSchema),
     excluded: z.array(ExclusionSchema),
   })
