@@ -1,0 +1,48 @@
+# Runs `pnpm check` (types, lint, formatting and every Vitest project, including the
+# Eval Set checks) on every pull request and every push to main.
+#
+# Unlike Demo e2e, this job is expected to PASS. It runs from a clean checkout, so it also
+# catches what only works on a laptop, such as Eval Case evidence that was never committed.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Read-only token: this workflow only checks out code.
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: pnpm check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7
+
+      # Reads the pnpm version from "packageManager" in package.json.
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # No secrets: unit tests and Eval Set checks never call GitHub or Claude.
+      - name: Typecheck, lint, check formatting and test
+        run: pnpm check
