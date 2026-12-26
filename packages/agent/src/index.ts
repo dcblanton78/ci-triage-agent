@@ -12,7 +12,7 @@ import {
 } from "./github-server.js";
 import { assertOnlyAllowedTools, assertServersConnected } from "./guards.js";
 import { systemPrompt, userPrompt } from "./prompts.js";
-import { FIXTURE_ANSWER_KEY, scoreTriage } from "./score.js";
+import { fixtureAnswerKey, scoreTriage } from "./score.js";
 import { createTriageServer } from "./tools.js";
 import { TriageSchema, type Triage } from "./triage.js";
 
@@ -138,7 +138,7 @@ for await (const message of run) {
 
 /** Demo: compare with the answer key. */
 function reportScore(triage: Triage): void {
-  const score = scoreTriage(triage, FIXTURE_ANSWER_KEY, failedTests);
+  const score = scoreTriage(triage, fixtureAnswerKey(failedTests));
   console.log(`\nScore: ${String(score.correct)}/${String(score.total)}`);
   for (const mistake of score.mistakes) {
     console.log(`  ✗ ${mistake.test}: expected ${mistake.expected}, got ${mistake.actual}`);
