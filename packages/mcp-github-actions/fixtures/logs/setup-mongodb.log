@@ -1,0 +1,395 @@
+﻿2026-12-11T20:20:56.3593239Z Current runner version: '2.338.2'
+2026-12-11T20:20:56.3610972Z ##[group]Runner Image Provisioner
+2026-12-11T20:20:56.3611718Z Hosted Compute Agent
+2026-12-11T20:20:56.3612288Z Version: 20261111.635
+2026-12-11T20:20:56.3612802Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T20:20:56.3613742Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T20:20:56.3614327Z Worker ID: {475957fe-82c8-4a78-abe5-a890195a99e9}
+2026-12-11T20:20:56.3614926Z Region: canadaeast
+2026-12-11T20:20:56.3615397Z Cloud: Azure
+2026-12-11T20:20:56.3616021Z ##[endgroup]
+2026-12-11T20:20:56.3617376Z ##[group]Operating System
+2026-12-11T20:20:56.3617929Z Ubuntu
+2026-12-11T20:20:56.3618356Z 26.04.1
+2026-12-11T20:20:56.3618787Z LTS
+2026-12-11T20:20:56.3619206Z ##[endgroup]
+2026-12-11T20:20:56.3619642Z ##[group]Runner Image
+2026-12-11T20:20:56.3620275Z Image: ubuntu-26.04
+2026-12-11T20:20:56.3620766Z Version: 20261129.15.1
+2026-12-11T20:20:56.3621796Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-11T20:20:56.3623020Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-11T20:20:56.3623827Z ##[endgroup]
+2026-12-11T20:20:56.3624731Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T20:20:56.3626884Z Contents: read
+2026-12-11T20:20:56.3627364Z Metadata: read
+2026-12-11T20:20:56.3627904Z ##[endgroup]
+2026-12-11T20:20:56.3629530Z Secret source: Actions
+2026-12-11T20:20:56.3630301Z Cache mode: write
+2026-12-11T20:20:56.3630924Z Using locked action versions from the workflow's lockfile
+2026-12-11T20:20:56.3631561Z Prepare workflow directory
+2026-12-11T20:20:56.3930236Z Prepare all required actions
+2026-12-11T20:20:56.3987557Z Getting action download info
+2026-12-11T20:20:56.7978847Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-11T20:20:56.8948494Z Download action repository 'actions/cache@v6.1.0' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-11T20:20:57.0803450Z Download action repository 'actions/setup-node@v7.1.0' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-11T20:20:57.2235202Z Download action repository 'pnpm/action-setup@v6.0.10' (SHA:0977fd99725f1db4007ccb2928dbb4e90d06cc86)
+2026-12-11T20:20:57.6006461Z Complete job name: Test - Upcoming Changes
+2026-12-11T20:20:57.6811322Z ##[group]Run actions/checkout@v7.0.1
+2026-12-11T20:20:57.6812552Z with:
+2026-12-11T20:20:57.6813421Z   persist-credentials: false
+2026-12-11T20:20:57.6814447Z   repository: freeCodeCamp/freeCodeCamp
+2026-12-11T20:20:57.6822894Z   token: ***
+2026-12-11T20:20:57.6823728Z   ssh-strict: true
+2026-12-11T20:20:57.6824540Z   ssh-user: git
+2026-12-11T20:20:57.6825369Z   clean: true
+2026-12-11T20:20:57.6826380Z   sparse-checkout-cone-mode: true
+2026-12-11T20:20:57.6827353Z   fetch-depth: 1
+2026-12-11T20:20:57.6828215Z   fetch-tags: false
+2026-12-11T20:20:57.6829042Z   show-progress: true
+2026-12-11T20:20:57.6829903Z   lfs: false
+2026-12-11T20:20:57.6830700Z   submodules: false
+2026-12-11T20:20:57.6831836Z   set-safe-directory: true
+2026-12-11T20:20:57.6832874Z   allow-unsafe-pr-checkout: false
+2026-12-11T20:20:57.6834070Z ##[endgroup]
+2026-12-11T20:20:57.8899410Z Syncing repository: freeCodeCamp/freeCodeCamp
+2026-12-11T20:20:57.8901893Z ##[group]Getting Git version info
+2026-12-11T20:20:57.8903644Z Working directory is '/home/runner/work/freeCodeCamp/freeCodeCamp'
+2026-12-11T20:20:57.8906049Z [command]/usr/bin/git version
+2026-12-11T20:20:57.8907022Z git version 2.56.1
+2026-12-11T20:20:57.8921667Z ##[endgroup]
+2026-12-11T20:20:57.8930172Z Temporarily overriding HOME='/home/runner/work/_temp/b101526c-5014-4e6f-9e0f-29eaa3c4371c' before making global git config changes
+2026-12-11T20:20:57.8934009Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T20:20:57.8937404Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/freeCodeCamp/freeCodeCamp
+2026-12-11T20:20:57.8983041Z Deleting the contents of '/home/runner/work/freeCodeCamp/freeCodeCamp'
+2026-12-11T20:20:57.8986728Z ##[group]Determining repository object format
+2026-12-11T20:20:57.8989337Z ##[endgroup]
+2026-12-11T20:20:57.8991368Z ##[group]Initializing the repository
+2026-12-11T20:20:57.8993238Z [command]/usr/bin/git init /home/runner/work/freeCodeCamp/freeCodeCamp
+2026-12-11T20:20:57.9060386Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T20:20:57.9062191Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T20:20:57.9063933Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T20:20:57.9065280Z hint: call:
+2026-12-11T20:20:57.9066470Z hint:
+2026-12-11T20:20:57.9067783Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T20:20:57.9069322Z hint:
+2026-12-11T20:20:57.9070825Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T20:20:57.9073165Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T20:20:57.9075013Z hint:
+2026-12-11T20:20:57.9076354Z hint: 	git branch -m <name>
+2026-12-11T20:20:57.9077528Z hint:
+2026-12-11T20:20:57.9079174Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T20:20:57.9081810Z Initialized empty Git repository in /home/runner/work/freeCodeCamp/freeCodeCamp/.git/
+2026-12-11T20:20:57.9085138Z [command]/usr/bin/git remote add origin https://github.com/freeCodeCamp/freeCodeCamp
+2026-12-11T20:20:57.9115077Z ##[endgroup]
+2026-12-11T20:20:57.9117418Z ##[group]Disabling automatic garbage collection
+2026-12-11T20:20:57.9119178Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T20:20:57.9141509Z ##[endgroup]
+2026-12-11T20:20:57.9143382Z ##[group]Setting up auth
+2026-12-11T20:20:57.9144807Z Removing SSH command configuration
+2026-12-11T20:20:57.9146508Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T20:20:57.9169328Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T20:20:57.9461915Z Removing HTTP extra header
+2026-12-11T20:20:57.9465419Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T20:20:57.9488682Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T20:20:57.9672284Z Removing includeIf entries pointing to credentials config files
+2026-12-11T20:20:57.9674629Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T20:20:57.9703003Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T20:20:57.9890408Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-34e92cb3-5f3b-42ca-a0a9-9e36e3eaaf75.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T20:20:57.9918651Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git.path /home/runner/work/_temp/git-credentials-34e92cb3-5f3b-42ca-a0a9-9e36e3eaaf75.config
+2026-12-11T20:20:57.9941250Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-34e92cb3-5f3b-42ca-a0a9-9e36e3eaaf75.config
+2026-12-11T20:20:57.9971288Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-34e92cb3-5f3b-42ca-a0a9-9e36e3eaaf75.config
+2026-12-11T20:20:57.9995127Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-34e92cb3-5f3b-42ca-a0a9-9e36e3eaaf75.config
+2026-12-11T20:20:58.0016837Z ##[endgroup]
+2026-12-11T20:20:58.0018449Z ##[group]Fetching the repository
+2026-12-11T20:20:58.0021791Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9c3ddf7ea90d77449dc6689076d553e0bfe3c33b:refs/remotes/origin/main
+2026-12-11T20:21:00.3266672Z From https://github.com/freeCodeCamp/freeCodeCamp
+2026-12-11T20:21:00.3267586Z  * [new ref]           9c3ddf7ea90d77449dc6689076d553e0bfe3c33b -> origin/main
+2026-12-11T20:21:00.3275718Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-11T20:21:00.3294653Z   origin/main
+2026-12-11T20:21:00.3299619Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-11T20:21:00.3316884Z 9c3ddf7ea90d77449dc6689076d553e0bfe3c33b
+2026-12-11T20:21:00.3320039Z ##[endgroup]
+2026-12-11T20:21:00.3320991Z ##[group]Determining the checkout info
+2026-12-11T20:21:00.3321580Z ##[endgroup]
+2026-12-11T20:21:00.3325204Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T20:21:00.3366146Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T20:21:00.3388492Z ##[group]Checking out the ref
+2026-12-11T20:21:00.3391539Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-11T20:21:00.9249189Z Switched to a new branch 'main'
+2026-12-11T20:21:00.9277090Z branch 'main' set up to track 'origin/main'.
+2026-12-11T20:21:00.9278569Z ##[endgroup]
+2026-12-11T20:21:00.9305394Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T20:21:00.9325146Z 9c3ddf7ea90d77449dc6689076d553e0bfe3c33b
+2026-12-11T20:21:00.9336980Z ##[group]Removing auth
+2026-12-11T20:21:00.9356960Z Removing SSH command configuration
+2026-12-11T20:21:00.9357875Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T20:21:00.9360864Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T20:21:00.9599462Z Removing HTTP extra header
+2026-12-11T20:21:00.9602188Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T20:21:00.9626155Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T20:21:00.9834239Z Removing includeIf entries pointing to credentials config files
+2026-12-11T20:21:00.9837675Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T20:21:00.9856799Z includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git.path
+2026-12-11T20:21:00.9858203Z includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git/worktrees/*.path
+2026-12-11T20:21:00.9858987Z includeif.gitdir:/github/workspace/.git.path
+2026-12-11T20:21:00.9859542Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T20:21:00.9863150Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git.path
+2026-12-11T20:21:00.9879501Z /home/runner/work/_temp/git-credentials-34e92cb3-5f3b-42ca-a0a9-9e36e3eaaf75.config
+2026-12-11T20:21:00.9887763Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-34e92cb3\-5f3b\-42ca\-a0a9\-9e36e3eaaf75\.config
+2026-12-11T20:21:00.9912559Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git/worktrees/*.path
+2026-12-11T20:21:00.9933960Z /home/runner/work/_temp/git-credentials-34e92cb3-5f3b-42ca-a0a9-9e36e3eaaf75.config
+2026-12-11T20:21:00.9941027Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/freeCodeCamp/freeCodeCamp/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-34e92cb3\-5f3b\-42ca\-a0a9\-9e36e3eaaf75\.config
+2026-12-11T20:21:00.9968640Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-11T20:21:00.9986256Z /github/runner_temp/git-credentials-34e92cb3-5f3b-42ca-a0a9-9e36e3eaaf75.config
+2026-12-11T20:21:00.9992326Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-34e92cb3\-5f3b\-42ca\-a0a9\-9e36e3eaaf75\.config
+2026-12-11T20:21:01.0017168Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T20:21:01.0032800Z /github/runner_temp/git-credentials-34e92cb3-5f3b-42ca-a0a9-9e36e3eaaf75.config
+2026-12-11T20:21:01.0039429Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-34e92cb3\-5f3b\-42ca\-a0a9\-9e36e3eaaf75\.config
+2026-12-11T20:21:01.0063439Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T20:21:01.0265090Z Removing credentials config '/home/runner/work/_temp/git-credentials-34e92cb3-5f3b-42ca-a0a9-9e36e3eaaf75.config'
+2026-12-11T20:21:01.0273248Z ##[endgroup]
+2026-12-11T20:21:01.0489311Z ##[group]Run actions/cache@v6.1.0
+2026-12-11T20:21:01.0489625Z with:
+2026-12-11T20:21:01.0489885Z   path: .turbo
+2026-12-11T20:21:01.0490232Z   key: turbo-main-9c3ddf7ea90d77449dc6689076d553e0bfe3c33b
+2026-12-11T20:21:01.0490629Z   restore-keys: turbo-main-
+
+2026-12-11T20:21:01.0490943Z   enableCrossOsArchive: false
+2026-12-11T20:21:01.0491234Z   fail-on-cache-miss: false
+2026-12-11T20:21:01.0491518Z   lookup-only: false
+2026-12-11T20:21:01.0491800Z   save-always: false
+2026-12-11T20:21:01.0492062Z ##[endgroup]
+2026-12-11T20:21:01.2711223Z Cache hit for: turbo-main-9c3ddf7ea90d77449dc6689076d553e0bfe3c33b
+2026-12-11T20:21:02.4054176Z Received 134217728 of 4420318834 (3.0%), 128.0 MBs/sec
+2026-12-11T20:21:03.4117219Z Received 390070272 of 4420318834 (8.8%), 185.8 MBs/sec
+2026-12-11T20:21:04.4116083Z Received 603979776 of 4420318834 (13.7%), 191.9 MBs/sec
+2026-12-11T20:21:05.4075764Z Received 838860800 of 4420318834 (19.0%), 200.0 MBs/sec
+2026-12-11T20:21:06.4071382Z Received 1073741824 of 4420318834 (24.3%), 204.8 MBs/sec
+2026-12-11T20:21:07.4097225Z Received 1337982976 of 4420318834 (30.3%), 212.6 MBs/sec
+2026-12-11T20:21:08.4107052Z Received 1560281088 of 4420318834 (35.3%), 212.5 MBs/sec
+2026-12-11T20:21:09.4081391Z Received 1774190592 of 4420318834 (40.1%), 211.4 MBs/sec
+2026-12-11T20:21:10.4082818Z Received 2013265920 of 4420318834 (45.5%), 213.3 MBs/sec
+2026-12-11T20:21:11.4078640Z Received 2239758336 of 4420318834 (50.7%), 213.6 MBs/sec
+2026-12-11T20:21:12.4090985Z Received 2462056448 of 4420318834 (55.7%), 213.4 MBs/sec
+2026-12-11T20:21:13.4083554Z Received 2684354560 of 4420318834 (60.7%), 213.3 MBs/sec
+2026-12-11T20:21:14.4087709Z Received 2919235584 of 4420318834 (66.0%), 214.1 MBs/sec
+2026-12-11T20:21:15.4097080Z Received 3141533696 of 4420318834 (71.1%), 213.9 MBs/sec
+2026-12-11T20:21:16.4106025Z Received 3355443200 of 4420318834 (75.9%), 213.3 MBs/sec
+2026-12-11T20:21:17.4109058Z Received 3607101440 of 4420318834 (81.6%), 214.9 MBs/sec
+2026-12-11T20:21:18.4111974Z Received 3816816640 of 4420318834 (86.3%), 214.0 MBs/sec
+2026-12-11T20:21:19.4114603Z Received 4026531840 of 4420318834 (91.1%), 213.3 MBs/sec
+2026-12-11T20:21:20.4123041Z Received 4290772992 of 4420318834 (97.1%), 215.3 MBs/sec
+2026-12-11T20:21:21.0509942Z Received 4420318834 of 4420318834 (100.0%), 214.6 MBs/sec
+2026-12-11T20:21:21.0511211Z Cache Size: ~4216 MB (4420318834 B)
+2026-12-11T20:21:21.0608221Z [command]/usr/bin/tar -xf /home/runner/work/_temp/64fce323-e95f-41fc-92ba-e40ab268c7ac/cache.tzst -P -C /home/runner/work/freeCodeCamp/freeCodeCamp --use-compress-program unzstd
+2026-12-11T20:21:46.9060598Z Cache restored successfully
+2026-12-11T20:21:47.0417913Z Cache restored from key: turbo-main-9c3ddf7ea90d77449dc6689076d553e0bfe3c33b
+2026-12-11T20:21:47.1019809Z ##[group]Run actions/setup-node@v7.1.0
+2026-12-11T20:21:47.1020234Z with:
+2026-12-11T20:21:47.1020483Z   node-version-file: .nvmrc
+2026-12-11T20:21:47.1020941Z   check-latest: false
+2026-12-11T20:21:47.1023241Z   token: ***
+2026-12-11T20:21:47.1023534Z   package-manager-cache: true
+2026-12-11T20:21:47.1023866Z ##[endgroup]
+2026-12-11T20:21:47.2053295Z Node version file is not TOML file
+2026-12-11T20:21:47.2055086Z Resolved .nvmrc as 26
+2026-12-11T20:21:47.2461287Z Found in cache @ /opt/hostedtoolcache/node/26.13.1/x64
+2026-12-11T20:21:47.8823931Z ##[group]Environment details
+2026-12-11T20:21:49.6369781Z node: v26.13.1
+2026-12-11T20:21:49.6370102Z npm: 11.20.0
+2026-12-11T20:21:49.6370764Z yarn: 1.22.22
+2026-12-11T20:21:49.6372329Z ##[endgroup]
+2026-12-11T20:21:49.6494345Z ##[group]Run pnpm/action-setup@v6.0.10
+2026-12-11T20:21:49.6494906Z with:
+2026-12-11T20:21:49.6495396Z   run_install: false
+2026-12-11T20:21:49.6495958Z   dest: ~/setup-pnpm
+2026-12-11T20:21:49.6496235Z   cache: false
+2026-12-11T20:21:49.6496505Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-11T20:21:49.6496931Z   package_json_file: package.json
+2026-12-11T20:21:49.6497294Z   standalone: false
+2026-12-11T20:21:49.6497606Z ##[endgroup]
+2026-12-11T20:21:49.7661268Z ##[group]Running self-installer...
+2026-12-11T20:21:51.6421692Z 
+2026-12-11T20:21:51.6427966Z added 1 package, and audited 2 packages in 2s
+2026-12-11T20:21:51.6428300Z 
+2026-12-11T20:21:51.6428512Z 1 package is looking for funding
+2026-12-11T20:21:51.6428994Z   run `npm fund` for details
+2026-12-11T20:21:51.6429758Z 
+2026-12-11T20:21:51.6430090Z found 0 vulnerabilities
+2026-12-11T20:21:52.1112783Z Checking for updates...
+2026-12-11T20:21:52.4307870Z Switching pnpm from v11.19.0 to v12.26.0...
+2026-12-11T20:21:52.8369279Z .../v11/959-1a266c4f1c5-c7438466e8156163 | Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-11T20:21:52.8390981Z .../v11/959-1a266c4f1c5-c7438466e8156163 |   +2 +
+2026-12-11T20:21:53.5442229Z .../v11/959-1a266c4f1c5-c7438466e8156163 | Progress: resolved 2, reused 0, downloaded 2, added 2, done
+2026-12-11T20:21:55.2980807Z [WARN] Detected a pnpm v10 installation layout at PNPM_HOME. The pnpm shims at PNPM_HOME have been refreshed so the new version is active, but pnpm v11 expects bins in PNPM_HOME/bin. Run "pnpm setup" to migrate your PATH to the v11 layout.
+2026-12-11T20:21:55.3031301Z Successfully updated pnpm to v12.26.0
+2026-12-11T20:21:55.6090005Z ##[endgroup]
+2026-12-11T20:21:55.6090729Z Installation Completed!
+2026-12-11T20:21:55.6269346Z Prepare all required actions
+2026-12-11T20:21:55.6769650Z ##[group]Run ./.github/actions/setup-turbo-cache
+2026-12-11T20:21:55.6770170Z with:
+2026-12-11T20:21:55.6771001Z   turbo-token: ***
+2026-12-11T20:21:55.6771517Z   turbo-signature-key: ***
+
+2026-12-11T20:21:55.6771959Z env:
+2026-12-11T20:21:55.6772394Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-11T20:21:55.6772878Z ##[endgroup]
+2026-12-11T20:21:55.6826623Z ##[start-action display=Configure Turbo Remote Cache;id=__self.__run]
+2026-12-11T20:21:55.7890371Z ##[group]Run echo "::group::Turbo Cache Configuration"
+2026-12-11T20:21:55.7891217Z [36;1mecho "::group::Turbo Cache Configuration"[0m
+2026-12-11T20:21:55.7891770Z [36;1mecho "Branch: $GITHUB_REF_NAME"[0m
+2026-12-11T20:21:55.7892250Z [36;1mecho "Event: $GITHUB_EVENT_NAME"[0m
+2026-12-11T20:21:55.7892629Z [36;1mecho "Base ref: $GITHUB_BASE_REF"[0m
+2026-12-11T20:21:55.7893008Z [36;1m[0m
+2026-12-11T20:21:55.7893448Z [36;1m# Skip for deployment branches (pure builds)[0m
+2026-12-11T20:21:55.7893838Z [36;1mif [[ "$GITHUB_REF_NAME" == prod-* ]]; then[0m
+2026-12-11T20:21:55.7894383Z [36;1m  echo "::notice::Deployment branch detected - Turbo cache DISABLED for pure build"[0m
+2026-12-11T20:21:55.7894879Z [36;1m  echo "::endgroup::"[0m
+2026-12-11T20:21:55.7895203Z [36;1m  exit 0[0m
+2026-12-11T20:21:55.7895482Z [36;1mfi[0m
+2026-12-11T20:21:55.7895971Z [36;1m[0m
+2026-12-11T20:21:55.7896272Z [36;1m# Skip if secrets are not available (fork PRs)[0m
+2026-12-11T20:21:55.7896728Z [36;1mif [[ -z "$TURBO_TOKEN" || -z "$TURBO_SIGNATURE_KEY" ]]; then[0m
+2026-12-11T20:21:55.7897233Z [36;1m  echo "::notice::Turbo secrets not available (likely a fork PR) - Turbo cache DISABLED"[0m
+2026-12-11T20:21:55.7897833Z [36;1m  echo "::endgroup::"[0m
+2026-12-11T20:21:55.7898192Z [36;1m  exit 0[0m
+2026-12-11T20:21:55.7898455Z [36;1mfi[0m
+2026-12-11T20:21:55.7898738Z [36;1m[0m
+2026-12-11T20:21:55.7899054Z [36;1m# Base configuration for all other contexts[0m
+2026-12-11T20:21:55.7899553Z [36;1mecho "TURBO_API=https://turbo-cache.freecodecamp.net" >> $GITHUB_ENV[0m
+2026-12-11T20:21:55.7900022Z [36;1mecho "TURBO_TEAM=team_freecodecamp" >> $GITHUB_ENV[0m
+2026-12-11T20:21:55.7900424Z [36;1mecho "TURBO_TOKEN=$TURBO_TOKEN" >> $GITHUB_ENV[0m
+2026-12-11T20:21:55.7900904Z [36;1mecho "TURBO_REMOTE_CACHE_SIGNATURE_KEY=$TURBO_SIGNATURE_KEY" >> $GITHUB_ENV[0m
+2026-12-11T20:21:55.7901342Z [36;1mecho "TURBO_TELEMETRY_DISABLED=1" >> $GITHUB_ENV[0m
+2026-12-11T20:21:55.7901718Z [36;1m[0m
+2026-12-11T20:21:55.7902018Z [36;1m# Determine if this context should have write access[0m
+2026-12-11T20:21:55.7902361Z [36;1m# Write access: main branch push[0m
+2026-12-11T20:21:55.7902852Z [36;1m# Read-only: PRs and other branches (can read from cache, can't pollute it)[0m
+2026-12-11T20:21:55.7903340Z [36;1mif [[ "$GITHUB_REF_NAME" == "main" && "$GITHUB_EVENT_NAME" == "push" ]]; then[0m
+2026-12-11T20:21:55.7903849Z [36;1m  echo "::notice::Main branch push - Turbo cache READ/WRITE enabled"[0m
+2026-12-11T20:21:55.7904216Z [36;1melse[0m
+2026-12-11T20:21:55.7904565Z [36;1m  # All other contexts: read-only[0m
+2026-12-11T20:21:55.7905028Z [36;1m  # Use TURBO_CACHE=remote:r for read-only remote cache (local still read/write)[0m
+2026-12-11T20:21:55.7905463Z [36;1m  echo "TURBO_CACHE=local:rw,remote:r" >> $GITHUB_ENV[0m
+2026-12-11T20:21:55.7906170Z [36;1m  echo "::notice::PR/other branch - Turbo cache READ-ONLY enabled"[0m
+2026-12-11T20:21:55.7906586Z [36;1mfi[0m
+2026-12-11T20:21:55.7906845Z [36;1m[0m
+2026-12-11T20:21:55.7907100Z [36;1mecho "::endgroup::"[0m
+2026-12-11T20:21:55.7932229Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T20:21:55.7932699Z env:
+2026-12-11T20:21:55.7933027Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-11T20:21:55.7933530Z   TURBO_TOKEN: ***
+2026-12-11T20:21:55.7934370Z   TURBO_SIGNATURE_KEY: ***
+
+2026-12-11T20:21:55.7934831Z   GITHUB_REF_NAME: main
+2026-12-11T20:21:55.7935127Z   GITHUB_EVENT_NAME: push
+2026-12-11T20:21:55.7935789Z   GITHUB_BASE_REF: 
+2026-12-11T20:21:55.7936190Z ##[endgroup]
+2026-12-11T20:21:55.9470317Z ##[group]Turbo Cache Configuration
+2026-12-11T20:21:55.9470986Z Branch: main
+2026-12-11T20:21:55.9471451Z Event: push
+2026-12-11T20:21:55.9471813Z Base ref: 
+2026-12-11T20:21:55.9485969Z ##[notice]Main branch push - Turbo cache READ/WRITE enabled
+2026-12-11T20:21:55.9486671Z ##[endgroup]
+2026-12-11T20:21:55.9496639Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=266]
+2026-12-11T20:21:56.0013502Z ##[group]Run sed '/^[[:space:]]*#/d; /^$/d' sample.env >> $GITHUB_ENV
+2026-12-11T20:21:56.0013993Z [36;1msed '/^[[:space:]]*#/d; /^$/d' sample.env >> $GITHUB_ENV[0m
+2026-12-11T20:21:56.0014436Z [36;1mecho 'SHOW_UPCOMING_CHANGES=true' >> $GITHUB_ENV[0m
+2026-12-11T20:21:56.0033229Z shell: /usr/bin/bash -e {0}
+2026-12-11T20:21:56.0033555Z env:
+2026-12-11T20:21:56.0033900Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-11T20:21:56.0034327Z   TURBO_API: https://turbo-cache.freecodecamp.net
+2026-12-11T20:21:56.0034675Z   TURBO_TEAM: team_freecodecamp
+2026-12-11T20:21:56.0035150Z   TURBO_TOKEN: ***
+2026-12-11T20:21:56.0035541Z   TURBO_REMOTE_CACHE_SIGNATURE_KEY: ***
+2026-12-11T20:21:56.0036002Z   TURBO_TELEMETRY_DISABLED: 1
+2026-12-11T20:21:56.0036298Z ##[endgroup]
+2026-12-11T20:21:56.0173090Z ##[group]Run docker compose -f docker/docker-compose.yml -f docker/docker-compose.ports.yml up -d
+2026-12-11T20:21:56.0173741Z [36;1mdocker compose -f docker/docker-compose.yml -f docker/docker-compose.ports.yml up -d[0m
+2026-12-11T20:21:56.0190242Z shell: /usr/bin/bash -e {0}
+2026-12-11T20:21:56.0190668Z env:
+2026-12-11T20:21:56.0191101Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-11T20:21:56.0191517Z   TURBO_API: https://turbo-cache.freecodecamp.net
+2026-12-11T20:21:56.0191922Z   TURBO_TEAM: team_freecodecamp
+2026-12-11T20:21:56.0192346Z   TURBO_TOKEN: ***
+2026-12-11T20:21:56.0192786Z   TURBO_REMOTE_CACHE_SIGNATURE_KEY: ***
+2026-12-11T20:21:56.0193144Z   TURBO_TELEMETRY_DISABLED: 1
+2026-12-11T20:21:56.0193599Z   MONGOHQ_URL: mongodb://127.0.0.1:27017/freecodecamp?directConnection=true
+2026-12-11T20:21:56.0194001Z   SENTRY_DSN: dsn_from_sentry_dashboard
+2026-12-11T20:21:56.0194390Z   SENTRY_CLIENT_DSN: dsn_from_sentry_dashboard
+2026-12-11T20:21:56.0194822Z   SENTRY_ENVIRONMENT: development
+2026-12-11T20:21:56.0195131Z   SENTRY_SERVER_NAME: fcc-api
+2026-12-11T20:21:56.0195473Z   SENTRY_TRACES_SAMPLE_RATE: 0.1
+2026-12-11T20:21:56.0195864Z   SENTRY_PROFILE_SESSION_SAMPLE_RATE: 0.1
+2026-12-11T20:21:56.0196243Z   SENTRY_LOGS_DEBUG_SAMPLE_RATE: 0.05
+2026-12-11T20:21:56.0196582Z   SENTRY_LOGS_INFO_SAMPLE_RATE: 1.0
+2026-12-11T20:21:56.0196932Z   AUTH0_CLIENT_ID: client_id_from_auth0_dashboard
+2026-12-11T20:21:56.0197301Z   AUTH0_CLIENT_SECRET: client_secret_from_auth0_dashboard
+2026-12-11T20:21:56.0197707Z   AUTH0_DOMAIN: example.auth0.com
+2026-12-11T20:21:56.0198065Z   SESSION_SECRET: a_thirty_two_plus_character_session_secret
+2026-12-11T20:21:56.0198417Z   COOKIE_SECRET: a_cookie_secret
+2026-12-11T20:21:56.0198759Z   JWT_SECRET: a_jwt_secret
+2026-12-11T20:21:56.0199072Z   ALGOLIA_APP_ID: app_id_from_algolia_dashboard
+2026-12-11T20:21:56.0199446Z   ALGOLIA_API_KEY: api_key_from_algolia_dashboard
+2026-12-11T20:21:56.0199863Z   STRIPE_PUBLIC_KEY: pk_test_TYooMQauvdEDq54NiTphI7jx
+2026-12-11T20:21:56.0200203Z   STRIPE_SECRET_KEY: sk_from_stripe_dashboard
+2026-12-11T20:21:56.0200604Z   TPA_API_BEARER_TOKEN: tpa_api_bearer_token_from_dashboard
+2026-12-11T20:21:56.0201041Z   PAYPAL_API_URL: https://api-m.sandbox.paypal.com
+2026-12-11T20:21:56.0201392Z   PAYPAL_CLIENT_ID: sb
+2026-12-11T20:21:56.0201699Z   PAYPAL_CLIENT_SECRET: secret_from_paypal_dashboard
+2026-12-11T20:21:56.0202104Z   PATREON_CLIENT_ID: local-dev-patreon-client-id
+2026-12-11T20:21:56.0202471Z   GROWTHBOOK_URI: api_URI_from_Growthbook_dashboard
+2026-12-11T20:21:56.0202917Z   GROWTHBOOK_FASTIFY_API_HOST: fastify_api_sdk_api_host_from_growthbook_dashboard
+2026-12-11T20:21:56.0203462Z   GROWTHBOOK_FASTIFY_CLIENT_KEY: fastify_api_sdk_client_key_from_growthbook_dashboard
+2026-12-11T20:21:56.0203873Z   SOCRATES_API_KEY: something
+2026-12-11T20:21:56.0204225Z   SOCRATES_ENDPOINT: https://localhost:4000
+2026-12-11T20:21:56.0204559Z   HOME_LOCATION: http://localhost:8000
+2026-12-11T20:21:56.0205009Z   API_LOCATION: http://localhost:3000
+2026-12-11T20:21:56.0205409Z   FORUM_LOCATION: https://forum.freecodecamp.org
+2026-12-11T20:21:56.0205997Z   NEWS_LOCATION: https://www.freecodecamp.org/news
+2026-12-11T20:21:56.0206389Z   RADIO_LOCATION: https://coderadio.freecodecamp.org
+2026-12-11T20:21:56.0206784Z   DEPLOYMENT_ENV: staging
+2026-12-11T20:21:56.0207079Z   FREECODECAMP_NODE_ENV: development
+2026-12-11T20:21:56.0207539Z   CLIENT_LOCALE: english
+2026-12-11T20:21:56.0207833Z   CURRICULUM_LOCALE: english
+2026-12-11T20:21:56.0208152Z   SHOW_UPCOMING_CHANGES: true
+2026-12-11T20:21:56.0208495Z   FCC_ENABLE_SWAGGER_UI: true
+2026-12-11T20:21:56.0208798Z   FCC_ENABLE_DEV_LOGIN_MODE: true
+2026-12-11T20:21:56.0209094Z   FCC_ENABLE_SENTRY_ROUTES: false
+2026-12-11T20:21:56.0209421Z   FCC_ENABLE_CLASSROOM: false
+2026-12-11T20:21:56.0209737Z   FCC_API_LOG_LEVEL: info
+2026-12-11T20:21:56.0210023Z   FCC_API_LOG_TRANSPORT: pretty
+2026-12-11T20:21:56.0210354Z   FCC_DRAIN_TIMEOUT_MS: 20000
+2026-12-11T20:21:56.0210641Z   EMAIL_PROVIDER: nodemailer
+2026-12-11T20:21:56.0211064Z   MAILPIT_HOST: localhost
+2026-12-11T20:21:56.0211415Z   SES_SMTP_USERNAME: 
+2026-12-11T20:21:56.0211703Z   SES_SMTP_PASSWORD: ses_smtp_password_from_aws
+2026-12-11T20:21:56.0212095Z   SES_SMTP_HOST: email-smtp.us-east-1.amazonaws.com
+2026-12-11T20:21:56.0212491Z   GATSBY_UPDATE_SCHEMA_SNAPSHOT: false
+2026-12-11T20:21:56.0212907Z ##[endgroup]
+2026-12-11T20:21:57.2211219Z  Image mongo:8.2 Pulling 
+2026-12-11T20:21:57.2215858Z  Image axllent/mailpit Pulling 
+2026-12-11T20:21:57.2216633Z  Image mongo:8.2 Pulling 
+2026-12-11T20:22:02.4027996Z  Image mongo:8.2 Error error from registry: failed to resolve reference "docker.io/library/mongo:8.2": failed to authorize: failed to fetch oauth token: unexpected status from POST request to https://auth.docker.io/token: 500 Internal Server Error
+2026-12-11T20:22:02.4032596Z  Image mongo:8.2 Interrupted 
+2026-12-11T20:22:02.4033125Z  Image axllent/mailpit Interrupted 
+2026-12-11T20:22:02.4034776Z Error response from daemon: error from registry: failed to resolve reference "docker.io/library/mongo:8.2": failed to authorize: failed to fetch oauth token: unexpected status from POST request to https://auth.docker.io/token: 500 Internal Server Error
+2026-12-11T20:22:02.4071096Z ##[error]Process completed with exit code 1.
+2026-12-11T20:22:02.4155255Z Post job cleanup.
+2026-12-11T20:22:02.5354112Z Pruning is unnecessary.
+2026-12-11T20:22:02.5472415Z Post job cleanup.
+2026-12-11T20:22:02.6216572Z [command]/usr/bin/git version
+2026-12-11T20:22:02.6246768Z git version 2.56.1
+2026-12-11T20:22:02.6271641Z Temporarily overriding HOME='/home/runner/work/_temp/07e4d86a-0030-4246-a403-fa89149f01a1' before making global git config changes
+2026-12-11T20:22:02.6272742Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T20:22:02.6276758Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/freeCodeCamp/freeCodeCamp
+2026-12-11T20:22:02.6300108Z Removing SSH command configuration
+2026-12-11T20:22:02.6306023Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T20:22:02.6333505Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T20:22:02.6559117Z Removing HTTP extra header
+2026-12-11T20:22:02.6564745Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T20:22:02.6589473Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T20:22:02.6798332Z Removing includeIf entries pointing to credentials config files
+2026-12-11T20:22:02.6802925Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T20:22:02.6826094Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T20:22:02.7137878Z Cleaning up orphan processes
