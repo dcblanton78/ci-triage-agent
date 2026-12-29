@@ -1,10 +1,10 @@
-import { existsSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { createGitHubClient } from "./github.js";
+import { createGitHubClient, offlineFetch } from "./github.js";
 
 const TOKEN = "test-token-not-real";
 const PATH = "/repos/octo/demo/actions/runs/1/jobs";
@@ -104,6 +104,57 @@ describe("createGitHubClient().getJson", () => {
       /Unexpected response from GitHub GET/,
     );
     expect(existsSync(new URL("repos_octo_demo_actions_runs_1_jobs.json", cacheDir))).toBe(false);
+  });
+  describe("offline", () => {
+    const MISSING_PATH = "/repos/octo/demo/actions/runs/2/jobs";
+
+    it("reads cached JSON without fetching", async () => {
+      const data = { total_count: 2 };
+      writeFileSync(
+        new URL("repos_octo_demo_actions_runs_1_jobs.json", cacheDir),
+        JSON.stringify(data),
+      );
+      const refuseNetwork = vi.fn<typeof fetch>(offlineFetch);
+      const client = createGitHubClient({ token: "", cacheDir, fetchFn: refuseNetwork });
+
+      expect(await client.getJson(PATH, JobsSchema, { cache: true })).toEqual(data);
+      expect(refuseNetwork).not.toHaveBeenCalled();
+    });
+
+    it("fails a cache miss as an offline miss, without network or writing", async () => {
+      const refuseNetwork = vi.fn<typeof fetch>(offlineFetch);
+      const client = createGitHubClient({ token: "", cacheDir, fetchFn: refuseNetwork });
+      const before = readdirSync(cacheDir);
+
+      await expect(client.getJson(MISSING_PATH, JobsSchema, { cache: true })).rejects.toThrow(
+        /^Offline cache miss: https:\/\/api\.github\.com\/repos\/octo\/demo\/actions\/runs\/2\/jobs$/,
+      );
+      expect(refuseNetwork).toHaveBeenCalledOnce();
+      expect(readdirSync(cacheDir)).toEqual(before);
+    });
+
+    it("never puts the token in an offline miss's error", async () => {
+      const client = createGitHubClient({ token: TOKEN, cacheDir, fetchFn: offlineFetch });
+
+      const error: unknown = await client
+        .getJson(MISSING_PATH, JobsSchema, { cache: true })
+        .catch((e: unknown) => e);
+
+      expect(error).toBeInstanceOf(Error);
+      expect((error as Error).message).not.toContain(TOKEN);
+    });
+
+    it("refuses an uncached request even when the file exists, because live data can't come from a snapshot", async () => {
+      writeFileSync(
+        new URL("repos_octo_demo_actions_runs_1_jobs.json", cacheDir),
+        JSON.stringify({ total_count: 2 }),
+      );
+      const client = createGitHubClient({ token: "", cacheDir, fetchFn: offlineFetch });
+
+      await expect(client.getJson(PATH, JobsSchema, { cache: false })).rejects.toThrow(
+        /^Offline cache miss: /,
+      );
+    });
   });
 });
 
@@ -208,5 +259,29 @@ describe("createGitHubClient().getText", () => {
 
     await expect(client.getText(LOG_PATH, { cache: false })).rejects.toThrow(/renamed/);
     expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+  describe("offline", () => {
+    it("reads cached text without fetching", async () => {
+      writeFileSync(new URL("repos_octo_demo_actions_jobs_7_logs.log", cacheDir), "cached log");
+      const refuseNetwork = vi.fn<typeof fetch>(offlineFetch);
+      const client = createGitHubClient({ token: "", cacheDir, fetchFn: refuseNetwork });
+
+      expect(await client.getText(LOG_PATH, { cache: true })).toBe("cached log");
+      expect(refuseNetwork).not.toHaveBeenCalled();
+    });
+
+    it("fails a text cache miss as an offline miss, without network or writing", async () => {
+      const refuseNetwork = vi.fn<typeof fetch>(offlineFetch);
+      const client = createGitHubClient({ token: "", cacheDir, fetchFn: refuseNetwork });
+      const before = readdirSync(cacheDir);
+
+      await expect(
+        client.getText("/repos/octo/demo/actions/jobs/8/logs", { cache: true }),
+      ).rejects.toThrow(
+        /^Offline cache miss: https:\/\/api\.github\.com\/repos\/octo\/demo\/actions\/jobs\/8\/logs$/,
+      );
+      expect(refuseNetwork).toHaveBeenCalledOnce();
+      expect(readdirSync(cacheDir)).toEqual(before);
+    });
   });
 });
