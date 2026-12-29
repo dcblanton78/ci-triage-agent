@@ -2,6 +2,10 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { z } from "zod";
 
 const API_URL = "https://api.github.com";
+export const offlineFetch: typeof fetch = (input) =>
+  Promise.reject(
+    new Error("Offline cache miss: " + (input instanceof Request ? input.url : input.toString())),
+  );
 
 export interface GitHubClientOptions {
   /** A read-only token. Never logged or put in error messages. */
